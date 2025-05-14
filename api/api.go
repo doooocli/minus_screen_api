@@ -1,0 +1,20 @@
+package api
+
+import (
+	"minus_screen_api/handler"
+	"minus_screen_api/internal/server"
+	"time"
+)
+
+func RegisterAPI() {
+	server.RegMod(NewModFinanceApi(&handler.FinanceHandler{}))
+	server.RegMod(NewModNewsApi(&handler.NewsHandler{}))
+}
+
+type Mod_API struct{}
+
+func (*Mod_API) API_Ping(ctx *server.Context) string {
+	ret := make(map[string]any)
+	ret["t"] = time.Now().Unix()
+	return ctx.MakeResult(ret)
+}

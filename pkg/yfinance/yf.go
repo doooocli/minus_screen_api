@@ -1,0 +1,102 @@
+package yfinance
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/url"
+)
+
+const (
+	//yahooFinanceAPI = "https://query2.finance.yahoo.com/v8/finance/chart/{{.Symbol}}?range={{.Range}}&includePrePost=false&interval={{.Interval}}&corsDomain=finance.yahoo.com&.tsrc=finance"
+	yahooFinanceAPI = "https://query2.finance.yahoo.com/v8/finance/chart"
+)
+
+var (
+	// DebugLogging enables verbose output from the yf package when set to true.
+	DebugLogging = false
+)
+
+// GetStock returns stock details for a particular symbol from the Yahoo Finance API.
+func GetStock(symbol string, startDate, endDate int64, interval, proxyUrl string) (*Stock, error) {
+	resp, err := doRequest(symbol, startDate, endDate, interval, proxyUrl)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != 200 {
+		return nil, fmt.Errorf("Unexpected StatusCode: %d", resp.StatusCode)
+	}
+
+	var target struct {
+		Chart struct {
+			Result []Stock
+		}
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&target); err != nil {
+		return nil, err
+	}
+
+	if len(target.Chart.Result) != 1 {
+		return nil, fmt.Errorf("Unexpected response, %d results returned, API change must have occurred", len(target.Chart.Result))
+	}
+
+	return &target.Chart.Result[0], nil
+}
+
+func doRequest(symbol string, startDate, endDate int64, interval, proxyUrl string) (*http.Response, error) {
+
+	var (
+		client    *http.Client
+		transport *http.Transport
+	)
+
+	if len(proxyUrl) > 0 {
+		// 代理服务器的地址
+		proxyURL, err := url.Parse(proxyUrl)
+		if err != nil {
+			return nil, err
+		}
+
+		// 创建一个自定义的 Transport，并设置 Proxy
+		transport = &http.Transport{
+			Proxy: http.ProxyURL(proxyURL),
+		}
+	}
+
+	// 创建一个新的 HTTP 客户端，使用自定义的 Transport
+	client = &http.Client{
+		Transport: transport,
+	}
+
+	params := url.Values{}
+	params.Set("events", "div,splits,capitalGains")
+	params.Set("includePrePost", "False")
+	params.Set("interval", interval)
+	params.Set("period1", fmt.Sprintf("%v", startDate))
+	params.Set("period2", fmt.Sprintf("%v", endDate))
+	encode := params.Encode()
+
+	reqUrl := fmt.Sprintf("%v/%v?%v", yahooFinanceAPI, symbol, encode)
+	request, err := http.NewRequest(http.MethodGet, reqUrl, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	request.Header.Set("Accept", "application/json")
+	request.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36")
+	request.Header.Set("Cache-Control", "no-cache")
+	request.Header.Set("Host", "query2.finance.yahoo.com")
+
+	// 发起一个 HTTP 请求
+	return client.Do(request)
+}
+
+func debug(str string) {
+	if !DebugLogging {
+		return
+	}
+
+	fmt.Println(str)
+}
