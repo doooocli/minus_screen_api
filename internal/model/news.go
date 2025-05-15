@@ -1,0 +1,10 @@
+package model
+
+type NewsData struct {
+	Id          int64  `json:"id" field:"id"`
+	Cover       string `json:"cover" field:"cover"`
+	Title       string `json:"title" field:"title"`
+	Description string `json:"description" field:"description"`
+	Content     string `json:"content" field:"content"`
+	Link        string `json:"link" field:"link"`
+}
