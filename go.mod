@@ -2,7 +2,6 @@ module minus_screen_api
 
 go 1.24
 
-toolchain go1.24.0
 
 require go.manyji.com/lib v0.0.0-20250422063727-709c05bc7bfc
 
