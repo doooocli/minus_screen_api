@@ -7,4 +7,5 @@ type NewsData struct {
 	Description string `json:"description" field:"description"`
 	Content     string `json:"content" field:"content"`
 	Link        string `json:"link" field:"link"`
+	Views       int64  `json:"views" field:"views"`
 }
