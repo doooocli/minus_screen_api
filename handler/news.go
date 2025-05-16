@@ -73,7 +73,9 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 			list = append(list, info)
 		}
 		if len(list) == 0 {
-			return nil, nil
+			return map[string]interface{}{
+				"list": list,
+			}, nil
 		}
 		_Json, err := libcom.JsonEncode(list)
 		err = db.SysRedis().String(NewsChoiceDataCacheDataPrefix).Set(_Json).Error()
@@ -83,7 +85,9 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 		}
 	}
 	if num >= len(list) {
-		return list, nil
+		return map[string]interface{}{
+			"list": list,
+		}, nil
 	}
 	randArr := randomNumbers(0, len(list)-1, num)
 	result := []*model.NewsData{}
@@ -92,7 +96,9 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 		item.Views, _ = db.SysRedis().Zset(NewsViewCacheDataPrefix).ZScore(item.Id).Int64()
 		result = append(result, item)
 	}
-	return result, nil
+	return map[string]interface{}{
+		"list": result,
+	}, nil
 }
 
 // 生成随机数数组
@@ -152,7 +158,9 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 		info.Views, _ = db.SysRedis().Zset(NewsViewCacheDataPrefix).ZScore(info.Id).Int64()
 		list = append(list, info)
 	}
-	return list, nil
+	return map[string]interface{}{
+		"list": list,
+	}, nil
 }
 
 // 获取资讯详情
@@ -178,5 +186,7 @@ func (h *NewsHandler) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 		log.Err(fmt.Sprintf("NewsViewCacheData  %+v  ", ctx.Args.Get("id"), err))
 	}
 	info.Views, _ = db.SysRedis().Zset(NewsViewCacheDataPrefix).ZScore(ctx.Args.Get("id")).Int64()
-	return info, nil
+	return map[string]interface{}{
+		"info": info,
+	}, nil
 }
