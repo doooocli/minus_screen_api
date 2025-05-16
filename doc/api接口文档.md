@@ -122,7 +122,9 @@ msg: "APINotFound": "API方法有误",
 | symbol | body | string | 是   | 股票代码             |
 
 ##### 2.2.2 返回示例
+
 - 前端注意判空，节假日没有数据返回
+
 ```json
 {
   "Code": 0,
@@ -201,10 +203,10 @@ msg: "APINotFound": "API方法有误",
 | period | body | string | 是   | 时段  示例： 1D   1W   1M   3M   6M  YTD  1Y |
 
 - 注意 period = 1D 时是当天间隔1分钟的实时数据
+
 ##### 2.3.2 返回示例
-```json
-示例请求参数：symbol=0770.HK  period=1W
-```
+
+- 示例请求参数：symbol=0770.HK  period=1W
 
 ```json
 {
@@ -306,7 +308,9 @@ msg: "APINotFound": "API方法有误",
 | symbol | body | string | 是   | 股票代码                                    |
 
 - 前端注意判空
+
 ##### 2.4.2 返回示例
+
 ```json
 {
   "Code": 0,
