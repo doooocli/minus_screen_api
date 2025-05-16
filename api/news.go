@@ -16,6 +16,15 @@ func NewModNewsApi(h *handler.NewsHandler) *ModNewsApi {
 	}
 }
 
+// 获取精选资讯
+func (h *ModNewsApi) API_GetChoiceNews(ctx *server.Context) string {
+	result, err := h.handler.GetChoiceNews(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+	return ctx.MakeResult(result)
+}
+
 // 获取资讯列表
 func (h *ModNewsApi) API_GetNews(ctx *server.Context) string {
 	result, err := h.handler.GetNews(ctx)
