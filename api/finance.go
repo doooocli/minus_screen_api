@@ -17,7 +17,7 @@ func NewModFinanceApi(h *handler.FinanceHandler) *ModFinanceApi {
 }
 
 // 推荐股票列表
-func (h *ModFinanceApi) API_GetRecommendTickers(ctx *server.Context) string {
+func (h *ModFinanceApi) API_GetRecommendSymbol(ctx *server.Context) string {
 
 	result, err := h.handler.GetRecommendTickers(ctx)
 	if err != nil {
@@ -27,8 +27,19 @@ func (h *ModFinanceApi) API_GetRecommendTickers(ctx *server.Context) string {
 	return ctx.MakeResult(result)
 }
 
+// 某股票的不同Period的数据
+func (h *ModFinanceApi) API_GetFinanceInfo(ctx *server.Context) string {
+
+	result, err := h.handler.GetFinanceInfoByPeriod(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}
+
 // 某股票当天实时数据
-func (h *ModFinanceApi) API_GetFinanceLiveInfo(ctx *server.Context) string {
+func (h *ModFinanceApi) API_GetFinanceLive(ctx *server.Context) string {
 
 	result, err := h.handler.GetFinanceLiveInfo(ctx)
 	if err != nil {
@@ -38,8 +49,9 @@ func (h *ModFinanceApi) API_GetFinanceLiveInfo(ctx *server.Context) string {
 	return ctx.MakeResult(result)
 }
 
-// 某股票某段时间内的数据
-func (h *ModFinanceApi) API_GetFinanceList(ctx *server.Context) string {
+/*
+// 某股票某段时间某区间的历史数据
+func (h *ModFinanceApi) API_GetFinanceHistory(ctx *server.Context) string {
 
 	result, err := h.handler.GetFinanceList(ctx)
 	if err != nil {
@@ -47,4 +59,4 @@ func (h *ModFinanceApi) API_GetFinanceList(ctx *server.Context) string {
 	}
 
 	return ctx.MakeResult(result)
-}
+}*/

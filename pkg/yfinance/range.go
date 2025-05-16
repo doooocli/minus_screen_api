@@ -3,6 +3,7 @@ package yfinance
 const (
 	RangeOneDay      = "1d"
 	RangeFiveDays    = "5d"
+	RangeOneWeek     = "1wk"
 	RangeOneMonth    = "1mo"
 	RangeThreeMonths = "3mo"
 	RangeSixMonths   = "6mo"

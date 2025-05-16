@@ -11,6 +11,7 @@ type Stock struct {
 		Timezone             string
 		ExchangeTimezoneName string
 		FiftyTwoWeekHigh     float64
+		FiftyTwoWeekLow      float64
 		RegularMarketDayHigh float64
 		RegularMarketDayLow  float64
 		RegularMarketVolume  float64

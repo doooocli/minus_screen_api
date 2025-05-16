@@ -1,9 +1,9 @@
 package handler
 
 import (
+	"errors"
 	"go.manyji.com/lib/config"
 	"go.manyji.com/lib/log"
-	"go.manyji.com/lib/util/errors"
 	"minus_screen_api/internal/model"
 	"minus_screen_api/internal/server"
 	"minus_screen_api/pkg/errorMsg"
@@ -12,7 +12,17 @@ import (
 )
 
 var (
-	proxyUrl = *config.String("yf.proxy", "", "代理 url")
+	proxyUrl          = *config.String("yf.proxy", "", "代理 url")
+	daySeconds  int64 = 86400
+	periodRange       = map[string]string{
+		"1D":  yfinance.RangeOneDay,
+		"1W":  yfinance.RangeOneWeek,
+		"1M":  yfinance.RangeOneMonth,
+		"3M":  yfinance.RangeThreeMonths,
+		"6M":  yfinance.RangeSixMonths,
+		"YTD": yfinance.RangeYTD,
+		"1Y":  yfinance.RangeOneYear,
+	}
 )
 
 type FinanceHandler struct {
@@ -20,16 +30,26 @@ type FinanceHandler struct {
 
 // 推荐股票列表
 func (h *FinanceHandler) GetRecommendTickers(ctx *server.Context) (interface{}, error) {
+	//道琼斯工业平均指数（DJIA）
+	//标普500指数（S&P 500）ES=F
+	//纳斯达克综合指数（NASDAQ）NQ=F
+	//英国富时100指数（FTSE 100）^FTSE
+	//德国DAX指数  ^GDAXI
+	//法国CAC40指数  ^FCHI
+	//日经225指数（Nikkei 225）^N225
+	//香港恒生指数（HSI）^HSI
+	//沪深300指数 000300.SS
 
-	tickers := []string{"AAPL", "GOOG", "MSFT", "AMZN"}
-	companyName := []string{"APPLE", "GOOGLE", "MICROSOFT", "AMAZON"}
+	tickers := []string{"DJIA", "ES=F", "NQ=F", "^FTSE", "^GDAXI", "^FCHI", "^N225", "^HSI", "000300.SS"}
+	companyName := []string{"道琼斯工业平均指数", "标普500指数", "纳斯达克综合指数", "英国富时100指数", "德国DAX指数", "法国CAC40指数",
+		"日经225指数", "香港恒生指数", "沪深300指数"}
 
-	list := make([]model.RecommendTicker, 0, len(tickers))
+	list := make([]model.RecommendSymbol, 0, len(tickers))
 
 	for index := range tickers {
-		list = append(list, model.RecommendTicker{
+		list = append(list, model.RecommendSymbol{
 			CompanyName: companyName[index],
-			Ticker:      tickers[index],
+			Symbol:      tickers[index],
 		})
 	}
 
@@ -38,48 +58,169 @@ func (h *FinanceHandler) GetRecommendTickers(ctx *server.Context) (interface{}, 
 	}, nil
 }
 
+// 指定period 获取某股票数据
+func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (interface{}, error) {
+
+	var (
+		internal = yfinance.IntervalOneDay
+		period   string
+		meta     *model.StockMeta
+		quoteMap []model.StockQuote
+	)
+
+	if !ctx.Args.Has("period") {
+		return nil, errors.New(errorMsg.ParamError)
+	}
+
+	period = periodRange[ctx.Args.Get("period")]
+
+	if period == yfinance.RangeOneDay {
+		//1d  实时数据
+		internal = yfinance.IntervalOneMinute
+	}
+
+	start, end := getRangeDate(period)
+	ctx.Args.Add("start", start)
+	ctx.Args.Add("end", end)
+
+	stock, err := h.getFinanceData(ctx, internal)
+	if err != nil {
+		log.Err("GetFinanceLiveInfo err", err)
+	}
+
+	if stock != nil {
+		meta = &model.StockMeta{
+			Currency:             stock.Meta.Currency,
+			Symbol:               stock.Meta.Symbol,
+			ExchangeName:         stock.Meta.ExchangeName,
+			InstrumentType:       stock.Meta.InstrumentType,
+			FirstTradeDate:       stock.Meta.FirstTradeDate,
+			GmtOffset:            stock.Meta.GmtOffset,
+			Timezone:             stock.Meta.Timezone,
+			ExchangeTimezoneName: stock.Meta.ExchangeTimezoneName,
+			FiftyTwoWeekLow:      stock.Meta.FiftyTwoWeekLow,
+			FiftyTwoWeekHigh:     stock.Meta.FiftyTwoWeekHigh,
+			RegularMarketDayHigh: stock.Meta.RegularMarketDayHigh,
+			RegularMarketDayLow:  stock.Meta.RegularMarketDayLow,
+			RegularMarketVolume:  stock.Meta.RegularMarketVolume,
+			LongName:             stock.Meta.LongName,
+			ShortName:            stock.Meta.ShortName,
+		}
+
+		quoteMap = make([]model.StockQuote, len(stock.Timestamp))
+		for index, v := range stock.Timestamp {
+			quoteMap[index] = model.StockQuote{
+				Timestamp: v,
+				Low:       stock.Indicators.Quote[0].Low[index],
+				High:      stock.Indicators.Quote[0].High[index],
+				Open:      stock.Indicators.Quote[0].Open[index],
+				Close:     stock.Indicators.Quote[0].Close[index],
+				Volume:    stock.Indicators.Quote[0].Volume[index],
+			}
+		}
+
+		//sort.Slice(quoteMap, func(i, j int) bool {
+		//	return quoteMap[i].Timestamp < quoteMap[j].Timestamp
+		//})
+
+	}
+
+	resp := map[string]interface{}{
+		"meta":       meta,     //股票元信息
+		"indicators": quoteMap, //数据指标
+	}
+
+	return resp, nil
+}
+
 // 某股票当天实时数据
 func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, error) {
 
-	dateTime := time.Now().Format("2006-01-02")
+	var (
+		now            = time.Now()
+		meta           *model.StockMeta
+		quoteMap       []model.StockQuote
+		yesterdayClose float64
+	)
+	dateTime := now.Format("2006-01-02")
 	ctx.Args.Add("start", dateTime)
 	ctx.Args.Add("end", dateTime)
 
+	//实时
 	stock, err := h.getFinanceData(ctx, "1m")
 	if err != nil {
 		log.Err("GetFinanceLiveInfo err", err)
 	}
 
-	if stock == nil {
-		stock = &yfinance.Stock{
-			Timestamp: []int64{},
-			Indicators: struct {
-				Quote []struct {
-					Low    []float64
-					Volume []float64
-					High   []float64
-					Open   []float64
-					Close  []float64
-				}
-				Unadjclose []struct{ Unadjclose []float64 }
-				Adjclose   []struct{ Adjclose []float64 }
-			}{Quote: []struct {
-				Low    []float64
-				Volume []float64
-				High   []float64
-				Open   []float64
-				Close  []float64
-			}{}},
+	if stock != nil {
+		meta = &model.StockMeta{
+			Currency:             stock.Meta.Currency,
+			Symbol:               stock.Meta.Symbol,
+			ExchangeName:         stock.Meta.ExchangeName,
+			InstrumentType:       stock.Meta.InstrumentType,
+			FirstTradeDate:       stock.Meta.FirstTradeDate,
+			GmtOffset:            stock.Meta.GmtOffset,
+			Timezone:             stock.Meta.Timezone,
+			ExchangeTimezoneName: stock.Meta.ExchangeTimezoneName,
+			FiftyTwoWeekLow:      stock.Meta.FiftyTwoWeekLow,
+			FiftyTwoWeekHigh:     stock.Meta.FiftyTwoWeekHigh,
+			RegularMarketDayHigh: stock.Meta.RegularMarketDayHigh,
+			RegularMarketDayLow:  stock.Meta.RegularMarketDayLow,
+			RegularMarketVolume:  stock.Meta.RegularMarketVolume,
+			LongName:             stock.Meta.LongName,
+			ShortName:            stock.Meta.ShortName,
 		}
+
+		quoteMap = make([]model.StockQuote, len(stock.Timestamp))
+		for index, v := range stock.Timestamp {
+			quoteMap[index] = model.StockQuote{
+				Timestamp: v,
+				Low:       stock.Indicators.Quote[0].Low[index],
+				High:      stock.Indicators.Quote[0].High[index],
+				Open:      stock.Indicators.Quote[0].Open[index],
+				Close:     stock.Indicators.Quote[0].Close[index],
+				Volume:    stock.Indicators.Quote[0].Volume[index],
+			}
+		}
+
+		//sort.Slice(quoteMap, func(i, j int) bool {
+		//	return quoteMap[i].Timestamp < quoteMap[j].Timestamp
+		//})
 	}
 
-	return stock, nil
+	//前一天
+	preDay := time.Unix(now.Unix()-86400, 0).Format("2006-01-02")
+	ctx.Args.Add("start", preDay)
+	yesterday, err := h.getFinanceData(ctx, "1d")
+	if err != nil {
+		log.Err("GetFinanceLiveInfo err", "1d", err)
+	}
+
+	if yesterday != nil {
+		yesterdayClose = yesterday.Indicators.Quote[0].Close[0]
+	}
+
+	resp := map[string]interface{}{
+		"meta":            meta,           //股票元信息
+		"indicators":      quoteMap,       //当天实时数据指标
+		"yesterday_close": yesterdayClose, //前一天收盘价
+	}
+
+	return resp, nil
 }
 
-// 某股票某段时间内的数据
+// 某股票某段日期内某区间的数据 YYYY-MM-DD
 func (h *FinanceHandler) GetFinanceList(ctx *server.Context) (interface{}, error) {
 
-	stock, err := h.getFinanceData(ctx, "1d")
+	var (
+		internal = "1d"
+	)
+
+	if ctx.Args.Has("internal") && len(ctx.Args.Get("internal")) > 0 {
+		internal = ctx.Args.Get("internal")
+	}
+
+	stock, err := h.getFinanceData(ctx, internal)
 	if err != nil {
 		log.Err("GetFinanceLiveInfo err", err)
 	}
@@ -115,7 +256,7 @@ func (h *FinanceHandler) getFinanceData(ctx *server.Context, internal string) (*
 		startDate, endDate time.Time
 		err                error
 
-		ticker string
+		symbol string
 	)
 	start := ctx.Args.Get("start") // "yyyy-mm-dd"
 	end := ctx.Args.Get("end")     // "yyyy-mm-dd"
@@ -131,20 +272,54 @@ func (h *FinanceHandler) getFinanceData(ctx *server.Context, internal string) (*
 		return nil, errors.New(errorMsg.DataError)
 	}
 
-	ticker = ctx.Args.Get("ticker")
-	if len(ticker) == 0 {
-		log.Err("股票代码参数缺失", ticker, internal)
+	symbol = ctx.Args.Get("symbol")
+	if len(symbol) == 0 {
+		log.Err("股票代码参数缺失", symbol, internal)
 		return nil, errors.New(errorMsg.DataError)
 	}
 
-	stock, err := reqYfinance(ticker, startDate.Unix(), endDate.Unix()+86400, internal, proxyUrl)
+	stock, err := reqYfinance(symbol, startDate.Unix(), endDate.Unix()+86400, internal, proxyUrl)
 	if err != nil {
-		log.Err("getFinanceData reqYfinance err", start, end, ticker, internal, err)
+		log.Err("getFinanceData reqYfinance err", start, end, symbol, internal, err)
 	}
 
 	return stock, nil
 }
 
-func reqYfinance(ticker string, start, end int64, internal, proxyUrl string) (*yfinance.Stock, error) {
-	return yfinance.GetStock(ticker, start, end, internal, proxyUrl)
+func reqYfinance(symbol string, start, end int64, internal, proxyUrl string) (*yfinance.Stock, error) {
+	return yfinance.GetStock(symbol, start, end, internal, proxyUrl)
+}
+
+func getRangeDate(period string) (startDate, endDate string) {
+	var (
+		now = time.Now()
+	)
+
+	endDate = now.Format("2006-01-02")
+
+	switch period {
+	case yfinance.RangeOneDay:
+		startDate = endDate
+		break
+	case yfinance.RangeOneWeek:
+		startDate = time.Unix(now.Unix()-(7*daySeconds), 0).Format("2006-01-02")
+		break
+	case yfinance.RangeOneMonth:
+		startDate = time.Unix(now.Unix()-(30*daySeconds), 0).Format("2006-01-02")
+		break
+	case yfinance.RangeThreeMonths:
+		startDate = time.Unix(now.Unix()-(90*daySeconds), 0).Format("2006-01-02")
+		break
+	case yfinance.RangeSixMonths:
+		startDate = time.Unix(now.Unix()-(180*daySeconds), 0).Format("2006-01-02")
+		break
+	case yfinance.RangeOneYear:
+		startDate = time.Unix(now.Unix()-(365*daySeconds), 0).Format("2006-01-02")
+		break
+	case yfinance.RangeYTD:
+		startDate = time.Date(now.Year(), 1, 1, 0, 0, 0, 0, time.Local).Format("2006-01-02")
+		break
+	}
+
+	return
 }
