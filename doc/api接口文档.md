@@ -132,10 +132,15 @@ msg: "APINotFound": "API方法有误",
       {
         //时间戳（秒） 2025-05-15 09:30:00
         "timestamp": 1747272600,
+        //最低价
         "low": 370.5,
+        //成交量
         "volume": 0,
+        //最高价
         "high": 372.8800048828125,
+        //开盘价
         "open": 372.79998779296875,
+        //收盘价
         "close": 370.5,
         "adjclose": 0
       },
@@ -283,6 +288,54 @@ msg: "APINotFound": "API方法有误",
       "regular_market_day_high": 532,
       "regular_market_day_low": 515,
       "regular_market_volume": 823933,
+      "long_name": "TENCENT",
+      "short_name": "TENCENT"
+    }
+  }
+}
+```
+
+#### 2.4 搜索股票信息
+
+- POST {host}/SearchFinance
+
+##### 2.4.1 请求参数
+
+| 名称     | 位置   | 类型     | 必选  | 说明                                      |
+|--------|------|--------|-----|-----------------------------------------|
+| symbol | body | string | 是   | 股票代码                                    |
+
+- 前端注意判空
+##### 2.4.2 返回示例
+```json
+{
+  "Code": 0,
+  "Data": {
+    "indicators": [
+      {
+        "timestamp": 1747363254,
+        "low": 508,
+        "volume": 8149403,
+        "high": 517,
+        "open": 509.5,
+        "close": 510,
+        "adjclose": 0
+      }
+    ],
+    "meta": {
+      "currency": "HKD",
+      "symbol": "0700.HK",
+      "exchange_name": "HKG",
+      "instrument_type": "EQUITY",
+      "first_trade_date": 1087349400,
+      "gmt_offset": 28800,
+      "timezone": "HKT",
+      "exchange_timezone_name": "Asia/Hong_Kong",
+      "fifty_two_week_high": 547,
+      "fifty_two_week_low": 349,
+      "regular_market_day_high": 517,
+      "regular_market_day_low": 508,
+      "regular_market_volume": 8149403,
       "long_name": "TENCENT",
       "short_name": "TENCENT"
     }

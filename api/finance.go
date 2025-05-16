@@ -16,6 +16,17 @@ func NewModFinanceApi(h *handler.FinanceHandler) *ModFinanceApi {
 	}
 }
 
+// 搜索股票信息
+func (h *ModFinanceApi) API_SearchFinance(ctx *server.Context) string {
+
+	result, err := h.handler.SearchFinance(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}
+
 // 推荐股票列表
 func (h *ModFinanceApi) API_GetRecommendSymbol(ctx *server.Context) string {
 

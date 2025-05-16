@@ -74,8 +74,12 @@ func doRequest(symbol string, startDate, endDate int64, interval, proxyUrl strin
 	params.Set("events", "div,splits,capitalGains")
 	params.Set("includePrePost", "False")
 	params.Set("interval", interval)
-	params.Set("period1", fmt.Sprintf("%v", startDate))
-	params.Set("period2", fmt.Sprintf("%v", endDate))
+	if startDate != 0 {
+		params.Set("period1", fmt.Sprintf("%v", startDate))
+	}
+	if endDate != 0 {
+		params.Set("period2", fmt.Sprintf("%v", endDate))
+	}
 	encode := params.Encode()
 
 	reqUrl := fmt.Sprintf("%v/%v?%v", yahooFinanceAPI, symbol, encode)
