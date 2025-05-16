@@ -3,7 +3,7 @@
 - 服务器信息
 
 ```json
-api链接：http: //127.0.0.1:10806/
+api链接：http: //127.0.0.1:10860/
 ```
 
 - 错误码
@@ -55,7 +55,7 @@ msg: "APINotFound": "API方法有误",
 
 #### 2.1 获取推荐股票
 
-- POST {host}/GetRecommendTickers
+- POST {host}/GetRecommendSymbol
 
 ##### 2.1.1 请求参数
 
@@ -69,22 +69,42 @@ msg: "APINotFound": "API方法有误",
   "Data": {
     "list": [
       {
-        //公司名称
-        "company_name": "APPLE",
+        //名称
+        "company_name": "道琼斯工业平均指数",
         //股票代码
-        "ticker": "AAPL"
+        "symbol": "DJIA"
       },
       {
-        "company_name": "GOOGLE",
-        "ticker": "GOOG"
+        "company_name": "标普500指数",
+        "symbol": "ES=F"
       },
       {
-        "company_name": "MICROSOFT",
-        "ticker": "MSFT"
+        "company_name": "纳斯达克综合指数",
+        "symbol": "NQ=F"
       },
       {
-        "company_name": "AMAZON",
-        "ticker": "AMZN"
+        "company_name": "英国富时100指数",
+        "symbol": "^FTSE"
+      },
+      {
+        "company_name": "德国DAX指数",
+        "symbol": "^GDAXI"
+      },
+      {
+        "company_name": "法国CAC40指数",
+        "symbol": "^FCHI"
+      },
+      {
+        "company_name": "日经225指数",
+        "symbol": "^N225"
+      },
+      {
+        "company_name": "香港恒生指数",
+        "symbol": "^HSI"
+      },
+      {
+        "company_name": "沪深300指数",
+        "symbol": "000300.SS"
       }
     ]
   }
@@ -93,223 +113,235 @@ msg: "APINotFound": "API方法有误",
 
 #### 2.2 获取某股票当天实时数据
 
-- POST {host}/GetFinanceLiveInfo
+- POST {host}/GetFinanceLive
 
 ##### 2.2.1 请求参数
 
 | 名称     | 位置   | 类型     | 必选  | 说明               |
 |--------|------|--------|-----|------------------|
-| ticker | body | string | 是   | 股票代码             |
+| symbol | body | string | 是   | 股票代码             |
 
 ##### 2.2.2 返回示例
+
+- 前端注意判空，当天9:30前或者周末节假日没有数据返回
 
 ```json
 {
   "Code": 0,
   "Data": {
-    "Meta": {
-      "Currency": "CNY",
-      "Symbol": "002594.SZ",
-      "ExchangeName": "SHZ",
-      "InstrumentType": "EQUITY",
-      "FirstTradeDate": 1309397400,
-      "gmtoffset": 28800,
-      "Timezone": "CST",
-      "ExchangeTimezoneName": "Asia/Shanghai",
-      "CurrentTradingPeriod": {
-        "Pre": {
-          "Timezone": "CST",
-          "End": 1747186200,
-          "Start": 1747186200,
-          "gmtoffset": 28800
-        },
-        "Regular": {
-          "Timezone": "CST",
-          "End": 1747206000,
-          "Start": 1747186200,
-          "gmtoffset": 28800
-        },
-        "Post": {
-          "Timezone": "CST",
-          "End": 1747206000,
-          "Start": 1747206000,
-          "gmtoffset": 28800
-        }
+    //股票指标数据
+    "indicators": [
+      {
+        //时间戳（秒） 2025-05-15 09:30:00
+        "timestamp": 1747272600,
+        //最低价
+        "low": 370.5,
+        //成交量
+        "volume": 0,
+        //最高价
+        "high": 372.8800048828125,
+        //开盘价
+        "open": 372.79998779296875,
+        //收盘价
+        "close": 370.5,
+        "adjclose": 0
       },
-      "DataGranularity": "1m",
-      "ValidRanges": [
-        "1d",
-        "5d",
-        "1mo",
-        "3mo",
-        "6mo",
-        "1y",
-        "2y",
-        "5y",
-        "10y",
-        "ytd",
-        "max"
-      ]
-    },
-    "Timestamp": [
-      1747191240,
-      1747191300,
-      1747191360,
-      1747191420,
-      1747191480,
-      1747191540,
-      1747191570
+      {
+        //2025-05-15 09:31:00
+        "timestamp": 1747272660,
+        "low": 370.20001220703125,
+        "volume": 146550,
+        "high": 371.0799865722656,
+        "open": 370.8900146484375,
+        "close": 370.760009765625,
+        "adjclose": 0
+      },
+      {
+        //2025-05-15 09:32:00
+        "timestamp": 1747272720,
+        "low": 370.6000061035156,
+        "volume": 159900,
+        "high": 371.07000732421875,
+        "open": 370.760009765625,
+        "close": 370.739990234375,
+        "adjclose": 0
+      }
     ],
-    "Indicators": {
-      "Quote": [
-        {
-          "Low": [
-            364.54998779296875,
-            365.2699890136719,
-            365.29998779296875,
-            365.5400085449219,
-            364.7300109863281,
-            364.7300109863281,
-            365.80999755859375
-          ],
-          "Volume": [
-            0,
-            108200,
-            105900,
-            76100,
-            152800,
-            119550,
-            0
-          ],
-          "High": [
-            367.6000061035156,
-            367.79998779296875,
-            367.79998779296875,
-            367.989990234375,
-            368,
-            0,
-            367.8500061035156
-          ],
-          "Open": [
-            367.6000061035156,
-            367.6000061035156,
-            367.7900085449219,
-            367.7900085449219,
-            367.989990234375,
-            0,
-            367.8500061035156
-          ],
-          "Close": [
-            367.4800109863281,
-            367.70001220703125,
-            367.7900085449219,
-            367.989990234375,
-            367.9800109863281,
-            0,
-            367.8500061035156
-          ]
-        }
-      ],
-      "Unadjclose": null,
-      "Adjclose": null
+    //股票元信息
+    "meta": {
+      "currency": "CNY",
+      "symbol": "002594.SZ",
+      "exchange_name": "SHZ",
+      "instrument_type": "EQUITY",
+      "first_trade_date": 1309397400,
+      "gmt_offset": 28800,
+      "timezone": "CST",
+      "exchange_timezone_name": "Asia/Shanghai",
+      "fifty_two_week_high": 403.4,
+      "fifty_two_week_low": 206.58,
+      "regular_market_day_high": 385,
+      "regular_market_day_low": 369.28,
+      "regular_market_volume": 20880137,
+      "long_name": "BYD Company Limited",
+      "short_name": "BYD COMPANY LTD"
+    },
+    //昨天收盘价
+    "yesterday_close": 373.1000061035156
+  }
+}
+```
+
+#### 2.3 某股票的不同Period的数据
+
+- POST {host}/GetFinanceInfo
+
+##### 2.3.1 请求参数
+
+| 名称     | 位置   | 类型     | 必选  | 说明                                      |
+|--------|------|--------|-----|-----------------------------------------|
+| symbol | body | string | 是   | 股票代码                                    |
+| period | body | string | 是   | 时段  示例： 1D   1W   1M   3M   6M  YTD  1Y |
+
+- 注意 period = 1D 时是当天间隔1分钟的实时数据
+
+##### 2.3.2 返回示例
+
+- 示例请求参数：symbol=0770.HK  period=1W
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    //股票指标数据
+    "indicators": [
+      {
+        //时间戳(秒)  20250509
+        "timestamp": 1746754200,
+        "low": 492,
+        "volume": 13777285,
+        "high": 503.5,
+        "open": 500,
+        "close": 494.6000061035156,
+        "adjclose": 0
+      },
+      {
+        //20250512
+        "timestamp": 1747013400,
+        "low": 499,
+        "volume": 35846811,
+        "high": 521.5,
+        "open": 504,
+        "close": 517.5,
+        "adjclose": 0
+      },
+      {
+        //20250513
+        "timestamp": 1747099800,
+        "low": 505.5,
+        "volume": 23119901,
+        "high": 520,
+        "open": 520,
+        "close": 506,
+        "adjclose": 0
+      },
+      {
+        //20250514
+        "timestamp": 1747186200,
+        "low": 510.5,
+        "volume": 24294663,
+        "high": 521,
+        "open": 512,
+        "close": 521,
+        "adjclose": 0
+      },
+      {
+        //20250515
+        "timestamp": 1747272600,
+        "low": 515,
+        "volume": 32799956,
+        "high": 532,
+        "open": 531.5,
+        "close": 520,
+        "adjclose": 0
+      },
+      {
+        //20250516
+        "timestamp": 1747358961,
+        "low": 515,
+        "volume": 823933,
+        "high": 532,
+        "open": 531.5,
+        "close": 510.5,
+        "adjclose": 0
+      }
+    ],
+    //股票的元信息
+    "meta": {
+      "currency": "HKD",
+      "symbol": "0700.HK",
+      "exchange_name": "HKG",
+      "instrument_type": "EQUITY",
+      "first_trade_date": 1087349400,
+      "gmt_offset": 28800,
+      "timezone": "HKT",
+      "exchange_timezone_name": "Asia/Hong_Kong",
+      "fifty_two_week_high": 547,
+      "fifty_two_week_low": 349,
+      "regular_market_day_high": 532,
+      "regular_market_day_low": 515,
+      "regular_market_volume": 823933,
+      "long_name": "TENCENT",
+      "short_name": "TENCENT"
     }
   }
 }
 ```
 
-#### 2.3 某股票某段时间的数据
+#### 2.4 搜索股票信息
 
-- POST {host}/GetFinanceList
+- POST {host}/SearchFinance
 
-##### 2.3.1 请求参数
+##### 2.4.1 请求参数
 
-| 名称     | 位置   | 类型     | 必选  | 说明                            |
-|--------|------|--------|-----|-------------------------------|
-| start  | body | string | 是   | 开始日期  yyyy-mm-dd 例如2025-05-14 |
-| end    | body | string | 是   | 结束日期  yyyy-mm-dd 例如2025-05-14 |
-| ticker | body | string | 是   | 股票代码                          |
+| 名称     | 位置   | 类型     | 必选  | 说明                                      |
+|--------|------|--------|-----|-----------------------------------------|
+| symbol | body | string | 是   | 股票代码                                    |
 
-##### 2.3.2 返回示例
+##### 2.4.2 返回示例
+
+- 前端注意判空
 
 ```json
 {
   "Code": 0,
   "Data": {
-    "Meta": {
-      "Currency": "CNY",
-      "Symbol": "002594.SZ",
-      "ExchangeName": "SHZ",
-      "InstrumentType": "EQUITY",
-      "FirstTradeDate": 1309397400,
-      "gmtoffset": 28800,
-      "Timezone": "CST",
-      "ExchangeTimezoneName": "Asia/Shanghai",
-      "CurrentTradingPeriod": {
-        "Pre": {
-          "Timezone": "CST",
-          "End": 1747186200,
-          "Start": 1747186200,
-          "gmtoffset": 28800
-        },
-        "Regular": {
-          "Timezone": "CST",
-          "End": 1747206000,
-          "Start": 1747186200,
-          "gmtoffset": 28800
-        },
-        "Post": {
-          "Timezone": "CST",
-          "End": 1747206000,
-          "Start": 1747206000,
-          "gmtoffset": 28800
-        }
-      },
-      "DataGranularity": "1d",
-      "ValidRanges": [
-        "1d",
-        "5d",
-        "1mo",
-        "3mo",
-        "6mo",
-        "1y",
-        "2y",
-        "5y",
-        "10y",
-        "ytd",
-        "max"
-      ]
-    },
-    "Timestamp": [
-      1747191891
+    "indicators": [
+      {
+        "timestamp": 1747363254,
+        "low": 508,
+        "volume": 8149403,
+        "high": 517,
+        "open": 509.5,
+        "close": 510,
+        "adjclose": 0
+      }
     ],
-    "Indicators": {
-      "Quote": [
-        {
-          "Low": [
-            363.3599853515625
-          ],
-          "Volume": [
-            5311390
-          ],
-          "High": [
-            370
-          ],
-          "Open": [
-            360.75
-          ],
-          "Close": [
-            367.20001220703125
-          ]
-        }
-      ],
-      "Unadjclose": null,
-      "Adjclose": [
-        {
-          "Adjclose": [
-            367.20001220703125
-          ]
-        }
-      ]
+    "meta": {
+      "currency": "HKD",
+      "symbol": "0700.HK",
+      "exchange_name": "HKG",
+      "instrument_type": "EQUITY",
+      "first_trade_date": 1087349400,
+      "gmt_offset": 28800,
+      "timezone": "HKT",
+      "exchange_timezone_name": "Asia/Hong_Kong",
+      "fifty_two_week_high": 547,
+      "fifty_two_week_low": 349,
+      "regular_market_day_high": 517,
+      "regular_market_day_low": 508,
+      "regular_market_volume": 8149403,
+      "long_name": "TENCENT",
+      "short_name": "TENCENT"
     }
   }
 }

@@ -10,6 +10,13 @@ type Stock struct {
 		GmtOffset            int64 `json:"gmtoffset"`
 		Timezone             string
 		ExchangeTimezoneName string
+		FiftyTwoWeekHigh     float64
+		FiftyTwoWeekLow      float64
+		RegularMarketDayHigh float64
+		RegularMarketDayLow  float64
+		RegularMarketVolume  float64
+		LongName             string
+		ShortName            string
 		CurrentTradingPeriod struct {
 			Pre     TradingPeriod
 			Regular TradingPeriod
