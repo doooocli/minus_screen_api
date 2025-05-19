@@ -25,10 +25,10 @@ func GetChoiceNewsCache(cacheNum int) ([]*model.NewsData, error) {
 		}
 	)
 	list := []*model.NewsData{}
-	isset, err := db.SysRedis().Key(NewsChoiceDataCacheDataPrefix).Exists().Bool()
+	isset, _ := db.SysRedis().Key(NewsChoiceDataCacheDataPrefix).Exists().Bool()
 	if isset {
 		cacheData, _ := db.SysRedis().String(NewsChoiceDataCacheDataPrefix).Get().String()
-		err = libcom.JsonDecode(cacheData, &list)
+		err := libcom.JsonDecode(cacheData, &list)
 		if err != nil {
 			log.Err(fmt.Sprintf("%v ", err))
 		}
