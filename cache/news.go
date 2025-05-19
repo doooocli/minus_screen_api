@@ -1,0 +1,81 @@
+package cache
+
+import (
+	"fmt"
+	"go.manyji.com/lib/formatStruct"
+	"go.manyji.com/lib/log"
+	"go.manyji.com/lib/redis"
+	"minus_screen_api/internal/db"
+	"minus_screen_api/internal/model"
+	libcom "minus_screen_api/internal/server/com"
+	"strings"
+)
+
+var (
+	NewsViewCacheDataPrefix       = "newsViewCacheData"
+	NewsChoiceDataCacheDataPrefix = "newsChoiceDataCacheData"
+)
+
+// 获取缓存数据
+func GetChoiceNewsCache(cacheNum int) ([]*model.NewsData, error) {
+	var (
+		conds = []string{
+			"status = 2",
+			"deleted = 0",
+		}
+	)
+	list := []*model.NewsData{}
+	isset, err := db.SysRedis().Key(NewsChoiceDataCacheDataPrefix).Exists().Bool()
+	if isset {
+		cacheData, _ := db.SysRedis().String(NewsChoiceDataCacheDataPrefix).Get().String()
+		err = libcom.JsonDecode(cacheData, &list)
+		if err != nil {
+			log.Err(fmt.Sprintf("%v ", err))
+		}
+		return list, err
+	}
+	var (
+		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsData{}, "content", "views").ColsToString()+
+			" FROM news "+
+			"WHERE %v  ORDER BY published DESC LIMIT ? ", strings.Join(conds, " AND "))
+	)
+	log.Info(fmt.Sprintf("获取精选资讯列表:%v 条", cacheNum))
+	row, err := db.DB().Query(querySQL, cacheNum)
+	if err != nil {
+		log.Err(fmt.Sprintf("GetChoiceNews %+v %+v", querySQL, err))
+		return list, err
+	}
+	defer row.Close()
+	for row.Next() {
+		info := &model.NewsData{}
+		if err := row.Scan(formatStruct.ParseStructFields(info, "content", "views").GetPtrs()...); err != nil {
+			log.Err(fmt.Sprintf("%+v %+v", querySQL, err))
+			continue
+		}
+		list = append(list, info)
+	}
+	if len(list) == 0 {
+		return list, nil
+	}
+	_Json, err := libcom.JsonEncode(list)
+	err = db.SysRedis().String(NewsChoiceDataCacheDataPrefix).Set(_Json).Error()
+	db.SysRedis().Key(NewsChoiceDataCacheDataPrefix).Expire(1800).Error()
+	if err != nil {
+		log.Err(fmt.Sprintf("GetChoiceNews 缓存数据失败 %v", err))
+	}
+	return list, nil
+}
+
+// 获取查看次数缓存
+func GetNewsViewsCache(id int64) (int64, error) {
+	return db.SysRedis().Zset(NewsViewCacheDataPrefix).ZScore(id).Int64()
+}
+
+// 保存查看次数缓存
+func SaveNewsViewCache(id int64) error {
+	item := &redis.ZData{
+		Score:  1,
+		Member: id,
+	}
+	return db.SysRedis().Zset(NewsViewCacheDataPrefix).ZIncrBy(item).Error()
+}
