@@ -102,7 +102,7 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 	for row.Next() {
 		info := &model.NewsData{}
 		if err := row.Scan(formatStruct.ParseStructFields(info, "content", "views").GetPtrs()...); err != nil {
-			log.Err(fmt.Sprintf("%+v  %+v", querySQL, err))
+			log.Err(fmt.Sprintf("%v  %+v", querySQL, err))
 			continue
 		}
 		info.Views, _ = cache.GetNewsViewsCache(info.Id)
@@ -124,7 +124,7 @@ func (h *NewsHandler) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 	row := db.DB().QueryRow(querySql, ctx.Args.Get("id"))
 	err := row.Scan(formatStruct.ParseStructFields(info, "views").GetPtrs()...)
 	if err != nil {
-		log.Err(fmt.Sprintf("GetNewsInfo %+v  %+v", querySql, ctx.Args.Get("id"), err))
+		log.Err(fmt.Sprintf("GetNewsInfo %v  %v %+v", querySql, ctx.Args.Get("id"), err))
 		return nil, err
 	}
 	//访问量加1
