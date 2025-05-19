@@ -136,6 +136,8 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 	if ctx.Args.Has("page_size") && ctx.Args.Get("page_size") != "" {
 		pageSize = convert.Atoi(ctx.Args.Get("page_size"))
 	}
+	count := 0
+	db.DB().QueryRow(fmt.Sprintf("SELECT COUNT(*) as count FROM `news` WHERE %v", strings.Join(conds, " AND "))).Scan(&count)
 	var (
 		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsData{}, "content", "views").ColsToString()+
 			" FROM news "+
@@ -159,7 +161,8 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 		list = append(list, info)
 	}
 	return map[string]interface{}{
-		"list": list,
+		"list":  list,
+		"total": count,
 	}, nil
 }
 
