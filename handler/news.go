@@ -79,7 +79,7 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 		}
 		_Json, err := libcom.JsonEncode(list)
 		err = db.SysRedis().String(NewsChoiceDataCacheDataPrefix).Set(_Json).Error()
-		err = db.SysRedis().Key(NewsChoiceDataCacheDataPrefix).Expire(1800).Error()
+		db.SysRedis().Key(NewsChoiceDataCacheDataPrefix).Expire(1800).Error()
 		if err != nil {
 			log.Err(fmt.Sprintf("GetChoiceNews 缓存数据失败 %v", err))
 		}
