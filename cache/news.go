@@ -39,7 +39,6 @@ func GetChoiceNewsCache(cacheNum int) ([]*model.NewsData, error) {
 			" FROM news "+
 			"WHERE %v  ORDER BY published DESC LIMIT ? ", strings.Join(conds, " AND "))
 	)
-	log.Info(fmt.Sprintf("获取精选资讯列表:%v 条", cacheNum))
 	row, err := db.DB().Query(querySQL, cacheNum)
 	if err != nil {
 		log.Err(fmt.Sprintf("GetChoiceNews %+v %+v", querySQL, err))

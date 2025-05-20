@@ -91,7 +91,6 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 			" FROM news "+
 			"WHERE %v  ORDER BY published DESC LIMIT ? OFFSET ?", strings.Join(conds, " AND "))
 	)
-	log.Info(fmt.Sprintf("获取新闻列表:%v  page_size:%v page_index:%v", querySQL, pageSize, (pageIndex-1)*pageSize))
 	row, err := db.DB().Query(querySQL, pageSize, (pageIndex-1)*pageSize)
 	if err != nil {
 		log.Err(fmt.Sprintf("GetNews %+v %+v", querySQL, err))
