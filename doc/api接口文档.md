@@ -432,7 +432,7 @@ msg: "APINotFound": "API方法有误",
                 "description": "5月14日，Square Enix宣布将取消正在开发中的《王国之心》系列游戏《王国之心 Missing-Link》的开发。停止开发的理由是“虽然我们一直在进行开发和调整，以便让更多人能够享受游戏的乐趣，但我们认为长期提供让所有人满意的服务会很困难，所以决定终止开发，非常抱歉。”但公告中表示《王国之心4》正在制作中，还请各位玩家期待新作。",
                 "content": "",
                 "link": "https://www.gcores.com/articles/198705",
-                "views": 3
+                "views": 0
             },
             {
                 "id": 22,
@@ -443,7 +443,8 @@ msg: "APINotFound": "API方法有误",
                 "link": "https://www.gcores.com/articles/198673",
                 "views": 0
             }
-        ]
+        ],
+        "total": 55
     }
 }
 ```
@@ -452,17 +453,17 @@ msg: "APINotFound": "API方法有误",
 
 
 
-#### 3.2 资讯列表
+#### 3.3 资讯详情
 
 - POST {host}/GetNewsInfo
 
-##### 3.2.1 请求参数
+##### 3.3.1 请求参数
 
 | 名称 | 位置 | 类型 | 必选 | 说明   |
 | ---- | ---- | ---- | ---- | ------ |
 | id   | body | int  | 是   | 资讯id |
 
-##### 3.2.2 返回示例
+##### 3.3.2 返回示例
 
 ```json
 {
