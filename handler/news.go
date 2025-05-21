@@ -130,7 +130,6 @@ func (h *NewsHandler) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 	err = cache.SaveNewsViewCache(info.Id)
 	if err != nil {
 		log.Err(fmt.Sprintf("NewsViewCacheData  %v  %+v", ctx.Args.Get("id"), err))
-		return nil, err
 	}
 	info.Views, _ = cache.GetNewsViewsCache(info.Id)
 	return map[string]interface{}{
