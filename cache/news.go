@@ -17,9 +17,10 @@ var (
 )
 
 // 获取缓存数据
-func GetChoiceNewsCache(cacheNum int) ([]*model.NewsData, error) {
+func GetChoiceNewsCache() ([]*model.NewsData, error) {
 	var (
-		conds = []string{
+		cacheNum = 30
+		conds    = []string{
 			"status = 2",
 			"deleted = 0",
 		}

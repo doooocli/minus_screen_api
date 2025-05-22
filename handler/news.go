@@ -22,13 +22,12 @@ type NewsHandler struct {
 // 获取精选资讯
 func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 	var (
-		num      = 5
-		cacheNum = 30
+		num = 5
 	)
 	if ctx.Args.Has("num") && ctx.Args.Get("num") != "" {
 		num = convert.Atoi(ctx.Args.Get("num"))
 	}
-	list, err := cache.GetChoiceNewsCache(cacheNum)
+	list, err := cache.GetChoiceNewsCache()
 	if err != nil {
 		return nil, err
 	}
