@@ -484,3 +484,204 @@ msg: "APINotFound": "API方法有误",
 
 
 
+
+
+### 4. 天气相关
+
+#### 4.1 城市位置信息
+
+- POST {host}/GetCityInfo
+
+##### 4.1.1 请求参数
+
+| 名称     | 位置 | 类型   | 必选           | 说明                                                         |
+| -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
+| location | body | string | 是             | 需要查询地区的名称，支持文字、以英文逗号分隔的[经度,纬度坐标](https://dev.qweather.com/docs/resource/glossary/#coordinate)（十进制，最多支持小数点后两位）、[LocationID](https://dev.qweather.com/docs/resource/glossary/#locationid)或[Adcode](https://dev.qweather.com/docs/resource/glossary/#adcode)（仅限中国城市）。例如 `location=北京` 或 `location=116.41,39.92` |
+| lang     | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言 |
+
+##### 4.1.2 返回示例
+
+* 接口返回的城市信息 可以缓存在本地，location.id可以用作后续接口参数
+
+```json
+{
+    "Code": 0,
+    "Data": {
+        "location": {
+            "name": "崇阳",
+            "id": "101200704",
+            "lat": "29.54101",
+            "lon": "114.04996",
+            "adm2": "咸宁",
+            "adm1": "湖北省",
+            "country": "中国",
+            "tz": "Asia/Shanghai",
+            "utcOffset": "+08:00",
+            "isDst": "0",
+            "type": "city",
+            "rank": "35",
+            "fxLink": "https://www.qweather.com/weather/chongyang-101200704.html"
+        }
+    }
+}
+```
+
+
+
+#### 4.2 获取实时天气
+
+- POST {host}/GetNowWeather
+
+##### 4.2.1 请求参数
+
+| 名称     | 位置 | 类型   | 必选           | 说明                                                         |
+| -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
+| location | body | string | 是             | 需要查询地区的名称，支持文字、以英文逗号分隔的[经度,纬度坐标](https://dev.qweather.com/docs/resource/glossary/#coordinate)（十进制，最多支持小数点后两位）、[LocationID](https://dev.qweather.com/docs/resource/glossary/#locationid)或[Adcode](https://dev.qweather.com/docs/resource/glossary/#adcode)（仅限中国城市）。例如 `location=北京` 或 `location=116.41,39.92` |
+| lang     | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言 |
+| unit     | body | string | 否（默认 m）   | 数据单位设置，可选值包括`unit=m`（公制单位，默认）和`unit=i`（英制单位）。更多选项和说明参考[度量衡单位](https://dev.qweather.com/docs/resource/unit)。 |
+
+##### 4.2.2 返回示例
+
+```json
+{
+    "Code": 0,
+    "Data": {
+        "now": {
+            "obsTime": "2025-05-23T15:24+08:00",
+            "temp": "22",
+            "feelsLike": "21",
+            "icon": "104",
+            "text": "阴",
+            "wind360": "0",
+            "windDir": "北风",
+            "windScale": "2",
+            "windSpeed": "7",
+            "humidity": "38",
+            "precip": "0.0",
+            "pressure": "1011",
+            "vis": "24",
+            "cloud": "91",
+            "dew": "9"
+        }
+    }
+}
+```
+
+
+
+#### 4.3 获取**每日天气预报**
+
+- POST {host}/GetDayWeather
+
+##### 4.3.1 请求参数
+
+| 名称     | 位置 | 类型   | 必选           | 说明                                                         |
+| -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
+| location | body | string | 是             | 需要查询地区的名称，支持文字、以英文逗号分隔的[经度,纬度坐标](https://dev.qweather.com/docs/resource/glossary/#coordinate)（十进制，最多支持小数点后两位）、[LocationID](https://dev.qweather.com/docs/resource/glossary/#locationid)或[Adcode](https://dev.qweather.com/docs/resource/glossary/#adcode)（仅限中国城市）。例如 `location=北京` 或 `location=116.41,39.92` |
+| lang     | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言 |
+| unit     | body | string | 否（默认 m）   | 数据单位设置，可选值包括`unit=m`（公制单位，默认）和`unit=i`（英制单位）。更多选项和说明参考[度量衡单位](https://dev.qweather.com/docs/resource/unit)。 |
+| day      | body | int    | 否（默认3）    | 预报天数，支持最多30天预报，可选值：3,7,10,15,30             |
+
+##### 4.3.2 返回示例
+
+```json
+{
+    "Code": 0,
+    "Data": {
+        "daily": [
+            {
+                "fxDate": "2025-05-23",
+                "sunrise": "04:54",
+                "sunset": "19:30",
+                "moonrise": "02:15",
+                "moonset": "15:11",
+                "moonPhase": "残月",
+                "moonPhaseIcon": "807",
+                "tempMax": "22",
+                "tempMin": "12",
+                "iconDay": "104",
+                "textDay": "阴",
+                "iconNight": "151",
+                "textNight": "多云",
+                "wind360Day": "0",
+                "windDirDay": "北风",
+                "windScaleDay": "1-3",
+                "windSpeedDay": "3",
+                "wind360Night": "270",
+                "windDirNight": "西风",
+                "windScaleNight": "1-3",
+                "windSpeedNight": "3",
+                "humidity": "36",
+                "precip": "0.0",
+                "pressure": "1009",
+                "vis": "25",
+                "cloud": "6",
+                "uvIndex": "6"
+            },
+            {
+                "fxDate": "2025-05-24",
+                "sunrise": "04:53",
+                "sunset": "19:31",
+                "moonrise": "02:41",
+                "moonset": "16:26",
+                "moonPhase": "残月",
+                "moonPhaseIcon": "807",
+                "tempMax": "28",
+                "tempMin": "15",
+                "iconDay": "100",
+                "textDay": "晴",
+                "iconNight": "150",
+                "textNight": "晴",
+                "wind360Day": "225",
+                "windDirDay": "西南风",
+                "windScaleDay": "1-3",
+                "windSpeedDay": "3",
+                "wind360Night": "225",
+                "windDirNight": "西南风",
+                "windScaleNight": "1-3",
+                "windSpeedNight": "3",
+                "humidity": "24",
+                "precip": "0.0",
+                "pressure": "1005",
+                "vis": "25",
+                "cloud": "0",
+                "uvIndex": "10"
+            },
+            {
+                "fxDate": "2025-05-25",
+                "sunrise": "04:53",
+                "sunset": "19:32",
+                "moonrise": "03:08",
+                "moonset": "17:44",
+                "moonPhase": "残月",
+                "moonPhaseIcon": "807",
+                "tempMax": "28",
+                "tempMin": "17",
+                "iconDay": "100",
+                "textDay": "晴",
+                "iconNight": "150",
+                "textNight": "晴",
+                "wind360Day": "225",
+                "windDirDay": "西南风",
+                "windScaleDay": "1-3",
+                "windSpeedDay": "3",
+                "wind360Night": "45",
+                "windDirNight": "东北风",
+                "windScaleNight": "1-3",
+                "windSpeedNight": "3",
+                "humidity": "44",
+                "precip": "0.0",
+                "pressure": "1008",
+                "vis": "24",
+                "cloud": "1",
+                "uvIndex": "10"
+            }
+        ]
+    }
+}
+```
+
+
+
+
+

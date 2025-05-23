@@ -22,15 +22,14 @@ type NewsHandler struct {
 // 获取精选资讯
 func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 	var (
-		num      = 5
-		cacheNum = 30
+		num = 5
 	)
 	if ctx.Args.Has("num") && ctx.Args.Get("num") != "" {
 		num = convert.Atoi(ctx.Args.Get("num"))
 	}
-	list, err := cache.GetChoiceNewsCache(cacheNum)
+	list, err := cache.GetChoiceNewsCache()
 	if err != nil {
-		return nil, err
+		return nil, errors.New(errorMsg.DataError)
 	}
 	if num >= len(list) {
 		return map[string]interface{}{
@@ -94,7 +93,7 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 	row, err := db.DB().Query(querySQL, pageSize, (pageIndex-1)*pageSize)
 	if err != nil {
 		log.Err(fmt.Sprintf("GetNews %+v %+v", querySQL, err))
-		return nil, err
+		return nil, errors.New(errorMsg.DataError)
 	}
 	defer row.Close()
 	list := []*model.NewsData{}
@@ -124,7 +123,7 @@ func (h *NewsHandler) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 	err := row.Scan(formatStruct.ParseStructFields(info, "views").GetPtrs()...)
 	if err != nil {
 		log.Err(fmt.Sprintf("GetNewsInfo %v  %v %+v", querySql, ctx.Args.Get("id"), err))
-		return nil, err
+		return nil, errors.New(errorMsg.DataError)
 	}
 	//访问量加1
 	err = cache.SaveNewsViewCache(info.Id)
