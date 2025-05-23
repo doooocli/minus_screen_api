@@ -165,7 +165,7 @@ func geApiData(apiUrl string) (string, error) {
 		return "", err
 	}
 	// 创建请求
-	req, err := http.NewRequest("GET", fmt.Sprintf("%s%s", cache.ApiUrl, apiUrl), nil)
+	req, err := http.NewRequest("GET", fmt.Sprintf("%s%s", cache.HFApi["apiUrl"], apiUrl), nil)
 	if err != nil {
 		log.Err("geApiData 创建请求失败: ", err)
 		return "", err

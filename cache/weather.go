@@ -11,19 +11,18 @@ import (
 	"time"
 )
 
-const (
-	ApiUrl        = "https://mb487qrcgc.re.qweatherapi.com"
-	PrivateKeyPEM = `-----BEGIN PRIVATE KEY-----
-MC4CAQAwBQYDK2VwBCIEIJIopUYkAmWSS+faG6uINdI5do8NS3/Q+QXJjnS76+Y1
------END PRIVATE KEY-----`
-	ProjectID = "4D2EBCBFRC"
-	KeyID     = "K65EAB3CCM"
-)
-
 var (
 	WeatherTokenCachePrefix = "weatherToken"
 	WeatherDataCachePrefix  = "weatherData"
 	WeatherDayCachePrefix   = "weatherDay"
+	HFApi                   = map[string]string{
+		"apiUrl":    "https://mb487qrcgc.re.qweatherapi.com",
+		"projectId": "4D2EBCBFRC",
+		"keyId":     "K65EAB3CCM",
+		"privateKey": `-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VwBCIEIJIopUYkAmWSS+faG6uINdI5do8NS3/Q+QXJjnS76+Y1
+-----END PRIVATE KEY-----`,
+	}
 )
 
 // 获取jwttoken
@@ -33,7 +32,7 @@ func GetWeatherTokenCache() (string, error) {
 		return cacheToken, err
 	}
 	// 解析PEM格式的私钥
-	block, _ := pem.Decode([]byte(PrivateKeyPEM))
+	block, _ := pem.Decode([]byte(HFApi["privateKey"]))
 	if block == nil {
 		log.Err("GetWeatherTokenCache 无法解析PEM格式的私钥")
 		return "", err
@@ -55,12 +54,12 @@ func GetWeatherTokenCache() (string, error) {
 	claims := jwt.MapClaims{
 		"iat": jwt.NewNumericDate(time.Now().Add(-30 * time.Second)), // 30秒前
 		"exp": jwt.NewNumericDate(time.Now().Add(2 * time.Hour)),     // 15分钟后
-		"sub": ProjectID,
+		"sub": HFApi["projectId"],
 	}
 
 	// 创建token
 	token := jwt.NewWithClaims(jwt.SigningMethodEdDSA, claims)
-	token.Header["kid"] = KeyID
+	token.Header["kid"] = HFApi["keyId"]
 
 	// 签名并获取完整的编码后的token
 	tokenString, err := token.SignedString(ed25519PrivateKey)
