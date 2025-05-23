@@ -105,10 +105,9 @@ func (h *WeatherHandler) GetNowWeather(ctx *server.Context) (interface{}, error)
 func (h *WeatherHandler) GetDayWeather(ctx *server.Context) (interface{}, error) {
 	apiPath := "/v7/weather/"
 	var (
-		lang     = "zh"
-		unit     = "m"
-		day      = 3
-		cacheExp = 24 * 3600
+		lang = "zh"
+		unit = "m"
+		day  = 3
 	)
 	if !ctx.Args.Has("location") || ctx.Args.Get("location") == "" {
 		return nil, errors.New(errorMsg.ParamError)
@@ -133,13 +132,13 @@ func (h *WeatherHandler) GetDayWeather(ctx *server.Context) (interface{}, error)
 		"unit":     unit,
 	}
 	apiUrl := createUrl(apiPath, params)
-	apiData, err := cache.GetWeatherDataCache(apiUrl)
+	apiData, err := cache.GetWeatherDayCache(apiUrl)
 	if apiData == "" {
 		apiData, err = geApiData(apiUrl)
 		if err != nil {
 			return nil, errors.New(errorMsg.DataError)
 		}
-		err = cache.SaveWeatherDataCache(apiUrl, apiData, cacheExp)
+		err = cache.SaveWeatherDayCache(apiUrl, apiData)
 		if err != nil {
 			log.Err("SaveWeatherDataCache url : %s error: %s", apiUrl, err.Error())
 		}

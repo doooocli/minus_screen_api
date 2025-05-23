@@ -23,6 +23,7 @@ MC4CAQAwBQYDK2VwBCIEIJIopUYkAmWSS+faG6uINdI5do8NS3/Q+QXJjnS76+Y1
 var (
 	WeatherTokenCachePrefix = "weatherToken"
 	WeatherDataCachePrefix  = "weatherData"
+	WeatherDayCachePrefix   = "weatherDay"
 )
 
 // 获取jwttoken
@@ -85,5 +86,25 @@ func SaveWeatherDataCache(url string, cacheData string, exp int) error {
 	k := fmt.Sprintf("%s_%s", WeatherDataCachePrefix, url)
 	err := db.SysRedis().String(k).Set(cacheData).Error()
 	_ = db.SysRedis().Key(k).Expire(exp).Error()
+	return err
+}
+
+// 获取每日天气预报缓存
+func GetWeatherDayCache(url string) (string, error) {
+	return db.SysRedis().String(fmt.Sprintf("%s_%s", WeatherDayCachePrefix, url)).Get().String()
+}
+
+// 保存每日天气预报缓存
+func SaveWeatherDayCache(url string, cacheData string) error {
+	loc := time.Now().Location()
+	// 计算明天凌晨的时间
+	year, month, day := time.Now().Date()
+	midnight := time.Date(
+		year, month, day, 0, 0, 0, 0, loc,
+	).AddDate(0, 0, 1)
+	timestamp := midnight.Unix()
+	k := fmt.Sprintf("%s_%s", WeatherDayCachePrefix, url)
+	err := db.SysRedis().String(k).Set(cacheData).Error()
+	_ = db.SysRedis().Key(k).ExpireAt(int(timestamp)).Error()
 	return err
 }
