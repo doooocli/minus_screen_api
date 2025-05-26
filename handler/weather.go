@@ -23,16 +23,31 @@ type WeatherHandler struct {
 func (h *WeatherHandler) GetCityInfo(ctx *server.Context) (interface{}, error) {
 	apiPath := "/geo/v2/city/lookup"
 	var (
-		lang = "zh"
+		lang   = "zh"
+		adm    = ""
+		_range = ""
+		number = "1"
 	)
 	if !ctx.Args.Has("location") || ctx.Args.Get("location") == "" {
 		return nil, errors.New(errorMsg.ParamError)
+	}
+	if ctx.Args.Has("adm") && ctx.Args.Get("adm") != "" {
+		adm = ctx.Args.Get("adm")
+	}
+	if ctx.Args.Has("range") && ctx.Args.Get("range") != "" {
+		_range = ctx.Args.Get("range")
+	}
+	if ctx.Args.Has("number") && ctx.Args.Get("number") != "" {
+		number = ctx.Args.Get("number")
 	}
 	if ctx.Args.Has("lang") && ctx.Args.Get("lang") != "" {
 		lang = ctx.Args.Get("lang")
 	}
 	params := map[string]string{
 		"location": ctx.Args.Get("location"),
+		"adm":      adm,
+		"range":    _range,
+		"number":   number,
 		"lang":     lang,
 	}
 	apiUrl := createUrl(apiPath, params)
@@ -48,7 +63,7 @@ func (h *WeatherHandler) GetCityInfo(ctx *server.Context) (interface{}, error) {
 		return nil, errors.New(errorMsg.DataError)
 	}
 	return map[string]interface{}{
-		"location": CityData.Location[0],
+		"location": CityData.Location,
 	}, nil
 }
 
