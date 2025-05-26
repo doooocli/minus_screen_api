@@ -59,7 +59,7 @@ func (h *FinanceHandler) GetRecommendTickers(ctx *server.Context) (interface{}, 
 }
 
 // 指定period 获取某股票数据
-func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (interface{}, error) {
+func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string]interface{}, error) {
 
 	var (
 		internal = yfinance.IntervalOneDay
@@ -188,16 +188,28 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 		//})
 	}
 
-	//前一天
-	preDay := time.Unix(now.Unix()-86400, 0).Format("2006-01-02")
-	ctx.Args.Add("start", preDay)
-	yesterday, err := h.getFinanceData(ctx, "1d")
+	//前一个交易日
+	ctx.Args.Add("period", "1M")
+	lastInfo, err := h.GetFinanceInfoByPeriod(ctx)
 	if err != nil {
 		log.Err("GetFinanceLiveInfo err", "1d", err)
 	}
 
-	if yesterday != nil {
-		yesterdayClose = yesterday.Indicators.Quote[0].Close[0]
+	if lastInfo != nil {
+		if item, ok := lastInfo["indicators"]; ok {
+			if list := item.([]model.StockQuote); len(list) > 0 {
+				total := len(list)
+
+				lastDay := time.Unix(list[total-1].Timestamp, 0).Day()
+				if lastDay != now.Day() {
+					yesterdayClose = list[total-1].Close
+				} else {
+					yesterdayClose = list[total-2].Close
+				}
+			}
+		}
+	} else {
+		yesterdayClose = 0
 	}
 
 	resp := map[string]interface{}{
