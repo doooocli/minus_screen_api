@@ -324,12 +324,12 @@ msg: "APINotFound": "API方法有误",
     {
       "indicators": [
         {
-          "timestamp": 1747363254,
-          "low": 508,
-          "volume": 8149403,
-          "high": 517,
-          "open": 509.5,
-          "close": 510,
+          "timestamp": 1748333282,
+          "low": 507,
+          "volume": 14998877,
+          "high": 514.5,
+          "open": 508.5,
+          "close": 512,
           "adjclose": 0
         }
       ],
@@ -344,9 +344,9 @@ msg: "APINotFound": "API方法有误",
         "exchange_timezone_name": "Asia/Hong_Kong",
         "fifty_two_week_high": 547,
         "fifty_two_week_low": 349,
-        "regular_market_day_high": 517,
-        "regular_market_day_low": 508,
-        "regular_market_volume": 8149403,
+        "regular_market_day_high": 514.5,
+        "regular_market_day_low": 507,
+        "regular_market_volume": 14998877,
         "long_name": "TENCENT",
         "short_name": "TENCENT"
       }
@@ -354,31 +354,31 @@ msg: "APINotFound": "API方法有误",
     {
       "indicators": [
         {
-          "timestamp": 1747363254,
-          "low": 508,
-          "volume": 8149403,
-          "high": 517,
-          "open": 509.5,
-          "close": 510,
+          "timestamp": 1748007000,
+          "low": 64.97000122070312,
+          "volume": 1432200,
+          "high": 65.9000015258789,
+          "open": 64.97000122070312,
+          "close": 65.76000213623047,
           "adjclose": 0
         }
       ],
       "meta": {
-        "currency": "HKD",
-        "symbol": "0700.HK",
-        "exchange_name": "HKG",
+        "currency": "USD",
+        "symbol": "TCEHY",
+        "exchange_name": "PNK",
         "instrument_type": "EQUITY",
-        "first_trade_date": 1087349400,
-        "gmt_offset": 28800,
-        "timezone": "HKT",
-        "exchange_timezone_name": "Asia/Hong_Kong",
-        "fifty_two_week_high": 547,
-        "fifty_two_week_low": 349,
-        "regular_market_day_high": 517,
-        "regular_market_day_low": 508,
-        "regular_market_volume": 8149403,
-        "long_name": "TENCENT",
-        "short_name": "TENCENT"
+        "first_trade_date": 1262701800,
+        "gmt_offset": -14400,
+        "timezone": "EDT",
+        "exchange_timezone_name": "America/New_York",
+        "fifty_two_week_high": 71.82,
+        "fifty_two_week_low": 44.96,
+        "regular_market_day_high": 65.9,
+        "regular_market_day_low": 64.63,
+        "regular_market_volume": 535358,
+        "long_name": "Tencent Holdings Limited",
+        "short_name": "Tencent Holding Ltd."
       }
     }
   ]
