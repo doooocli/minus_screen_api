@@ -9,7 +9,9 @@ import (
 
 const (
 	//yahooFinanceAPI = "https://query2.finance.yahoo.com/v8/finance/chart/{{.Symbol}}?range={{.Range}}&includePrePost=false&interval={{.Interval}}&corsDomain=finance.yahoo.com&.tsrc=finance"
-	yahooFinanceAPI = "https://query2.finance.yahoo.com/v8/finance/chart"
+	yahooFinanceBaseUrl = "https://query2.finance.yahoo.com"
+	yahooFinanceAPI     = "https://query2.finance.yahoo.com/v8/finance/chart"
+	searchUrl           = yahooFinanceBaseUrl + "/v1/finance/search"
 )
 
 var (
@@ -95,6 +97,80 @@ func doRequest(symbol string, startDate, endDate int64, interval, proxyUrl strin
 
 	// 发起一个 HTTP 请求
 	return client.Do(request)
+}
+
+func doRequestV2(reqUrl, proxyUrl string, params url.Values) (*http.Response, error) {
+
+	var (
+		client    *http.Client
+		transport *http.Transport
+	)
+
+	if len(proxyUrl) > 0 {
+		// 代理服务器的地址
+		proxyURL, err := url.Parse(proxyUrl)
+		if err != nil {
+			return nil, err
+		}
+
+		// 创建一个自定义的 Transport，并设置 Proxy
+		transport = &http.Transport{
+			Proxy: http.ProxyURL(proxyURL),
+		}
+	}
+
+	// 创建一个新的 HTTP 客户端，使用自定义的 Transport
+	client = &http.Client{
+		Transport: transport,
+	}
+	encode := params.Encode()
+
+	reqUrl = fmt.Sprintf("%v?%v", reqUrl, encode)
+	request, err := http.NewRequest(http.MethodGet, reqUrl, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	request.Header.Set("Accept", "application/json")
+	request.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36")
+	request.Header.Set("Cache-Control", "no-cache")
+	request.Header.Set("Host", "query2.finance.yahoo.com")
+
+	// 发起一个 HTTP 请求
+	return client.Do(request)
+}
+
+func SearchTicker(company, proxyUrl string) (*Search, error) {
+
+	params := url.Values{}
+	params.Set("q", company)
+	params.Set("quotesCount", "8")
+	params.Set("enableFuzzyQuery", "true")
+	params.Set("newsCount", "8")
+	params.Set("quotesQueryId", "tss_match_phrase_query")
+	params.Set("newsQueryId", "news_cie_vespa")
+	params.Set("listsCount", "8")
+	params.Set("enableCb", "true")
+	params.Set("enableNavLinks", "false")
+	params.Set("enableResearchReports", "false")
+	params.Set("enableCulturalAssets", "false")
+	params.Set("recommendedCount", "8")
+
+	result, err := doRequestV2(searchUrl, proxyUrl, params)
+	if err != nil {
+		return nil, err
+	}
+	defer result.Body.Close()
+
+	if result.StatusCode != 200 {
+		return nil, fmt.Errorf("%v Unexpected StatusCode: %d", searchUrl, result.StatusCode)
+	}
+
+	var target Search
+	if err = json.NewDecoder(result.Body).Decode(&target); err != nil {
+		return nil, err
+	}
+	return &target, nil
 }
 
 func debug(str string) {

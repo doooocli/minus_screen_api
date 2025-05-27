@@ -49,3 +49,12 @@ type TradingPeriod struct {
 	Start     int64
 	GmtOffset int64 `json:"gmtoffset"`
 }
+
+type Search struct {
+	Quotes []struct {
+		Exchange  string
+		ShortName string
+		Symbol    string
+		LongName  string
+	} `json:"quotes"`
+}

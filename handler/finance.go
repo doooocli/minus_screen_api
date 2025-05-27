@@ -266,8 +266,7 @@ func (h *FinanceHandler) GetFinanceList(ctx *server.Context) (interface{}, error
 // 搜索股票信息
 func (h *FinanceHandler) SearchFinance(ctx *server.Context) (interface{}, error) {
 	var (
-		meta     *model.StockMeta
-		quoteMap []model.StockQuote
+		list = []interface{}{}
 	)
 
 	symbol := ctx.Args.Get("symbol")
@@ -276,49 +275,21 @@ func (h *FinanceHandler) SearchFinance(ctx *server.Context) (interface{}, error)
 		return nil, errors.New(errorMsg.DataError)
 	}
 
-	stock, err := reqYfinance(symbol, 0, 0, yfinance.IntervalOneDay, proxyUrl)
+	ticker, err := yfinance.SearchTicker(symbol, proxyUrl)
 	if err != nil {
-		log.Err("getFinanceData reqYfinance err", symbol, err)
+		log.Err("getFinanceData SearchTicker err", symbol, err)
 	}
 
-	if stock != nil {
-		meta = &model.StockMeta{
-			Currency:             stock.Meta.Currency,
-			Symbol:               stock.Meta.Symbol,
-			ExchangeName:         stock.Meta.ExchangeName,
-			InstrumentType:       stock.Meta.InstrumentType,
-			FirstTradeDate:       stock.Meta.FirstTradeDate,
-			GmtOffset:            stock.Meta.GmtOffset,
-			Timezone:             stock.Meta.Timezone,
-			ExchangeTimezoneName: stock.Meta.ExchangeTimezoneName,
-			FiftyTwoWeekLow:      stock.Meta.FiftyTwoWeekLow,
-			FiftyTwoWeekHigh:     stock.Meta.FiftyTwoWeekHigh,
-			RegularMarketDayHigh: stock.Meta.RegularMarketDayHigh,
-			RegularMarketDayLow:  stock.Meta.RegularMarketDayLow,
-			RegularMarketVolume:  stock.Meta.RegularMarketVolume,
-			LongName:             stock.Meta.LongName,
-			ShortName:            stock.Meta.ShortName,
-		}
+	if ticker != nil {
 
-		quoteMap = make([]model.StockQuote, len(stock.Timestamp))
-		for index, v := range stock.Timestamp {
-			quoteMap[index] = model.StockQuote{
-				Timestamp: v,
-				Low:       stock.Indicators.Quote[0].Low[index],
-				High:      stock.Indicators.Quote[0].High[index],
-				Open:      stock.Indicators.Quote[0].Open[index],
-				Close:     stock.Indicators.Quote[0].Close[index],
-				Volume:    stock.Indicators.Quote[0].Volume[index],
+		for _, v := range ticker.Quotes {
+			if item := doSearch(v.Symbol, proxyUrl); item != nil {
+				list = append(list, item)
 			}
 		}
 	}
 
-	resp := map[string]interface{}{
-		"meta":       meta,     //股票元信息
-		"indicators": quoteMap, //数据指标
-	}
-
-	return resp, nil
+	return list, err
 }
 
 func (h *FinanceHandler) getFinanceData(ctx *server.Context, internal string) (*yfinance.Stock, error) {
@@ -358,6 +329,59 @@ func (h *FinanceHandler) getFinanceData(ctx *server.Context, internal string) (*
 
 func reqYfinance(symbol string, start, end int64, internal, proxyUrl string) (*yfinance.Stock, error) {
 	return yfinance.GetStock(symbol, start, end, internal, proxyUrl)
+}
+
+func doSearch(symbol string, proxyUrl string) interface{} {
+	var (
+		meta     *model.StockMeta
+		quoteMap []model.StockQuote
+	)
+
+	stock, err := reqYfinance(symbol, 0, 0, yfinance.IntervalOneDay, proxyUrl)
+	if err != nil {
+		log.Err("getFinanceData reqYfinance err", symbol, err)
+	}
+
+	if stock != nil {
+		meta = &model.StockMeta{
+			Currency:             stock.Meta.Currency,
+			Symbol:               stock.Meta.Symbol,
+			ExchangeName:         stock.Meta.ExchangeName,
+			InstrumentType:       stock.Meta.InstrumentType,
+			FirstTradeDate:       stock.Meta.FirstTradeDate,
+			GmtOffset:            stock.Meta.GmtOffset,
+			Timezone:             stock.Meta.Timezone,
+			ExchangeTimezoneName: stock.Meta.ExchangeTimezoneName,
+			FiftyTwoWeekLow:      stock.Meta.FiftyTwoWeekLow,
+			FiftyTwoWeekHigh:     stock.Meta.FiftyTwoWeekHigh,
+			RegularMarketDayHigh: stock.Meta.RegularMarketDayHigh,
+			RegularMarketDayLow:  stock.Meta.RegularMarketDayLow,
+			RegularMarketVolume:  stock.Meta.RegularMarketVolume,
+			LongName:             stock.Meta.LongName,
+			ShortName:            stock.Meta.ShortName,
+		}
+
+		quoteMap = make([]model.StockQuote, len(stock.Timestamp))
+		for index, v := range stock.Timestamp {
+			quoteMap[index] = model.StockQuote{
+				Timestamp: v,
+				Low:       stock.Indicators.Quote[0].Low[index],
+				High:      stock.Indicators.Quote[0].High[index],
+				Open:      stock.Indicators.Quote[0].Open[index],
+				Close:     stock.Indicators.Quote[0].Close[index],
+				Volume:    stock.Indicators.Quote[0].Volume[index],
+			}
+		}
+
+		resp := map[string]interface{}{
+			"meta":       meta,     //股票元信息
+			"indicators": quoteMap, //数据指标
+		}
+
+		return resp
+	}
+
+	return nil
 }
 
 func getRangeDate(period string) (startDate, endDate string) {

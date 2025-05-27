@@ -320,36 +320,68 @@ msg: "APINotFound": "API方法有误",
 ```json
 {
   "Code": 0,
-  "Data": {
-    "indicators": [
-      {
-        "timestamp": 1747363254,
-        "low": 508,
-        "volume": 8149403,
-        "high": 517,
-        "open": 509.5,
-        "close": 510,
-        "adjclose": 0
+  "Data": [
+    {
+      "indicators": [
+        {
+          "timestamp": 1747363254,
+          "low": 508,
+          "volume": 8149403,
+          "high": 517,
+          "open": 509.5,
+          "close": 510,
+          "adjclose": 0
+        }
+      ],
+      "meta": {
+        "currency": "HKD",
+        "symbol": "0700.HK",
+        "exchange_name": "HKG",
+        "instrument_type": "EQUITY",
+        "first_trade_date": 1087349400,
+        "gmt_offset": 28800,
+        "timezone": "HKT",
+        "exchange_timezone_name": "Asia/Hong_Kong",
+        "fifty_two_week_high": 547,
+        "fifty_two_week_low": 349,
+        "regular_market_day_high": 517,
+        "regular_market_day_low": 508,
+        "regular_market_volume": 8149403,
+        "long_name": "TENCENT",
+        "short_name": "TENCENT"
       }
-    ],
-    "meta": {
-      "currency": "HKD",
-      "symbol": "0700.HK",
-      "exchange_name": "HKG",
-      "instrument_type": "EQUITY",
-      "first_trade_date": 1087349400,
-      "gmt_offset": 28800,
-      "timezone": "HKT",
-      "exchange_timezone_name": "Asia/Hong_Kong",
-      "fifty_two_week_high": 547,
-      "fifty_two_week_low": 349,
-      "regular_market_day_high": 517,
-      "regular_market_day_low": 508,
-      "regular_market_volume": 8149403,
-      "long_name": "TENCENT",
-      "short_name": "TENCENT"
+    },
+    {
+      "indicators": [
+        {
+          "timestamp": 1747363254,
+          "low": 508,
+          "volume": 8149403,
+          "high": 517,
+          "open": 509.5,
+          "close": 510,
+          "adjclose": 0
+        }
+      ],
+      "meta": {
+        "currency": "HKD",
+        "symbol": "0700.HK",
+        "exchange_name": "HKG",
+        "instrument_type": "EQUITY",
+        "first_trade_date": 1087349400,
+        "gmt_offset": 28800,
+        "timezone": "HKT",
+        "exchange_timezone_name": "Asia/Hong_Kong",
+        "fifty_two_week_high": 547,
+        "fifty_two_week_low": 349,
+        "regular_market_day_high": 517,
+        "regular_market_day_low": 508,
+        "regular_market_volume": 8149403,
+        "long_name": "TENCENT",
+        "short_name": "TENCENT"
+      }
     }
-  }
+  ]
 }
 ```
 
