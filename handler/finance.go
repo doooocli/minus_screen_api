@@ -8,6 +8,7 @@ import (
 	"minus_screen_api/internal/server"
 	"minus_screen_api/pkg/errorMsg"
 	"minus_screen_api/pkg/yfinance"
+	"slices"
 	"time"
 )
 
@@ -171,7 +172,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 			ShortName:            stock.Meta.ShortName,
 		}
 
-		quoteMap = make([]model.StockQuote, len(stock.Timestamp))
+		quoteMap = make([]model.StockQuote, 0, len(stock.Timestamp))
 		for index, v := range stock.Timestamp {
 			quoteMap[index] = model.StockQuote{
 				Timestamp: v,
@@ -335,9 +336,10 @@ func doSearch(symbol string, proxyUrl string) interface{} {
 	var (
 		meta     *model.StockMeta
 		quoteMap []model.StockQuote
+		now      = time.Now()
 	)
 
-	stock, err := reqYfinance(symbol, 0, 0, yfinance.IntervalOneDay, proxyUrl)
+	stock, err := reqYfinance(symbol, now.Unix()-(14*daySeconds), now.Unix(), yfinance.IntervalOneDay, proxyUrl)
 	if err != nil {
 		log.Err("getFinanceData reqYfinance err", symbol, err)
 	}
@@ -361,16 +363,20 @@ func doSearch(symbol string, proxyUrl string) interface{} {
 			ShortName:            stock.Meta.ShortName,
 		}
 
-		quoteMap = make([]model.StockQuote, len(stock.Timestamp))
+		quoteMap = make([]model.StockQuote, 0, 2)
+		slices.Reverse(stock.Timestamp)
 		for index, v := range stock.Timestamp {
-			quoteMap[index] = model.StockQuote{
+			if index > 1 {
+				break
+			}
+			quoteMap = append(quoteMap, model.StockQuote{
 				Timestamp: v,
 				Low:       stock.Indicators.Quote[0].Low[index],
 				High:      stock.Indicators.Quote[0].High[index],
 				Open:      stock.Indicators.Quote[0].Open[index],
 				Close:     stock.Indicators.Quote[0].Close[index],
 				Volume:    stock.Indicators.Quote[0].Volume[index],
-			}
+			})
 		}
 
 		resp := map[string]interface{}{
