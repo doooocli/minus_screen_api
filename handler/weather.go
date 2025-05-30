@@ -56,11 +56,11 @@ func (h *WeatherHandler) GetCityInfo(ctx *server.Context) (interface{}, error) {
 	CityData := &model.CityData{}
 	err := libcom.JsonDecode(apiData, &CityData)
 	if err != nil {
-		log.Err("GetNowWeather json decode error.", err.Error())
+		log.Err("GetCityInfo json decode error.", err.Error())
 		return nil, errors.New(errorMsg.DataError)
 	}
 	if CityData.Code != "200" {
-		log.Err("GetNowWeather api data err data=", apiData)
+		log.Err("GetCityInfo api data err data=", apiData)
 		return nil, errors.New(errorMsg.DataError)
 	}
 	return map[string]interface{}{
