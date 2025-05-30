@@ -622,26 +622,55 @@ msg: "APINotFound": "API方法有误",
 
 ```json
 {
-  "Code": 0,
-  "Data": {
-    "now": {
-      "obsTime": "2025-05-23T15:24+08:00",
-      "temp": "22",
-      "feelsLike": "21",
-      "icon": "104",
-      "text": "阴",
-      "wind360": "0",
-      "windDir": "北风",
-      "windScale": "2",
-      "windSpeed": "7",
-      "humidity": "38",
-      "precip": "0.0",
-      "pressure": "1011",
-      "vis": "24",
-      "cloud": "91",
-      "dew": "9"
+    "Code": 0,
+    "Data": {
+        "now": {
+            "obsTime": "2025-05-30T11:08+08:00",
+            "temp": "27",
+            "feelsLike": "26",
+            "icon": "101",
+            "text": "多云",
+            "wind360": "180",
+            "windDir": "南风",
+            "windScale": "3",
+            "windSpeed": "13",
+            "humidity": "39",
+            "precip": "0.0",
+            "pressure": "1005",
+            "vis": "11",
+            "cloud": "100",
+            "dew": "13"
+        },
+        "today": {
+            "fxDate": "2025-05-30",
+            "sunrise": "04:50",
+            "sunset": "19:36",
+            "moonrise": "07:19",
+            "moonset": "23:14",
+            "moonPhase": "蛾眉月",
+            "moonPhaseIcon": "801",
+            "tempMax": "32",
+            "tempMin": "22",
+            "iconDay": "101",
+            "textDay": "多云",
+            "iconNight": "151",
+            "textNight": "多云",
+            "wind360Day": "180",
+            "windDirDay": "南风",
+            "windScaleDay": "1-3",
+            "windSpeedDay": "3",
+            "wind360Night": "180",
+            "windDirNight": "南风",
+            "windScaleNight": "1-3",
+            "windSpeedNight": "3",
+            "humidity": "43",
+            "precip": "0.0",
+            "pressure": "1002",
+            "vis": "25",
+            "cloud": "1",
+            "uvIndex": "5"
+        }
     }
-  }
 }
 ```
 

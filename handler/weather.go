@@ -14,6 +14,7 @@ import (
 	"minus_screen_api/pkg/errorMsg"
 	"net/http"
 	"net/url"
+	"sync"
 )
 
 type WeatherHandler struct {
@@ -90,34 +91,56 @@ func (h *WeatherHandler) GetNowWeather(ctx *server.Context) (interface{}, error)
 		"unit":     unit,
 	}
 	apiUrl := createUrl(apiPath, params)
-	apiData, err := cache.GetWeatherDataCache(apiUrl)
-	if apiData == "" {
-		apiData, err = geApiData(apiUrl)
-		if err != nil {
-			return nil, errors.New(errorMsg.DataError)
+
+	awt := sync.WaitGroup{}
+	awt.Add(2)
+
+	apiData := ""
+	var err error
+	go func() {
+		defer awt.Done()
+		apiData, err = cache.GetWeatherDataCache(apiUrl)
+		if apiData == "" {
+			// 每日数据
+			apiData, err = geApiData(apiUrl)
+			if err != nil {
+				log.Err("SaveWeatherDataCache url : %s error: %s", apiUrl, err.Error())
+			}
+			err = cache.SaveWeatherDataCache(apiUrl, apiData, cacheExp)
+			if err != nil {
+				log.Err("SaveWeatherDataCache url : %s error: %s", apiUrl, err.Error())
+			}
 		}
-		err = cache.SaveWeatherDataCache(apiUrl, apiData, cacheExp)
-		if err != nil {
-			log.Err("SaveWeatherDataCache url : %s error: %s", apiUrl, err.Error())
-		}
-	}
+	}()
+	threeData := map[string][]model.DailyData{}
+	//三天数据
+	go func() {
+		defer awt.Done()
+		threeData, _ = h.GetDayWeather(ctx)
+	}()
+	awt.Wait()
 	WeatherData := &model.WeatherData{}
 	err = libcom.JsonDecode(apiData, &WeatherData)
 	if err != nil {
-		log.Err("GetNowWeather json decode error.", err.Error())
+		log.Err("GetNowWeather json decode error.", apiData, err)
 		return nil, errors.New(errorMsg.DataError)
 	}
 	if WeatherData.Code != "200" {
 		log.Err("GetNowWeather api data err data=", apiData)
 		return nil, errors.New(errorMsg.DataError)
 	}
+	today := model.DailyData{}
+	if threeData["daily"] != nil && len(threeData["daily"]) > 0 {
+		today = threeData["daily"][0]
+	}
 	return map[string]interface{}{
-		"now": WeatherData.Now,
+		"now":   WeatherData.Now,
+		"today": today,
 	}, nil
 }
 
 // 获取每日天气预报
-func (h *WeatherHandler) GetDayWeather(ctx *server.Context) (interface{}, error) {
+func (h *WeatherHandler) GetDayWeather(ctx *server.Context) (map[string][]model.DailyData, error) {
 	apiPath := "/v7/weather/"
 	var (
 		lang = "zh"
@@ -161,14 +184,14 @@ func (h *WeatherHandler) GetDayWeather(ctx *server.Context) (interface{}, error)
 	WeatherData := &model.WeatherData{}
 	err = libcom.JsonDecode(apiData, &WeatherData)
 	if err != nil {
-		log.Err("GetNowWeather json decode error.", err.Error())
+		log.Err("GetDayWeather json decode error.", apiData, err.Error())
 		return nil, errors.New(errorMsg.DataError)
 	}
 	if WeatherData.Code != "200" {
-		log.Err("GetNowWeather api data err data=", apiData)
+		log.Err("GetDayWeather api data err data=", apiData)
 		return nil, errors.New(errorMsg.DataError)
 	}
-	return map[string]interface{}{
+	return map[string][]model.DailyData{
 		"daily": WeatherData.Daily,
 	}, nil
 }
