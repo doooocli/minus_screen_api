@@ -64,10 +64,11 @@ func (h *FinanceHandler) GetRecommendTickers(ctx *server.Context) (interface{}, 
 func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string]interface{}, error) {
 
 	var (
-		internal = yfinance.IntervalOneDay
-		period   string
-		meta     *model.StockMeta
-		quoteMap []model.StockQuote
+		internal       = yfinance.IntervalOneDay
+		period         string
+		meta           *model.StockMeta
+		quoteMap       []model.StockQuote
+		yesterdayClose float64
 	)
 
 	if !ctx.Args.Has("period") {
@@ -138,9 +139,18 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 
 	}
 
+	//前一个交易日
+	pre := doSearch(ctx.Args.Get("symbol"), proxyUrl)
+	if pre != nil {
+		if info := pre["indicators"].([]model.StockQuote); len(info) > 1 {
+			yesterdayClose = info[1].Close
+		}
+	}
+
 	resp := map[string]interface{}{
-		"meta":       meta,     //股票元信息
-		"indicators": quoteMap, //数据指标
+		"meta":            meta,           //股票元信息
+		"indicators":      quoteMap,       //数据指标
+		"yesterday_close": yesterdayClose, //前一天收盘价
 	}
 
 	return resp, nil

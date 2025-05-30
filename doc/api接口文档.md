@@ -310,7 +310,8 @@ msg: "APINotFound": "API方法有误",
       "previous_close": 510.5,
       "scale": 3,
       "price_hint": 3
-    }
+    },
+    "yesterday_close": 23934.98046875
   }
 }
 ```
