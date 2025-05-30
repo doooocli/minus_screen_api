@@ -2,7 +2,7 @@
 
 echo "重新打包服务"
 
-go build -gcflags=all="-N -l" -o minus_server_api
+go build -gcflags=all="-N -l" -o minus_server_api ../main.go
 
 rm -rf /data/minus_screen/bin/minus_server_api
 cp minus_server_api /data/minus_screen/bin/minus_server_api
