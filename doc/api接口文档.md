@@ -171,21 +171,29 @@ msg: "APINotFound": "API方法有误",
     ],
     //股票元信息
     "meta": {
-      "currency": "CNY",
-      "symbol": "002594.SZ",
-      "exchange_name": "SHZ",
+      "currency": "HKD",
+      "symbol": "0700.HK",
+      "exchange_name": "HKG",
+      "full_exchange_name": "HKSE",
       "instrument_type": "EQUITY",
-      "first_trade_date": 1309397400,
+      "first_trade_date": 1087349400,
       "gmt_offset": 28800,
-      "timezone": "CST",
-      "exchange_timezone_name": "Asia/Shanghai",
-      "fifty_two_week_high": 403.4,
-      "fifty_two_week_low": 206.58,
-      "regular_market_day_high": 385,
-      "regular_market_day_low": 369.28,
-      "regular_market_volume": 20880137,
-      "long_name": "BYD Company Limited",
-      "short_name": "BYD COMPANY LTD"
+      "timezone": "HKT",
+      "exchange_timezone_name": "Asia/Hong_Kong",
+      "fifty_two_week_high": 547,
+      "fifty_two_week_low": 349,
+      "regular_market_time": 1748592501,
+      "regular_market_price": 498.2,
+      "regular_market_day_high": 506.5,
+      "regular_market_day_low": 496.6,
+      "regular_market_day_open": 506,
+      "regular_market_volume": 28284104,
+      "long_name": "TENCENT",
+      "short_name": "TENCENT",
+      "chart_previous_close": 510.5,
+      "previous_close": 510.5,
+      "scale": 3,
+      "price_hint": 3
     },
     //昨天收盘价
     "yesterday_close": 373.1000061035156
@@ -282,6 +290,7 @@ msg: "APINotFound": "API方法有误",
       "currency": "HKD",
       "symbol": "0700.HK",
       "exchange_name": "HKG",
+      "full_exchange_name": "HKSE",
       "instrument_type": "EQUITY",
       "first_trade_date": 1087349400,
       "gmt_offset": 28800,
@@ -289,11 +298,18 @@ msg: "APINotFound": "API方法有误",
       "exchange_timezone_name": "Asia/Hong_Kong",
       "fifty_two_week_high": 547,
       "fifty_two_week_low": 349,
-      "regular_market_day_high": 532,
-      "regular_market_day_low": 515,
-      "regular_market_volume": 823933,
+      "regular_market_time": 1748592501,
+      "regular_market_price": 498.2,
+      "regular_market_day_high": 506.5,
+      "regular_market_day_low": 496.6,
+      "regular_market_day_open": 506,
+      "regular_market_volume": 28284104,
       "long_name": "TENCENT",
-      "short_name": "TENCENT"
+      "short_name": "TENCENT",
+      "chart_previous_close": 510.5,
+      "previous_close": 510.5,
+      "scale": 3,
+      "price_hint": 3
     }
   }
 }
@@ -344,6 +360,7 @@ msg: "APINotFound": "API方法有误",
         "currency": "HKD",
         "symbol": "0700.HK",
         "exchange_name": "HKG",
+        "full_exchange_name": "HKSE",
         "instrument_type": "EQUITY",
         "first_trade_date": 1087349400,
         "gmt_offset": 28800,
@@ -351,11 +368,18 @@ msg: "APINotFound": "API方法有误",
         "exchange_timezone_name": "Asia/Hong_Kong",
         "fifty_two_week_high": 547,
         "fifty_two_week_low": 349,
-        "regular_market_day_high": 514.5,
-        "regular_market_day_low": 507,
-        "regular_market_volume": 14998877,
+        "regular_market_time": 1748592501,
+        "regular_market_price": 498.2,
+        "regular_market_day_high": 506.5,
+        "regular_market_day_low": 496.6,
+        "regular_market_day_open": 506,
+        "regular_market_volume": 28284104,
         "long_name": "TENCENT",
-        "short_name": "TENCENT"
+        "short_name": "TENCENT",
+        "chart_previous_close": 510.5,
+        "previous_close": 510.5,
+        "scale": 3,
+        "price_hint": 3
       }
     },
     {
@@ -421,31 +445,31 @@ msg: "APINotFound": "API方法有误",
 
 ```json
 {
-    "Code": 0,
-    "Data": {
-        "list": [
-            {
-                "id": 77,
-                "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2Fb82554303d5d61284ce4863c3005cd00-1270-498.jpg",
-                "title": "《木偶往事》将于6月25日登陆 Nintendo Switch",
-                "description": "由 Flatter Than Earth 打造、Daedalic Entertainment 发行的手绘解谜冒险游戏《木偶往事》将于 6 月 25 日正式登陆 Nintendo Switch 平台。即日起至 6 月 24 日期间，玩家可通过 Nintendo eShop 预购本作并享受 8 折优惠！\n&lt;内嵌内容，请前往机核查看&gt;这款画风精致的 2.5D 解谜平台游戏是对“讲故事”这项艺术的致敬。游戏将经典的平台跳跃玩法与剧院灵感交织的奇幻世界相结合，为玩家带来别具一格的舞台冒险。《木偶往事》Switch 版也将加入此前已在 PC、PlayStation 5、Xbox Series X|S 和 Steam Deck 上推出的版本阵容。\n在这场穿梭木偶王国的旅途中，玩家将扮演舞台工人 Nieve 与与她命运相连的木偶 Drev，共同探索一个充满危机与奇遇的魔幻剧场世界。游戏结合了创新的“线索”机制、双主角解谜设计以及精心绘制的手工舞台，讲述了一段温暖而诡异的童话旅程。游戏特色包括：\n双主角操作：同时操控 Drev 与 Nieve，发挥他们各自的独特能力，解决充满变化的谜题。\n线索机制：利用神奇的“线”操控机关、互动道具、解锁隐藏区域。\n手绘剧院舞台：沉浸在灵感源自古典舞台剧的精美布景与可收集服饰中。\n剧情驱动冒险：重建被遗忘的剧场布景，揭开幽暗“后台世界”背后的秘密。\n\n《木偶往事》以其独特的艺术风格和情感叙事，为玩家呈现一个充满失落故事、变换舞台与戏剧谜题的世界。踏上归途，在一幕幕被遗忘的布景之间，与命运之线紧密相连的伙伴一同揭开谜团，重返地上的华丽舞台！",
-                "content": "",
-                "link": "https://www.gcores.com/articles/199614",
-                "views": 0,
-                "published": 1748503929
-            },
-            {
-                "id": 67,
-                "cover": "",
-                "title": "US trade court blocks Trump's sweeping tariffs",
-                "description": "Watch: Trump slams \"Taco\" acronym given to tariff flip-flopsA US federal court has ruled that President Donald Trump overstepped his authority by imposing global tariffs, in a major blow to a key part of his economic policies.The Court of International Trade ruled that an emergency law invoked by the White House does not provide unilateral authority to impose tariffs on nearly every country.The Manhattan-based court said the US Constitution gives Congress exclusive powers to regulate commerce with other nations and this is not superseded by the president's remit to safeguard the economy.The Trump administration can appeal against the ruling in federal court.The lawsuit, filed by the nonpartisan Liberty Justice Center on behalf of five small businesses that import goods from countries targeted by the duties, was the first major legal challenge to Trump's so-called \"Liberation Day\" tariffs.The case is one of seven legal challenges to the administration's trade policies, along with challenges from 13 US states and other groups of small businesses.Global financial markets have been on a rollercoaster ride since Trump announced the sweeping tariffs on 2 April as some measures were reversed or reduced as the White House negotiated with foreign governments.",
-                "content": "",
-                "link": "https://www.bbc.com/news/articles/c8xgdj9kyero",
-                "views": 0,
-                "published": 1748484354
-            }
-        ]
-    }
+  "Code": 0,
+  "Data": {
+    "list": [
+      {
+        "id": 77,
+        "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2Fb82554303d5d61284ce4863c3005cd00-1270-498.jpg",
+        "title": "《木偶往事》将于6月25日登陆 Nintendo Switch",
+        "description": "由 Flatter Than Earth 打造、Daedalic Entertainment 发行的手绘解谜冒险游戏《木偶往事》将于 6 月 25 日正式登陆 Nintendo Switch 平台。即日起至 6 月 24 日期间，玩家可通过 Nintendo eShop 预购本作并享受 8 折优惠！\n&lt;内嵌内容，请前往机核查看&gt;这款画风精致的 2.5D 解谜平台游戏是对“讲故事”这项艺术的致敬。游戏将经典的平台跳跃玩法与剧院灵感交织的奇幻世界相结合，为玩家带来别具一格的舞台冒险。《木偶往事》Switch 版也将加入此前已在 PC、PlayStation 5、Xbox Series X|S 和 Steam Deck 上推出的版本阵容。\n在这场穿梭木偶王国的旅途中，玩家将扮演舞台工人 Nieve 与与她命运相连的木偶 Drev，共同探索一个充满危机与奇遇的魔幻剧场世界。游戏结合了创新的“线索”机制、双主角解谜设计以及精心绘制的手工舞台，讲述了一段温暖而诡异的童话旅程。游戏特色包括：\n双主角操作：同时操控 Drev 与 Nieve，发挥他们各自的独特能力，解决充满变化的谜题。\n线索机制：利用神奇的“线”操控机关、互动道具、解锁隐藏区域。\n手绘剧院舞台：沉浸在灵感源自古典舞台剧的精美布景与可收集服饰中。\n剧情驱动冒险：重建被遗忘的剧场布景，揭开幽暗“后台世界”背后的秘密。\n\n《木偶往事》以其独特的艺术风格和情感叙事，为玩家呈现一个充满失落故事、变换舞台与戏剧谜题的世界。踏上归途，在一幕幕被遗忘的布景之间，与命运之线紧密相连的伙伴一同揭开谜团，重返地上的华丽舞台！",
+        "content": "",
+        "link": "https://www.gcores.com/articles/199614",
+        "views": 0,
+        "published": 1748503929
+      },
+      {
+        "id": 67,
+        "cover": "",
+        "title": "US trade court blocks Trump's sweeping tariffs",
+        "description": "Watch: Trump slams \"Taco\" acronym given to tariff flip-flopsA US federal court has ruled that President Donald Trump overstepped his authority by imposing global tariffs, in a major blow to a key part of his economic policies.The Court of International Trade ruled that an emergency law invoked by the White House does not provide unilateral authority to impose tariffs on nearly every country.The Manhattan-based court said the US Constitution gives Congress exclusive powers to regulate commerce with other nations and this is not superseded by the president's remit to safeguard the economy.The Trump administration can appeal against the ruling in federal court.The lawsuit, filed by the nonpartisan Liberty Justice Center on behalf of five small businesses that import goods from countries targeted by the duties, was the first major legal challenge to Trump's so-called \"Liberation Day\" tariffs.The case is one of seven legal challenges to the administration's trade policies, along with challenges from 13 US states and other groups of small businesses.Global financial markets have been on a rollercoaster ride since Trump announced the sweeping tariffs on 2 April as some measures were reversed or reduced as the White House negotiated with foreign governments.",
+        "content": "",
+        "link": "https://www.bbc.com/news/articles/c8xgdj9kyero",
+        "views": 0,
+        "published": 1748484354
+      }
+    ]
+  }
 }
 ```
 
@@ -467,32 +491,32 @@ msg: "APINotFound": "API方法有误",
 
 ```json
 {
-    "Code": 0,
-    "Data": {
-        "list": [
-            {
-                "id": 81,
-                "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2Fbbd5acc7e2978ef417c80b1589b66933-1267-713.jpg",
-                "title": "精确平台跳跃游戏《求死之路 HardAF》将于6月5日发售",
-                "description": "精确平台跳跃游戏《求死之路 HardAF》将于6月5日晚20时发售。《求死之路》（HardAF）是一款在黑暗中精准高速运动的高难度2D平台跳跃游戏。游戏共有60个充满刺激的挑战关（共6个大关，每个大关10小关），6个BOSS，并包含本地多人模式，支持2-4人同屏竞技。此外，游戏还提供关卡编辑器，你可以创作自己的地图并让全球玩家进行挑战。你的通关成绩还将以排行榜的方式展现在游戏中！\n&lt;内嵌内容，请前往机核查看&gt;\n游戏售价为24元，首发折扣8折，折后仅19.8元！用血迹照亮地图，通关解锁新章节和面具，在永不停歇的跑、跳、冲刺中直到通关！游戏特色\nl 血浆四溅，经典的横版平台跳跃手感，但又独具特色。\nl 基于精准高速运动设计的2D平台跳跃游戏玩法。跑、跳、冲刺，一遍遍尝试去挑战我们精心制作的关卡。\nl 庞大的故事剧情，一个包含6个章节，一共60多个高难度关卡。\nl 解锁各类面具来装饰你的角色。\nl 使用内置的关卡编辑器制作并分享自己的关卡，你还能下载、游玩、评价别人的自制关卡，一起破解难关！\nl 冲上排行榜，打败朋友的记录！\n\n&lt;内嵌内容，请前往机核查看&gt;",
-                "content": "",
-                "link": "https://www.gcores.com/articles/199624",
-                "views": 0,
-                "published": 1748512743
-            },
-            {
-                "id": 80,
-                "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2F6d5170b4c45ce6195db76997cc316f78-1600-900.jpg",
-                "title": "XGPU多贵都得续，游戏very easy也很有趣，录音笔 VOL.461",
-                "description": "【录音笔】是GPASS推出的一档全新会员专享节目，内容来自机核办公室日程生活和工作中的一些短小记录，每期时长十几分钟左右（大概吧）。内容也许是一些不成体统的碎碎念，也许是一些突然发疯的暴言，还有可能是哪个缺德的把办公室里真实的日常对话（dui ma）偷偷录了下来，总之就连我们自己现在也不知道每期会有哪些人参与，会录些什么。",
-                "content": "",
-                "link": "https://www.gcores.com/radios/199615",
-                "views": 0,
-                "published": 1748509200
-            }
-        ],
-        "total": 78
-    }
+  "Code": 0,
+  "Data": {
+    "list": [
+      {
+        "id": 81,
+        "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2Fbbd5acc7e2978ef417c80b1589b66933-1267-713.jpg",
+        "title": "精确平台跳跃游戏《求死之路 HardAF》将于6月5日发售",
+        "description": "精确平台跳跃游戏《求死之路 HardAF》将于6月5日晚20时发售。《求死之路》（HardAF）是一款在黑暗中精准高速运动的高难度2D平台跳跃游戏。游戏共有60个充满刺激的挑战关（共6个大关，每个大关10小关），6个BOSS，并包含本地多人模式，支持2-4人同屏竞技。此外，游戏还提供关卡编辑器，你可以创作自己的地图并让全球玩家进行挑战。你的通关成绩还将以排行榜的方式展现在游戏中！\n&lt;内嵌内容，请前往机核查看&gt;\n游戏售价为24元，首发折扣8折，折后仅19.8元！用血迹照亮地图，通关解锁新章节和面具，在永不停歇的跑、跳、冲刺中直到通关！游戏特色\nl 血浆四溅，经典的横版平台跳跃手感，但又独具特色。\nl 基于精准高速运动设计的2D平台跳跃游戏玩法。跑、跳、冲刺，一遍遍尝试去挑战我们精心制作的关卡。\nl 庞大的故事剧情，一个包含6个章节，一共60多个高难度关卡。\nl 解锁各类面具来装饰你的角色。\nl 使用内置的关卡编辑器制作并分享自己的关卡，你还能下载、游玩、评价别人的自制关卡，一起破解难关！\nl 冲上排行榜，打败朋友的记录！\n\n&lt;内嵌内容，请前往机核查看&gt;",
+        "content": "",
+        "link": "https://www.gcores.com/articles/199624",
+        "views": 0,
+        "published": 1748512743
+      },
+      {
+        "id": 80,
+        "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2F6d5170b4c45ce6195db76997cc316f78-1600-900.jpg",
+        "title": "XGPU多贵都得续，游戏very easy也很有趣，录音笔 VOL.461",
+        "description": "【录音笔】是GPASS推出的一档全新会员专享节目，内容来自机核办公室日程生活和工作中的一些短小记录，每期时长十几分钟左右（大概吧）。内容也许是一些不成体统的碎碎念，也许是一些突然发疯的暴言，还有可能是哪个缺德的把办公室里真实的日常对话（dui ma）偷偷录了下来，总之就连我们自己现在也不知道每期会有哪些人参与，会录些什么。",
+        "content": "",
+        "link": "https://www.gcores.com/radios/199615",
+        "views": 0,
+        "published": 1748509200
+      }
+    ],
+    "total": 78
+  }
 }
 ```
 
@@ -510,23 +534,21 @@ msg: "APINotFound": "API方法有误",
 
 ```json
 {
-    "Code": 0,
-    "Data": {
-        "info": {
-            "id": 80,
-            "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2F6d5170b4c45ce6195db76997cc316f78-1600-900.jpg",
-            "title": "XGPU多贵都得续，游戏very easy也很有趣，录音笔 VOL.461",
-            "description": "【录音笔】是GPASS推出的一档全新会员专享节目，内容来自机核办公室日程生活和工作中的一些短小记录，每期时长十几分钟左右（大概吧）。内容也许是一些不成体统的碎碎念，也许是一些突然发疯的暴言，还有可能是哪个缺德的把办公室里真实的日常对话（dui ma）偷偷录了下来，总之就连我们自己现在也不知道每期会有哪些人参与，会录些什么。",
-            "content": "<img src=\"https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2F6d5170b4c45ce6195db76997cc316f78-1600-900.jpg%3Fx-oss-process%3Dimage%2Fresize%2Climit_1%2Cm_fill%2Cw_626%2Ch_292%2Fquality%2Cq_90\" /><p>【录音笔】是GPASS推出的一档全新会员专享节目，内容来自机核办公室日程生活和工作中的一些短小记录，每期时长十几分钟左右（大概吧）。内容也许是一些不成体统的碎碎念，也许是一些突然发疯的暴言，还有可能是哪个缺德的把办公室里真实的日常对话（dui ma）偷偷录了下来，总之就连我们自己现在也不知道每期会有哪些人参与，会录些什么。    </p>",
-            "link": "https://www.gcores.com/radios/199615",
-            "views": 0,
-            "published": 1748509200
-        }
+  "Code": 0,
+  "Data": {
+    "info": {
+      "id": 80,
+      "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2F6d5170b4c45ce6195db76997cc316f78-1600-900.jpg",
+      "title": "XGPU多贵都得续，游戏very easy也很有趣，录音笔 VOL.461",
+      "description": "【录音笔】是GPASS推出的一档全新会员专享节目，内容来自机核办公室日程生活和工作中的一些短小记录，每期时长十几分钟左右（大概吧）。内容也许是一些不成体统的碎碎念，也许是一些突然发疯的暴言，还有可能是哪个缺德的把办公室里真实的日常对话（dui ma）偷偷录了下来，总之就连我们自己现在也不知道每期会有哪些人参与，会录些什么。",
+      "content": "<img src=\"https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2F6d5170b4c45ce6195db76997cc316f78-1600-900.jpg%3Fx-oss-process%3Dimage%2Fresize%2Climit_1%2Cm_fill%2Cw_626%2Ch_292%2Fquality%2Cq_90\" /><p>【录音笔】是GPASS推出的一档全新会员专享节目，内容来自机核办公室日程生活和工作中的一些短小记录，每期时长十几分钟左右（大概吧）。内容也许是一些不成体统的碎碎念，也许是一些突然发疯的暴言，还有可能是哪个缺德的把办公室里真实的日常对话（dui ma）偷偷录了下来，总之就连我们自己现在也不知道每期会有哪些人参与，会录些什么。    </p>",
+      "link": "https://www.gcores.com/radios/199615",
+      "views": 0,
+      "published": 1748509200
     }
+  }
 }
 ```
-
-
 
 #### 3.4 资讯分类
 
@@ -541,27 +563,25 @@ msg: "APINotFound": "API方法有误",
 
 ```json
 {
-    "Code": 0,
-    "Data": {
-        "list": [
-            {
-                "source_id": 1,
-                "name": "社会"
-            },
-            {
-                "source_id": 3,
-                "name": "游戏"
-            },
-            {
-                "source_id": 6,
-                "name": "科技"
-            }
-        ]
-    }
+  "Code": 0,
+  "Data": {
+    "list": [
+      {
+        "source_id": 1,
+        "name": "社会"
+      },
+      {
+        "source_id": 3,
+        "name": "游戏"
+      },
+      {
+        "source_id": 6,
+        "name": "科技"
+      }
+    ]
+  }
 }
 ```
-
-
 
 ### 4. 天气相关
 
@@ -622,55 +642,55 @@ msg: "APINotFound": "API方法有误",
 
 ```json
 {
-    "Code": 0,
-    "Data": {
-        "now": {
-            "obsTime": "2025-05-30T11:08+08:00",
-            "temp": "27",
-            "feelsLike": "26",
-            "icon": "101",
-            "text": "多云",
-            "wind360": "180",
-            "windDir": "南风",
-            "windScale": "3",
-            "windSpeed": "13",
-            "humidity": "39",
-            "precip": "0.0",
-            "pressure": "1005",
-            "vis": "11",
-            "cloud": "100",
-            "dew": "13"
-        },
-        "today": {
-            "fxDate": "2025-05-30",
-            "sunrise": "04:50",
-            "sunset": "19:36",
-            "moonrise": "07:19",
-            "moonset": "23:14",
-            "moonPhase": "蛾眉月",
-            "moonPhaseIcon": "801",
-            "tempMax": "32",
-            "tempMin": "22",
-            "iconDay": "101",
-            "textDay": "多云",
-            "iconNight": "151",
-            "textNight": "多云",
-            "wind360Day": "180",
-            "windDirDay": "南风",
-            "windScaleDay": "1-3",
-            "windSpeedDay": "3",
-            "wind360Night": "180",
-            "windDirNight": "南风",
-            "windScaleNight": "1-3",
-            "windSpeedNight": "3",
-            "humidity": "43",
-            "precip": "0.0",
-            "pressure": "1002",
-            "vis": "25",
-            "cloud": "1",
-            "uvIndex": "5"
-        }
+  "Code": 0,
+  "Data": {
+    "now": {
+      "obsTime": "2025-05-30T11:08+08:00",
+      "temp": "27",
+      "feelsLike": "26",
+      "icon": "101",
+      "text": "多云",
+      "wind360": "180",
+      "windDir": "南风",
+      "windScale": "3",
+      "windSpeed": "13",
+      "humidity": "39",
+      "precip": "0.0",
+      "pressure": "1005",
+      "vis": "11",
+      "cloud": "100",
+      "dew": "13"
+    },
+    "today": {
+      "fxDate": "2025-05-30",
+      "sunrise": "04:50",
+      "sunset": "19:36",
+      "moonrise": "07:19",
+      "moonset": "23:14",
+      "moonPhase": "蛾眉月",
+      "moonPhaseIcon": "801",
+      "tempMax": "32",
+      "tempMin": "22",
+      "iconDay": "101",
+      "textDay": "多云",
+      "iconNight": "151",
+      "textNight": "多云",
+      "wind360Day": "180",
+      "windDirDay": "南风",
+      "windScaleDay": "1-3",
+      "windSpeedDay": "3",
+      "wind360Night": "180",
+      "windDirNight": "南风",
+      "windScaleNight": "1-3",
+      "windSpeedNight": "3",
+      "humidity": "43",
+      "precip": "0.0",
+      "pressure": "1002",
+      "vis": "25",
+      "cloud": "1",
+      "uvIndex": "5"
     }
+  }
 }
 ```
 

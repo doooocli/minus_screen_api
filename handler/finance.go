@@ -9,6 +9,7 @@ import (
 	"minus_screen_api/pkg/errorMsg"
 	"minus_screen_api/pkg/yfinance"
 	"slices"
+	"sync"
 	"time"
 )
 
@@ -84,7 +85,7 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 	ctx.Args.Add("start", start)
 	ctx.Args.Add("end", end)
 
-	stock, err := h.getFinanceData(ctx, internal)
+	stock, open, err := h.getFinanceData(ctx, internal)
 	if err != nil {
 		log.Err("GetFinanceLiveInfo err", err)
 	}
@@ -94,8 +95,11 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 			Currency:             stock.Meta.Currency,
 			Symbol:               stock.Meta.Symbol,
 			ExchangeName:         stock.Meta.ExchangeName,
+			FullExchangeName:     stock.Meta.FullExchangeName,
 			InstrumentType:       stock.Meta.InstrumentType,
 			FirstTradeDate:       stock.Meta.FirstTradeDate,
+			RegularMarketTime:    stock.Meta.RegularMarketTime,
+			RegularMarketPrice:   stock.Meta.RegularMarketPrice,
 			GmtOffset:            stock.Meta.GmtOffset,
 			Timezone:             stock.Meta.Timezone,
 			ExchangeTimezoneName: stock.Meta.ExchangeTimezoneName,
@@ -103,13 +107,21 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 			FiftyTwoWeekHigh:     stock.Meta.FiftyTwoWeekHigh,
 			RegularMarketDayHigh: stock.Meta.RegularMarketDayHigh,
 			RegularMarketDayLow:  stock.Meta.RegularMarketDayLow,
+			RegularMarketDayOpen: open,
 			RegularMarketVolume:  stock.Meta.RegularMarketVolume,
 			LongName:             stock.Meta.LongName,
 			ShortName:            stock.Meta.ShortName,
+			ChartPreviousClose:   stock.Meta.ChartPreviousClose,
+			PreviousClose:        stock.Meta.PreviousClose,
+			Scale:                stock.Meta.Scale,
+			PriceHint:            stock.Meta.PriceHint,
 		}
 
 		quoteMap = make([]model.StockQuote, len(stock.Timestamp))
 		for index, v := range stock.Timestamp {
+			if stock.Indicators.Quote[0].Open[index] <= 0 {
+				continue
+			}
 			quoteMap[index] = model.StockQuote{
 				Timestamp: v,
 				Low:       stock.Indicators.Quote[0].Low[index],
@@ -148,7 +160,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 	ctx.Args.Add("end", dateTime)
 
 	//实时
-	stock, err := h.getFinanceData(ctx, "1m")
+	stock, open, err := h.getFinanceData(ctx, "1m")
 	if err != nil {
 		log.Err("GetFinanceLiveInfo err", err)
 	}
@@ -158,8 +170,11 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 			Currency:             stock.Meta.Currency,
 			Symbol:               stock.Meta.Symbol,
 			ExchangeName:         stock.Meta.ExchangeName,
+			FullExchangeName:     stock.Meta.FullExchangeName,
 			InstrumentType:       stock.Meta.InstrumentType,
 			FirstTradeDate:       stock.Meta.FirstTradeDate,
+			RegularMarketTime:    stock.Meta.RegularMarketTime,
+			RegularMarketPrice:   stock.Meta.RegularMarketPrice,
 			GmtOffset:            stock.Meta.GmtOffset,
 			Timezone:             stock.Meta.Timezone,
 			ExchangeTimezoneName: stock.Meta.ExchangeTimezoneName,
@@ -167,13 +182,21 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 			FiftyTwoWeekHigh:     stock.Meta.FiftyTwoWeekHigh,
 			RegularMarketDayHigh: stock.Meta.RegularMarketDayHigh,
 			RegularMarketDayLow:  stock.Meta.RegularMarketDayLow,
+			RegularMarketDayOpen: open,
 			RegularMarketVolume:  stock.Meta.RegularMarketVolume,
 			LongName:             stock.Meta.LongName,
 			ShortName:            stock.Meta.ShortName,
+			ChartPreviousClose:   stock.Meta.ChartPreviousClose,
+			PreviousClose:        stock.Meta.PreviousClose,
+			Scale:                stock.Meta.Scale,
+			PriceHint:            stock.Meta.PriceHint,
 		}
 
 		quoteMap = make([]model.StockQuote, 0, len(stock.Timestamp))
 		for index, v := range stock.Timestamp {
+			if stock.Indicators.Quote[0].Open[index] <= 0 {
+				continue
+			}
 			quoteMap = append(quoteMap, model.StockQuote{
 				Timestamp: v,
 				Low:       stock.Indicators.Quote[0].Low[index],
@@ -229,7 +252,7 @@ func (h *FinanceHandler) GetFinanceList(ctx *server.Context) (interface{}, error
 		internal = ctx.Args.Get("internal")
 	}
 
-	stock, err := h.getFinanceData(ctx, internal)
+	stock, _, err := h.getFinanceData(ctx, internal)
 	if err != nil {
 		log.Err("GetFinanceLiveInfo err", err)
 	}
@@ -289,46 +312,68 @@ func (h *FinanceHandler) SearchFinance(ctx *server.Context) (interface{}, error)
 	return list, err
 }
 
-func (h *FinanceHandler) getFinanceData(ctx *server.Context, internal string) (*yfinance.Stock, error) {
+func (h *FinanceHandler) getFinanceData(ctx *server.Context, internal string) (*yfinance.Stock, float64, error) {
 	var (
 		startDate, endDate time.Time
 		err                error
 
 		symbol string
+
+		stock *yfinance.Stock
+		//开盘价
+		open float64
 	)
 	start := ctx.Args.Get("start") // "yyyy-mm-dd"
 	end := ctx.Args.Get("end")     // "yyyy-mm-dd"
 	if len(start) == 0 || len(end) == 0 {
 		log.Err("日期参数缺失", start, end, internal)
-		return nil, errors.New(errorMsg.DataError)
+		return nil, open, errors.New(errorMsg.DataError)
 	}
 
 	startDate, err = time.Parse("2006-01-02", start)
 	endDate, err = time.Parse("2006-01-02", end)
 	if err != nil {
 		log.Err("日期格式错误", start, end, internal)
-		return nil, errors.New(errorMsg.DataError)
+		return nil, open, errors.New(errorMsg.DataError)
 	}
 
 	symbol = ctx.Args.Get("symbol")
 	if len(symbol) == 0 {
 		log.Err("股票代码参数缺失", symbol, internal)
-		return nil, errors.New(errorMsg.DataError)
+		return nil, open, errors.New(errorMsg.DataError)
 	}
 
-	stock, err := reqYfinance(symbol, startDate.Unix(), endDate.Unix()+86400, internal, proxyUrl)
-	if err != nil {
-		log.Err("getFinanceData reqYfinance err", start, end, symbol, internal, err)
-	}
+	await := sync.WaitGroup{}
+	await.Add(2)
+	go func() {
+		defer await.Done()
+		stock, err = reqYfinance(symbol, startDate.Unix(), endDate.Unix()+86400, internal, proxyUrl)
+		if err != nil {
+			log.Err("getFinanceData reqYfinance err", start, end, symbol, internal, err)
+		}
+	}()
 
-	return stock, nil
+	go func() {
+		defer await.Done()
+		openInfo, err := reqYfinance(symbol, 0, 0, "1d", proxyUrl)
+		if err != nil {
+			log.Err("getFinanceData reqYfinance err", 0, 0, symbol, "1d", err)
+		}
+
+		if openInfo != nil && len(openInfo.Indicators.Quote) > 0 && len(openInfo.Indicators.Quote[0].Open) > 0 {
+			open = openInfo.Indicators.Quote[0].Open[0]
+		}
+	}()
+
+	await.Wait()
+	return stock, open, nil
 }
 
 func reqYfinance(symbol string, start, end int64, internal, proxyUrl string) (*yfinance.Stock, error) {
 	return yfinance.GetStock(symbol, start, end, internal, proxyUrl)
 }
 
-func doSearch(symbol string, proxyUrl string) interface{} {
+func doSearch(symbol string, proxyUrl string) map[string]interface{} {
 	var (
 		meta     *model.StockMeta
 		quoteMap []model.StockQuote
@@ -345,8 +390,11 @@ func doSearch(symbol string, proxyUrl string) interface{} {
 			Currency:             stock.Meta.Currency,
 			Symbol:               stock.Meta.Symbol,
 			ExchangeName:         stock.Meta.ExchangeName,
+			FullExchangeName:     stock.Meta.FullExchangeName,
 			InstrumentType:       stock.Meta.InstrumentType,
 			FirstTradeDate:       stock.Meta.FirstTradeDate,
+			RegularMarketTime:    stock.Meta.RegularMarketTime,
+			RegularMarketPrice:   stock.Meta.RegularMarketPrice,
 			GmtOffset:            stock.Meta.GmtOffset,
 			Timezone:             stock.Meta.Timezone,
 			ExchangeTimezoneName: stock.Meta.ExchangeTimezoneName,
@@ -354,9 +402,14 @@ func doSearch(symbol string, proxyUrl string) interface{} {
 			FiftyTwoWeekHigh:     stock.Meta.FiftyTwoWeekHigh,
 			RegularMarketDayHigh: stock.Meta.RegularMarketDayHigh,
 			RegularMarketDayLow:  stock.Meta.RegularMarketDayLow,
+			RegularMarketDayOpen: 0,
 			RegularMarketVolume:  stock.Meta.RegularMarketVolume,
 			LongName:             stock.Meta.LongName,
 			ShortName:            stock.Meta.ShortName,
+			ChartPreviousClose:   stock.Meta.ChartPreviousClose,
+			PreviousClose:        stock.Meta.PreviousClose,
+			Scale:                stock.Meta.Scale,
+			PriceHint:            stock.Meta.PriceHint,
 		}
 
 		quoteMap = make([]model.StockQuote, 0, 2)
@@ -373,6 +426,10 @@ func doSearch(symbol string, proxyUrl string) interface{} {
 				Close:     stock.Indicators.Quote[0].Close[index],
 				Volume:    stock.Indicators.Quote[0].Volume[index],
 			})
+		}
+
+		if len(quoteMap) > 0 {
+			meta.RegularMarketDayOpen = quoteMap[0].Open
 		}
 
 		resp := map[string]interface{}{

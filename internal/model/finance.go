@@ -9,6 +9,7 @@ type StockMeta struct {
 	Currency             string  `json:"currency"`
 	Symbol               string  `json:"symbol"`
 	ExchangeName         string  `json:"exchange_name"`
+	FullExchangeName     string  `json:"full_exchange_name"`
 	InstrumentType       string  `json:"instrument_type"`
 	FirstTradeDate       int64   `json:"first_trade_date"`
 	GmtOffset            int64   `json:"gmt_offset"`
@@ -16,11 +17,18 @@ type StockMeta struct {
 	ExchangeTimezoneName string  `json:"exchange_timezone_name"`
 	FiftyTwoWeekHigh     float64 `json:"fifty_two_week_high"`
 	FiftyTwoWeekLow      float64 `json:"fifty_two_week_low"`
+	RegularMarketTime    int64   `json:"regular_market_time"`
+	RegularMarketPrice   float64 `json:"regular_market_price"`
 	RegularMarketDayHigh float64 `json:"regular_market_day_high"`
 	RegularMarketDayLow  float64 `json:"regular_market_day_low"`
+	RegularMarketDayOpen float64 `json:"regular_market_day_open"`
 	RegularMarketVolume  float64 `json:"regular_market_volume"`
 	LongName             string  `json:"long_name"`
 	ShortName            string  `json:"short_name"`
+	ChartPreviousClose   float64 `json:"chart_previous_close"`
+	PreviousClose        float64 `json:"previous_close"`
+	Scale                int64   `json:"scale"`
+	PriceHint            int64   `json:"price_hint"`
 }
 
 type StockQuote struct {
