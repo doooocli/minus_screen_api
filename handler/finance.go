@@ -174,19 +174,15 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 
 		quoteMap = make([]model.StockQuote, 0, len(stock.Timestamp))
 		for index, v := range stock.Timestamp {
-			quoteMap[index] = model.StockQuote{
+			quoteMap = append(quoteMap, model.StockQuote{
 				Timestamp: v,
 				Low:       stock.Indicators.Quote[0].Low[index],
 				High:      stock.Indicators.Quote[0].High[index],
 				Open:      stock.Indicators.Quote[0].Open[index],
 				Close:     stock.Indicators.Quote[0].Close[index],
 				Volume:    stock.Indicators.Quote[0].Volume[index],
-			}
+			})
 		}
-
-		//sort.Slice(quoteMap, func(i, j int) bool {
-		//	return quoteMap[i].Timestamp < quoteMap[j].Timestamp
-		//})
 	}
 
 	//前一个交易日
@@ -341,7 +337,7 @@ func doSearch(symbol string, proxyUrl string) interface{} {
 
 	stock, err := reqYfinance(symbol, now.Unix()-(14*daySeconds), now.Unix(), yfinance.IntervalOneDay, proxyUrl)
 	if err != nil {
-		log.Err("getFinanceData reqYfinance err", symbol, err)
+		log.Err("doSearch reqYfinance err", symbol, err)
 	}
 
 	if stock != nil {
