@@ -83,6 +83,9 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 	if ctx.Args.Has("page_size") && ctx.Args.Get("page_size") != "" {
 		pageSize = convert.Atoi(ctx.Args.Get("page_size"))
 	}
+	if ctx.Args.Has("source_id") && ctx.Args.Get("source_id") != "" {
+		conds = append(conds, fmt.Sprintf("source_id = %s", ctx.Args.Get("source_id")))
+	}
 	count := 0
 	db.DB().QueryRow(fmt.Sprintf("SELECT COUNT(*) as count FROM `news` WHERE %v", strings.Join(conds, " AND "))).Scan(&count)
 	var (
@@ -133,5 +136,38 @@ func (h *NewsHandler) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 	info.Views, _ = cache.GetNewsViewsCache(info.Id)
 	return map[string]interface{}{
 		"info": info,
+	}, nil
+}
+
+// 获取资讯分类
+func (h *NewsHandler) GetNewsCate(ctx *server.Context) (interface{}, error) {
+	var (
+		conds = []string{
+			"status = 1",
+			"deleted = 0",
+		}
+	)
+	var (
+		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsSource{}).ColsToString()+
+			" FROM news_source "+
+			"WHERE %v ", strings.Join(conds, " AND "))
+	)
+	row, err := db.DB().Query(querySQL)
+	if err != nil {
+		log.Err(fmt.Sprintf("GetNewsCate %+v %+v", querySQL, err))
+		return nil, errors.New(errorMsg.DataError)
+	}
+	defer row.Close()
+	list := []*model.NewsSource{}
+	for row.Next() {
+		info := &model.NewsSource{}
+		if err := row.Scan(formatStruct.ParseStructFields(info).GetPtrs()...); err != nil {
+			log.Err(fmt.Sprintf("%v  %+v", querySQL, err))
+			continue
+		}
+		list = append(list, info)
+	}
+	return map[string]interface{}{
+		"list": list,
 	}, nil
 }
