@@ -1,155 +1,813 @@
-# 星座运势接口文档模板
+# 负一屏 App 接口文档
 
-## 概述
+- 服务器信息
 
-- 接口域名：`http://192.168.1.126:17087`
-- 请求格式：`application/json`
-- 返回格式：`application/json`
+```json
+api链接：http: //127.0.0.1:10860/
+```
 
----
+- 错误码
 
-## 通用返回格式
+```json
+code:
+//服务器相关错误集
+"UnknownError": 4100,
+"RequestFailed": 4101,
+//API请求错误集（400x）
+"APINotFound":        4001,
+"ParamError": 4002,
+"NotLogin": 4003,
+"UserTypeError": 4004,
+"NotHavePermissions": 4005,
+"SigTimeExpired":     4006,
+"ImageCodeError": 4007,
+//服务器相关错误集（500x）
+"ServerInternalError": 5000,
+"ServerNotAvailable": 5001,
+"ServerBusyness": 5002,
+"RecordNotFound": 10081,
+"UserNotExists": 10082,
+"DeviceIdNotFound": 10083,
+
+msg: "APINotFound": "API方法有误",
+"ParamError": "参数有误",
+"NotLogin": "用户未登录",
+"UserTypeError": "用户类型有误",
+"NotHavePermissions": "无此权限",
+"SigTimeExpired": "签名过期",
+"CheckSigFailed": "签名验证有误",
+"TokenError": "token有误",
+"ImageCodeError": "验证码有误",
+"ServerInternalError": "服务器内部错误",
+"ServerNotAvailable": "服务不可用",
+"ServerBusyness": "服务器繁忙,请稍后重试",
+"RecordNotFound": "记录不存在",
+"UserNotExists": "用户已存在",
+"DeviceIdNotFound": "缺失设备ID",
+
+```
+
+### 1.用户相关
+
+- 无
+
+### 2.股票资源相关
+
+#### 2.1 获取推荐股票
+
+- POST {host}/GetRecommendSymbol
+
+##### 2.1.1 请求参数
+
+- 无
+
+##### 2.1.2 返回示例
 
 ```json
 {
-  "code": 0,
-  "message": "ok",
-  "data": {}
+  "Code": 0,
+  "Data": {
+    "list": [
+      {
+        //名称
+        "company_name": "道琼斯工业平均指数",
+        //股票代码
+        "symbol": "DJIA"
+      },
+      {
+        "company_name": "标普500指数",
+        "symbol": "ES=F"
+      },
+      {
+        "company_name": "纳斯达克综合指数",
+        "symbol": "NQ=F"
+      },
+      {
+        "company_name": "英国富时100指数",
+        "symbol": "^FTSE"
+      },
+      {
+        "company_name": "德国DAX指数",
+        "symbol": "^GDAXI"
+      },
+      {
+        "company_name": "法国CAC40指数",
+        "symbol": "^FCHI"
+      },
+      {
+        "company_name": "日经225指数",
+        "symbol": "^N225"
+      },
+      {
+        "company_name": "香港恒生指数",
+        "symbol": "^HSI"
+      },
+      {
+        "company_name": "沪深300指数",
+        "symbol": "000300.SS"
+      }
+    ]
+  }
 }
 ```
 
-字段说明：
+2.股票资源相关
 
-| 字段名     | 类型     | 说明         |
-|---------|--------|------------|
-| code    | int    | 状态码，0 表示成功 |
-| message | string | 提示信息       |
-| data    | object | 返回数据体      |
+#### 2.2 获取某股票当天实时数据
 
----
+- POST {host}/GetFinanceLive
 
-## 接口列表
+##### 2.2.1 请求参数
 
-### 1. 星座运势 public
+| 名称     | 位置   | 类型     | 必选  | 说明               |
+|--------|------|--------|-----|------------------|
+| symbol | body | string | 是   | 股票代码             |
 
-- **接口地址**：`POST/GET /api/v1/horoscope`
-- **功能描述**：获取星座运势
+##### 2.2.2 返回示例
 
-#### 请求参数
-
-| 参数名  | 类型     | 是否必填 | 说明                                                                                                                                                                                  |
-|------|--------|------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| flag | string | 是    | 格式为<br/>指定日期： 2025-06-03<br/>指定月份：2025-06<br/>2025年第25个星期：2025-w25                                                                                                                  |
-| sign | string | 否    | ARIES/白羊<br />TAURUS/金牛<br />GEMINI/双子<br />CANCER/巨蟹<br />LEO/狮子<br />VIRGO/处女<br />LIBRA/天秤<br />SCORPIO/天蝎<br />SAGITTARIUS/射手<br />CAPRICORN/摩羯<br />AQUARIUS/水瓶<br />PISCES/双鱼 |
-
-#### 请求示例
+- 前端注意判空，当天9:30前或者周末节假日没有数据返回
 
 ```json
 {
-  "flag": "2025-06-03",
-  "sign": "GEMINI"
+  "Code": 0,
+  "Data": {
+    //股票指标数据
+    "indicators": [
+      {
+        //时间戳（秒） 2025-05-15 09:30:00
+        "timestamp": 1747272600,
+        //最低价
+        "low": 370.5,
+        //成交量
+        "volume": 0,
+        //最高价
+        "high": 372.8800048828125,
+        //开盘价
+        "open": 372.79998779296875,
+        //收盘价
+        "close": 370.5,
+        "adjclose": 0
+      },
+      {
+        //2025-05-15 09:31:00
+        "timestamp": 1747272660,
+        "low": 370.20001220703125,
+        "volume": 146550,
+        "high": 371.0799865722656,
+        "open": 370.8900146484375,
+        "close": 370.760009765625,
+        "adjclose": 0
+      },
+      {
+        //2025-05-15 09:32:00
+        "timestamp": 1747272720,
+        "low": 370.6000061035156,
+        "volume": 159900,
+        "high": 371.07000732421875,
+        "open": 370.760009765625,
+        "close": 370.739990234375,
+        "adjclose": 0
+      }
+    ],
+    //股票元信息
+    "meta": {
+      "currency": "HKD",
+      "symbol": "0700.HK",
+      "exchange_name": "HKG",
+      "full_exchange_name": "HKSE",
+      "instrument_type": "EQUITY",
+      "first_trade_date": 1087349400,
+      "gmt_offset": 28800,
+      "timezone": "HKT",
+      "exchange_timezone_name": "Asia/Hong_Kong",
+      "fifty_two_week_high": 547,
+      "fifty_two_week_low": 349,
+      "regular_market_time": 1748592501,
+      "regular_market_price": 498.2,
+      "regular_market_day_high": 506.5,
+      "regular_market_day_low": 496.6,
+      "regular_market_day_open": 506,
+      "regular_market_volume": 28284104,
+      "long_name": "TENCENT",
+      "short_name": "TENCENT",
+      "chart_previous_close": 510.5,
+      "previous_close": 510.5,
+      "scale": 3,
+      "price_hint": 3
+    },
+    //昨天收盘价
+    "yesterday_close": 373.1000061035156
+  }
 }
 ```
 
-#### 返回示例
+#### 2.3 某股票的不同Period的数据
+
+- POST {host}/GetFinanceInfo
+
+##### 2.3.1 请求参数
+
+| 名称     | 位置   | 类型     | 必选  | 说明                                      |
+|--------|------|--------|-----|-----------------------------------------|
+| symbol | body | string | 是   | 股票代码                                    |
+| period | body | string | 是   | 时段  示例： 1D   1W   1M   3M   6M  YTD  1Y |
+
+- 注意 period = 1D 时是当天间隔1分钟的实时数据
+
+##### 2.3.2 返回示例
+
+- 示例请求参数：symbol=0770.HK period=1W
 
 ```json
 {
-  "code": 0,
-  "message": "ok",
-  "data": [
+  "Code": 0,
+  "Data": {
+    //股票指标数据
+    "indicators": [
+      {
+        //时间戳(秒)  20250509
+        "timestamp": 1746754200,
+        "low": 492,
+        "volume": 13777285,
+        "high": 503.5,
+        "open": 500,
+        "close": 494.6000061035156,
+        "adjclose": 0
+      },
+      {
+        //20250512
+        "timestamp": 1747013400,
+        "low": 499,
+        "volume": 35846811,
+        "high": 521.5,
+        "open": 504,
+        "close": 517.5,
+        "adjclose": 0
+      },
+      {
+        //20250513
+        "timestamp": 1747099800,
+        "low": 505.5,
+        "volume": 23119901,
+        "high": 520,
+        "open": 520,
+        "close": 506,
+        "adjclose": 0
+      },
+      {
+        //20250514
+        "timestamp": 1747186200,
+        "low": 510.5,
+        "volume": 24294663,
+        "high": 521,
+        "open": 512,
+        "close": 521,
+        "adjclose": 0
+      },
+      {
+        //20250515
+        "timestamp": 1747272600,
+        "low": 515,
+        "volume": 32799956,
+        "high": 532,
+        "open": 531.5,
+        "close": 520,
+        "adjclose": 0
+      },
+      {
+        //20250516
+        "timestamp": 1747358961,
+        "low": 515,
+        "volume": 823933,
+        "high": 532,
+        "open": 531.5,
+        "close": 510.5,
+        "adjclose": 0
+      }
+    ],
+    //股票的元信息
+    "meta": {
+      "currency": "HKD",
+      "symbol": "0700.HK",
+      "exchange_name": "HKG",
+      "full_exchange_name": "HKSE",
+      "instrument_type": "EQUITY",
+      "first_trade_date": 1087349400,
+      "gmt_offset": 28800,
+      "timezone": "HKT",
+      "exchange_timezone_name": "Asia/Hong_Kong",
+      "fifty_two_week_high": 547,
+      "fifty_two_week_low": 349,
+      "regular_market_time": 1748592501,
+      "regular_market_price": 498.2,
+      "regular_market_day_high": 506.5,
+      "regular_market_day_low": 496.6,
+      "regular_market_day_open": 506,
+      "regular_market_volume": 28284104,
+      "long_name": "TENCENT",
+      "short_name": "TENCENT",
+      "chart_previous_close": 510.5,
+      "previous_close": 510.5,
+      "scale": 3,
+      "price_hint": 3
+    },
+    "yesterday_close": 23934.98046875
+  }
+}
+```
+
+#### 2.4 搜索股票信息
+
+- POST {host}/SearchFinance
+
+##### 2.4.1 请求参数
+
+| 名称     | 位置   | 类型     | 必选  | 说明          |
+|--------|------|--------|-----|-------------|
+| symbol | body | string | 是   | 股票代码，或者公司名称 |
+
+##### 2.4.2 返回示例
+
+- 前端注意判空
+
+```json
+{
+  "Code": 0,
+  "Data": [
     {
-      "id": 444,
-      "date": "2025-06-03",
-      "date_unit": "day",
-      "sign": "GEMINI",
-      "sign_zh": "双子",
-      "fortune": {
-        "en": "Today, Gemini will find themselves at a crossroads, with opportunities for growth and change. Stay adaptable and open-minded as you navigate through the day's challenges.",
-        "zh": "今天，双子座将面临一个十字路口，有机遇成长和改变。保持适应力和开放的心态，应对今天的挑战。",
-        "zht": "今天，雙子座將面臨一個十字路口，有機會成長和改變。保持適應力和開放心態，應對今天的挑戰。"
-      },
-      "fortune_love": {
-        "en": "Romantic connections may be heightened today, so take the initiative to express your feelings. Be honest and direct with your partner.",
-        "zh": "今天的浪漫联系可能会增强，所以要主动表达你的感情。对你的伴侣要诚实和直接。",
-        "zht": "今天的浪漫聯繫可能會增強，所以要主動表達你的感情。對你的伴侶要誠實和直接。"
-      },
-      "fortune_business": {
-        "en": "Business endeavors may require extra focus and creativity today. Collaborate with others to find innovative solutions.",
-        "zh": "今天的商业努力可能需要额外的专注和创造力。与他人合作，找到创新的解决方案。",
-        "zht": "今天的商業努力可能需要額外的專注和創造力。與他人合作，找到創新的解決方案。"
-      },
-      "fortune_wealth": {
-        "en": "Financial decisions should be made with caution today. Review your budget and avoid impulsive spending.",
-        "zh": "今天的财务决策应谨慎行事。审查你的预算，避免冲动消费。",
-        "zht": "今天的財務決策應謹慎行事。審查你的預算，避免衝動消費。"
-      },
-      "fortune_health": {
-        "en": "Take care of your physical and mental well-being today. Engage in light exercise and practice mindfulness.",
-        "zh": "今天要照顾好你的身体和心理健康。进行轻度锻炼并练习正念。",
-        "zht": "今天要照顧好你的身體和心理健康。進行輕度鍛煉並練習正念。"
-      },
-      "lucky_items": {
-        "en": "Carry a blue stone or wear blue clothing to attract positive energy.",
-        "zh": "携带蓝色石头或穿蓝色衣服以吸引正能量。",
-        "zht": "攜帶藍色石頭或穿藍色衣服以吸引正能量。"
-      },
-      "lucky_color": {
-        "en": "Blue",
-        "zh": "蓝色",
-        "zht": "藍色"
-      },
-      "point": {
-        "en": "Stay flexible and maintain a positive outlook. Your adaptability will serve you well today.",
-        "zh": "保持灵活并保持积极的态度。你的适应力今天会对你有很大帮助。",
-        "zht": "保持靈活並保持積極的態度。你的適應力今天會對你有很大幫助。"
-      },
-      "score": 4,
-      "score_love": 3,
-      "score_business": 4,
-      "score_wealth": 3,
-      "score_health": 5,
-      "lucky_number": 7,
-      "lucky_time": "09:00-11:00",
-      "updated_at": "2025-06-03T17:19:40+08:00",
-      "created_at": "2025-06-03T17:19:40+08:00"
+      "indicators": [
+        //最近交易日
+        {
+          "timestamp": 1748333282,
+          "low": 505.5,
+          "volume": 23119901,
+          "high": 520,
+          "open": 520,
+          "close": 506,
+          "adjclose": 0
+        },
+        //上一个交易日
+        {
+          "timestamp": 1748223000,
+          "low": 510.5,
+          "volume": 24294663,
+          "high": 521,
+          "open": 512,
+          "close": 521,
+          "adjclose": 0
+        }
+      ],
+      "meta": {
+        "currency": "HKD",
+        "symbol": "0700.HK",
+        "exchange_name": "HKG",
+        "full_exchange_name": "HKSE",
+        "instrument_type": "EQUITY",
+        "first_trade_date": 1087349400,
+        "gmt_offset": 28800,
+        "timezone": "HKT",
+        "exchange_timezone_name": "Asia/Hong_Kong",
+        "fifty_two_week_high": 547,
+        "fifty_two_week_low": 349,
+        "regular_market_time": 1748592501,
+        "regular_market_price": 498.2,
+        "regular_market_day_high": 506.5,
+        "regular_market_day_low": 496.6,
+        "regular_market_day_open": 506,
+        "regular_market_volume": 28284104,
+        "long_name": "TENCENT",
+        "short_name": "TENCENT",
+        "chart_previous_close": 510.5,
+        "previous_close": 510.5,
+        "scale": 3,
+        "price_hint": 3
+      }
+    },
+    {
+      "indicators": [
+        //最近交易日
+        {
+          "timestamp": 1748007000,
+          "low": 65.1500015258789,
+          "volume": 2367700,
+          "high": 66.11000061035156,
+          "open": 65.3499984741211,
+          "close": 65.61000061035156,
+          "adjclose": 0
+        },
+        //上一个交易日
+        {
+          "timestamp": 1747920600,
+          "low": 66.6500015258789,
+          "volume": 5539100,
+          "high": 68.52999877929688,
+          "open": 67.44999694824219,
+          "close": 67.87999725341797,
+          "adjclose": 0
+        }
+      ],
+      "meta": {
+        "currency": "USD",
+        "symbol": "TCEHY",
+        "exchange_name": "PNK",
+        "instrument_type": "EQUITY",
+        "first_trade_date": 1262701800,
+        "gmt_offset": -14400,
+        "timezone": "EDT",
+        "exchange_timezone_name": "America/New_York",
+        "fifty_two_week_high": 71.82,
+        "fifty_two_week_low": 44.96,
+        "regular_market_day_high": 65.9,
+        "regular_market_day_low": 64.63,
+        "regular_market_volume": 535358,
+        "long_name": "Tencent Holdings Limited",
+        "short_name": "Tencent Holding Ltd."
+      }
     }
   ]
 }
 ```
 
-#### Data：
-| data             | 类型                        | 说明             |
-|------------------|---------------------------|----------------|
-| date             | string                    | 格式化的日期         |
-| date_unit        | string                    | day/week/month |
-| sign             | string                    | 星座             |
-| sign_zh          | string                    | 星座中文           |
-| fortune          | [LangObject](#LangObject) | 综合运势           |
-| fortune_love     | [LangObject](#LangObject) | 爱情运势           |
-| fortune_business | [LangObject](#LangObject) | 事业运势           |
-| fortune_wealth   | [LangObject](#LangObject) | 财富运势           |
-| fortune_health   | [LangObject](#LangObject) | 健康运势           |
-| lucky_items      | [LangObject](#LangObject) | 幸运物品           |
-| lucky_color      | [LangObject](#LangObject) | 幸运颜色           |
-| point            | [LangObject](#LangObject) | 建议             |
-| score            | int                       | 综合指数           |
-| score_love       | int                       | 爱情指数           |
-| score_business   | int                       | 事业指数           |
-| score_wealth     | int                       | 财富指数           |
-| score_health     | int                       | 健康指数           |
-| lucky_number     | int                       | 幸运数字           |
-| lucky_time       | string                    | 幸运时间           |
+### 3.资讯相关
 
-#### LangObject：
-| LangObject | 类型     | 说明   |
-|------------|--------|------|
-| en         | string | 英文   |
-| zh         | string | 简体中文 |
-| zht        | string | 繁体中文 |
+#### 3.1 精选资讯
 
-## 错误码列表
+- POST {host}/GetChoiceNews
 
-| code | message | 描述   |
-|------|---------|------|
-| 0    | 成功      | 一切正常 |
+##### 3.1.1 请求参数
+
+| 名称 | 位置 | 类型 | 必选           | 说明 |
+| ---- | ---- | ---- | -------------- | ---- |
+| num  | body | int  | 否 （默认5条） | 数量 |
+
+##### 3.1.2 返回示例
+
+- 描述内容过长时,注意隐藏
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "list": [
+      {
+        "id": 77,
+        "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2Fb82554303d5d61284ce4863c3005cd00-1270-498.jpg",
+        "title": "《木偶往事》将于6月25日登陆 Nintendo Switch",
+        "description": "由 Flatter Than Earth 打造、Daedalic Entertainment 发行的手绘解谜冒险游戏《木偶往事》将于 6 月 25 日正式登陆 Nintendo Switch 平台。即日起至 6 月 24 日期间，玩家可通过 Nintendo eShop 预购本作并享受 8 折优惠！\n&lt;内嵌内容，请前往机核查看&gt;这款画风精致的 2.5D 解谜平台游戏是对“讲故事”这项艺术的致敬。游戏将经典的平台跳跃玩法与剧院灵感交织的奇幻世界相结合，为玩家带来别具一格的舞台冒险。《木偶往事》Switch 版也将加入此前已在 PC、PlayStation 5、Xbox Series X|S 和 Steam Deck 上推出的版本阵容。\n在这场穿梭木偶王国的旅途中，玩家将扮演舞台工人 Nieve 与与她命运相连的木偶 Drev，共同探索一个充满危机与奇遇的魔幻剧场世界。游戏结合了创新的“线索”机制、双主角解谜设计以及精心绘制的手工舞台，讲述了一段温暖而诡异的童话旅程。游戏特色包括：\n双主角操作：同时操控 Drev 与 Nieve，发挥他们各自的独特能力，解决充满变化的谜题。\n线索机制：利用神奇的“线”操控机关、互动道具、解锁隐藏区域。\n手绘剧院舞台：沉浸在灵感源自古典舞台剧的精美布景与可收集服饰中。\n剧情驱动冒险：重建被遗忘的剧场布景，揭开幽暗“后台世界”背后的秘密。\n\n《木偶往事》以其独特的艺术风格和情感叙事，为玩家呈现一个充满失落故事、变换舞台与戏剧谜题的世界。踏上归途，在一幕幕被遗忘的布景之间，与命运之线紧密相连的伙伴一同揭开谜团，重返地上的华丽舞台！",
+        "content": "",
+        "link": "https://www.gcores.com/articles/199614",
+        "views": 0,
+        "published": 1748503929
+      },
+      {
+        "id": 67,
+        "cover": "",
+        "title": "US trade court blocks Trump's sweeping tariffs",
+        "description": "Watch: Trump slams \"Taco\" acronym given to tariff flip-flopsA US federal court has ruled that President Donald Trump overstepped his authority by imposing global tariffs, in a major blow to a key part of his economic policies.The Court of International Trade ruled that an emergency law invoked by the White House does not provide unilateral authority to impose tariffs on nearly every country.The Manhattan-based court said the US Constitution gives Congress exclusive powers to regulate commerce with other nations and this is not superseded by the president's remit to safeguard the economy.The Trump administration can appeal against the ruling in federal court.The lawsuit, filed by the nonpartisan Liberty Justice Center on behalf of five small businesses that import goods from countries targeted by the duties, was the first major legal challenge to Trump's so-called \"Liberation Day\" tariffs.The case is one of seven legal challenges to the administration's trade policies, along with challenges from 13 US states and other groups of small businesses.Global financial markets have been on a rollercoaster ride since Trump announced the sweeping tariffs on 2 April as some measures were reversed or reduced as the White House negotiated with foreign governments.",
+        "content": "",
+        "link": "https://www.bbc.com/news/articles/c8xgdj9kyero",
+        "views": 0,
+        "published": 1748484354
+      }
+    ]
+  }
+}
+```
+
+#### 3.2 资讯列表
+
+- POST {host}/GetNews
+
+##### 3.2.1 请求参数
+
+| 名称       | 位置 | 类型 | 必选          | 说明     |
+| ---------- | ---- | ---- | ------------- | -------- |
+| page_index | body | int  | 否 （默认1）  | 分页页码 |
+| page_size  | body | int  | 否 （默认30） | 分页条数 |
+| source_id  | body | int  | 否            | 分类id   |
+
+##### 3.2.2 返回示例
+
+- 描述内容过长时,注意隐藏
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "list": [
+      {
+        "id": 81,
+        "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2Fbbd5acc7e2978ef417c80b1589b66933-1267-713.jpg",
+        "title": "精确平台跳跃游戏《求死之路 HardAF》将于6月5日发售",
+        "description": "精确平台跳跃游戏《求死之路 HardAF》将于6月5日晚20时发售。《求死之路》（HardAF）是一款在黑暗中精准高速运动的高难度2D平台跳跃游戏。游戏共有60个充满刺激的挑战关（共6个大关，每个大关10小关），6个BOSS，并包含本地多人模式，支持2-4人同屏竞技。此外，游戏还提供关卡编辑器，你可以创作自己的地图并让全球玩家进行挑战。你的通关成绩还将以排行榜的方式展现在游戏中！\n&lt;内嵌内容，请前往机核查看&gt;\n游戏售价为24元，首发折扣8折，折后仅19.8元！用血迹照亮地图，通关解锁新章节和面具，在永不停歇的跑、跳、冲刺中直到通关！游戏特色\nl 血浆四溅，经典的横版平台跳跃手感，但又独具特色。\nl 基于精准高速运动设计的2D平台跳跃游戏玩法。跑、跳、冲刺，一遍遍尝试去挑战我们精心制作的关卡。\nl 庞大的故事剧情，一个包含6个章节，一共60多个高难度关卡。\nl 解锁各类面具来装饰你的角色。\nl 使用内置的关卡编辑器制作并分享自己的关卡，你还能下载、游玩、评价别人的自制关卡，一起破解难关！\nl 冲上排行榜，打败朋友的记录！\n\n&lt;内嵌内容，请前往机核查看&gt;",
+        "content": "",
+        "link": "https://www.gcores.com/articles/199624",
+        "views": 0,
+        "published": 1748512743
+      },
+      {
+        "id": 80,
+        "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2F6d5170b4c45ce6195db76997cc316f78-1600-900.jpg",
+        "title": "XGPU多贵都得续，游戏very easy也很有趣，录音笔 VOL.461",
+        "description": "【录音笔】是GPASS推出的一档全新会员专享节目，内容来自机核办公室日程生活和工作中的一些短小记录，每期时长十几分钟左右（大概吧）。内容也许是一些不成体统的碎碎念，也许是一些突然发疯的暴言，还有可能是哪个缺德的把办公室里真实的日常对话（dui ma）偷偷录了下来，总之就连我们自己现在也不知道每期会有哪些人参与，会录些什么。",
+        "content": "",
+        "link": "https://www.gcores.com/radios/199615",
+        "views": 0,
+        "published": 1748509200
+      }
+    ],
+    "total": 78
+  }
+}
+```
+
+#### 3.3 资讯详情
+
+- POST {host}/GetNewsInfo
+
+##### 3.3.1 请求参数
+
+| 名称 | 位置 | 类型 | 必选 | 说明   |
+| ---- | ---- | ---- | ---- | ------ |
+| id   | body | int  | 是   | 资讯id |
+
+##### 3.3.2 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "info": {
+      "id": 80,
+      "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2F6d5170b4c45ce6195db76997cc316f78-1600-900.jpg",
+      "title": "XGPU多贵都得续，游戏very easy也很有趣，录音笔 VOL.461",
+      "description": "【录音笔】是GPASS推出的一档全新会员专享节目，内容来自机核办公室日程生活和工作中的一些短小记录，每期时长十几分钟左右（大概吧）。内容也许是一些不成体统的碎碎念，也许是一些突然发疯的暴言，还有可能是哪个缺德的把办公室里真实的日常对话（dui ma）偷偷录了下来，总之就连我们自己现在也不知道每期会有哪些人参与，会录些什么。",
+      "content": "<img src=\"https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2F6d5170b4c45ce6195db76997cc316f78-1600-900.jpg%3Fx-oss-process%3Dimage%2Fresize%2Climit_1%2Cm_fill%2Cw_626%2Ch_292%2Fquality%2Cq_90\" /><p>【录音笔】是GPASS推出的一档全新会员专享节目，内容来自机核办公室日程生活和工作中的一些短小记录，每期时长十几分钟左右（大概吧）。内容也许是一些不成体统的碎碎念，也许是一些突然发疯的暴言，还有可能是哪个缺德的把办公室里真实的日常对话（dui ma）偷偷录了下来，总之就连我们自己现在也不知道每期会有哪些人参与，会录些什么。    </p>",
+      "link": "https://www.gcores.com/radios/199615",
+      "views": 0,
+      "published": 1748509200
+    }
+  }
+}
+```
+
+#### 3.4 资讯分类
+
+- POST {host}/GetNewsCate
+
+##### 3.4.1 请求参数
+
+| 名称 | 位置 | 类型 | 必选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+
+##### 3.4.2 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "list": [
+      {
+        "source_id": 1,
+        "name": "社会"
+      },
+      {
+        "source_id": 3,
+        "name": "游戏"
+      },
+      {
+        "source_id": 6,
+        "name": "科技"
+      }
+    ]
+  }
+}
+```
+
+### 4. 天气相关
+
+#### 4.1 城市位置信息
+
+- POST {host}/GetCityInfo
+
+##### 4.1.1 请求参数
+
+| 名称     | 位置 | 类型   | 必选           | 说明                                                         |
+| -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
+| location | body | string | 是             | 需要查询地区的名称，支持文字、以英文逗号分隔的[经度,纬度坐标](https://dev.qweather.com/docs/resource/glossary/#coordinate)（十进制，最多支持小数点后两位）、[LocationID](https://dev.qweather.com/docs/resource/glossary/#locationid)或[Adcode](https://dev.qweather.com/docs/resource/glossary/#adcode)（仅限中国城市）。例如 `location=北京` 或 `location=116.41,39.92` |
+| adm      | body | string | 否             | 当location传递的为文字时，可能会出现重名的城市，例如陕西省西安市、吉林省辽源市下辖的西安区和黑龙江省牡丹江市下辖的西安区，此时会根据[Rank值](https://dev.qweather.com/docs/resource/glossary/#rank)排序返回所有结果。在这种情况下，可以通过`adm`参数的方式进一步确定需要查询的城市或地区，例如`location=西安&adm=黑龙江` |
+| range    | body | string | 否             | 搜索范围，可设定只在某个国家或地区范围内进行搜索，国家和地区名称需使用[ISO 3166 所定义的国家代码](https://dev.qweather.com/docs/resource/glossary/#iso-3166)。如果不设置此参数，搜索范围将在所有城市。例如 `range=cn` |
+| number   | body | int    | 否（默认 1）   | 返回结果的数量，取值范围1-20，默认返回1个结果                |
+| lang     | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言 |
+
+##### 4.1.2 返回示例
+
+* 接口返回的城市信息 可以缓存在本地，location.id可以用作后续接口参数
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "location": {
+      "name": "崇阳",
+      "id": "101200704",
+      "lat": "29.54101",
+      "lon": "114.04996",
+      "adm2": "咸宁",
+      "adm1": "湖北省",
+      "country": "中国",
+      "tz": "Asia/Shanghai",
+      "utcOffset": "+08:00",
+      "isDst": "0",
+      "type": "city",
+      "rank": "35",
+      "fxLink": "https://www.qweather.com/weather/chongyang-101200704.html"
+    }
+  }
+}
+```
+
+#### 4.2 获取实时天气
+
+- POST {host}/GetNowWeather
+
+##### 4.2.1 请求参数
+
+| 名称     | 位置 | 类型   | 必选           | 说明                                                         |
+| -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
+| location | body | string | 是             | `location`**(必选)**需要查询地区的[LocationID](https://dev.qweather.com/docs/resource/glossary/#locationid)例如 `location=101010100` |
+| lang     | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言 |
+| unit     | body | string | 否（默认 m）   | 数据单位设置，可选值包括`unit=m`（公制单位，默认）和`unit=i`（英制单位）。更多选项和说明参考[度量衡单位](https://dev.qweather.com/docs/resource/unit)。 |
+
+##### 4.2.2 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "now": {
+      "obsTime": "2025-05-30T11:08+08:00",
+      "temp": "27",
+      "feelsLike": "26",
+      "icon": "101",
+      "text": "多云",
+      "wind360": "180",
+      "windDir": "南风",
+      "windScale": "3",
+      "windSpeed": "13",
+      "humidity": "39",
+      "precip": "0.0",
+      "pressure": "1005",
+      "vis": "11",
+      "cloud": "100",
+      "dew": "13"
+    },
+    "today": {
+      "fxDate": "2025-05-30",
+      "sunrise": "04:50",
+      "sunset": "19:36",
+      "moonrise": "07:19",
+      "moonset": "23:14",
+      "moonPhase": "蛾眉月",
+      "moonPhaseIcon": "801",
+      "tempMax": "32",
+      "tempMin": "22",
+      "iconDay": "101",
+      "textDay": "多云",
+      "iconNight": "151",
+      "textNight": "多云",
+      "wind360Day": "180",
+      "windDirDay": "南风",
+      "windScaleDay": "1-3",
+      "windSpeedDay": "3",
+      "wind360Night": "180",
+      "windDirNight": "南风",
+      "windScaleNight": "1-3",
+      "windSpeedNight": "3",
+      "humidity": "43",
+      "precip": "0.0",
+      "pressure": "1002",
+      "vis": "25",
+      "cloud": "1",
+      "uvIndex": "5"
+    }
+  }
+}
+```
+
+#### 4.3 获取**每日天气预报**
+
+- POST {host}/GetDayWeather
+
+##### 4.3.1 请求参数
+
+| 名称     | 位置 | 类型   | 必选           | 说明                                                         |
+| -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
+| location | body | string | 是             | `location`**(必选)**需要查询地区的[LocationID](https://dev.qweather.com/docs/resource/glossary/#locationid)例如 `location=101010100` |
+| lang     | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言 |
+| unit     | body | string | 否（默认 m）   | 数据单位设置，可选值包括`unit=m`（公制单位，默认）和`unit=i`（英制单位）。更多选项和说明参考[度量衡单位](https://dev.qweather.com/docs/resource/unit)。 |
+| day      | body | int    | 否（默认3）    | 预报天数，支持最多30天预报，可选值：3,7,10,15,30             |
+
+##### 4.3.2 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "daily": [
+      {
+        "fxDate": "2025-05-23",
+        "sunrise": "04:54",
+        "sunset": "19:30",
+        "moonrise": "02:15",
+        "moonset": "15:11",
+        "moonPhase": "残月",
+        "moonPhaseIcon": "807",
+        "tempMax": "22",
+        "tempMin": "12",
+        "iconDay": "104",
+        "textDay": "阴",
+        "iconNight": "151",
+        "textNight": "多云",
+        "wind360Day": "0",
+        "windDirDay": "北风",
+        "windScaleDay": "1-3",
+        "windSpeedDay": "3",
+        "wind360Night": "270",
+        "windDirNight": "西风",
+        "windScaleNight": "1-3",
+        "windSpeedNight": "3",
+        "humidity": "36",
+        "precip": "0.0",
+        "pressure": "1009",
+        "vis": "25",
+        "cloud": "6",
+        "uvIndex": "6"
+      },
+      {
+        "fxDate": "2025-05-24",
+        "sunrise": "04:53",
+        "sunset": "19:31",
+        "moonrise": "02:41",
+        "moonset": "16:26",
+        "moonPhase": "残月",
+        "moonPhaseIcon": "807",
+        "tempMax": "28",
+        "tempMin": "15",
+        "iconDay": "100",
+        "textDay": "晴",
+        "iconNight": "150",
+        "textNight": "晴",
+        "wind360Day": "225",
+        "windDirDay": "西南风",
+        "windScaleDay": "1-3",
+        "windSpeedDay": "3",
+        "wind360Night": "225",
+        "windDirNight": "西南风",
+        "windScaleNight": "1-3",
+        "windSpeedNight": "3",
+        "humidity": "24",
+        "precip": "0.0",
+        "pressure": "1005",
+        "vis": "25",
+        "cloud": "0",
+        "uvIndex": "10"
+      },
+      {
+        "fxDate": "2025-05-25",
+        "sunrise": "04:53",
+        "sunset": "19:32",
+        "moonrise": "03:08",
+        "moonset": "17:44",
+        "moonPhase": "残月",
+        "moonPhaseIcon": "807",
+        "tempMax": "28",
+        "tempMin": "17",
+        "iconDay": "100",
+        "textDay": "晴",
+        "iconNight": "150",
+        "textNight": "晴",
+        "wind360Day": "225",
+        "windDirDay": "西南风",
+        "windScaleDay": "1-3",
+        "windSpeedDay": "3",
+        "wind360Night": "45",
+        "windDirNight": "东北风",
+        "windScaleNight": "1-3",
+        "windSpeedNight": "3",
+        "humidity": "44",
+        "precip": "0.0",
+        "pressure": "1008",
+        "vis": "24",
+        "cloud": "1",
+        "uvIndex": "10"
+      }
+    ]
+  }
+}
+```
+
+
+
+
+
