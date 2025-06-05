@@ -16,6 +16,7 @@
 *.DS_Store
 /bin/minus_server_api
 /src/minus_server_api
+/scripts/minus_server_api
 /bin/minus_server_api.exe
 /release
 

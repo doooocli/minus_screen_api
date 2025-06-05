@@ -42,3 +42,12 @@ func (h *ModNewsApi) API_GetNewsInfo(ctx *server.Context) string {
 	}
 	return ctx.MakeResult(result)
 }
+
+// 获取资讯分类
+func (h *ModNewsApi) API_GetNewsCate(ctx *server.Context) string {
+	result, err := h.handler.GetNewsCate(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+	return ctx.MakeResult(result)
+}

@@ -22,15 +22,14 @@ type NewsHandler struct {
 // 获取精选资讯
 func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 	var (
-		num      = 5
-		cacheNum = 30
+		num = 5
 	)
 	if ctx.Args.Has("num") && ctx.Args.Get("num") != "" {
 		num = convert.Atoi(ctx.Args.Get("num"))
 	}
-	list, err := cache.GetChoiceNewsCache(cacheNum)
+	list, err := cache.GetChoiceNewsCache()
 	if err != nil {
-		return nil, err
+		return nil, errors.New(errorMsg.DataError)
 	}
 	if num >= len(list) {
 		return map[string]interface{}{
@@ -84,6 +83,9 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 	if ctx.Args.Has("page_size") && ctx.Args.Get("page_size") != "" {
 		pageSize = convert.Atoi(ctx.Args.Get("page_size"))
 	}
+	if ctx.Args.Has("source_id") && ctx.Args.Get("source_id") != "" {
+		conds = append(conds, fmt.Sprintf("source_id = %s", ctx.Args.Get("source_id")))
+	}
 	count := 0
 	db.DB().QueryRow(fmt.Sprintf("SELECT COUNT(*) as count FROM `news` WHERE %v", strings.Join(conds, " AND "))).Scan(&count)
 	var (
@@ -91,11 +93,10 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 			" FROM news "+
 			"WHERE %v  ORDER BY published DESC LIMIT ? OFFSET ?", strings.Join(conds, " AND "))
 	)
-	log.Info(fmt.Sprintf("获取新闻列表:%v  page_size:%v page_index:%v", querySQL, pageSize, (pageIndex-1)*pageSize))
 	row, err := db.DB().Query(querySQL, pageSize, (pageIndex-1)*pageSize)
 	if err != nil {
 		log.Err(fmt.Sprintf("GetNews %+v %+v", querySQL, err))
-		return nil, err
+		return nil, errors.New(errorMsg.DataError)
 	}
 	defer row.Close()
 	list := []*model.NewsData{}
@@ -125,16 +126,48 @@ func (h *NewsHandler) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 	err := row.Scan(formatStruct.ParseStructFields(info, "views").GetPtrs()...)
 	if err != nil {
 		log.Err(fmt.Sprintf("GetNewsInfo %v  %v %+v", querySql, ctx.Args.Get("id"), err))
-		return nil, err
+		return nil, errors.New(errorMsg.DataError)
 	}
 	//访问量加1
 	err = cache.SaveNewsViewCache(info.Id)
 	if err != nil {
 		log.Err(fmt.Sprintf("NewsViewCacheData  %v  %+v", ctx.Args.Get("id"), err))
-		return nil, err
 	}
 	info.Views, _ = cache.GetNewsViewsCache(info.Id)
 	return map[string]interface{}{
 		"info": info,
+	}, nil
+}
+
+// 获取资讯分类
+func (h *NewsHandler) GetNewsCate(ctx *server.Context) (interface{}, error) {
+	var (
+		conds = []string{
+			"status = 1",
+			"deleted = 0",
+		}
+	)
+	var (
+		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsSource{}).ColsToString()+
+			" FROM news_source "+
+			"WHERE %v ", strings.Join(conds, " AND "))
+	)
+	row, err := db.DB().Query(querySQL)
+	if err != nil {
+		log.Err(fmt.Sprintf("GetNewsCate %+v %+v", querySQL, err))
+		return nil, errors.New(errorMsg.DataError)
+	}
+	defer row.Close()
+	list := []*model.NewsSource{}
+	for row.Next() {
+		info := &model.NewsSource{}
+		if err := row.Scan(formatStruct.ParseStructFields(info).GetPtrs()...); err != nil {
+			log.Err(fmt.Sprintf("%v  %+v", querySQL, err))
+			continue
+		}
+		list = append(list, info)
+	}
+	return map[string]interface{}{
+		"list": list,
 	}, nil
 }

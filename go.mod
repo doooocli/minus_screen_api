@@ -5,6 +5,7 @@ go 1.24
 require (
 	github.com/PuerkitoBio/goquery v1.10.3
 	github.com/chromedp/chromedp v0.13.6
+	github.com/golang-jwt/jwt/v5 v5.2.2
 	go.manyji.com/lib v0.0.0-20250422063727-709c05bc7bfc
 )
 
