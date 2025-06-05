@@ -807,6 +807,93 @@ msg: "APINotFound": "API方法有误",
 }
 ```
 
+### 6.H5游戏相关
+
+#### 6.1 获取推荐游戏
+
+- POST {host}/GetRecommendGames
+
+##### 6.1.1 请求参数
+
+- 无
+
+##### 6.1.2 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "id": 487,
+      //名字
+      "name": "CarRaceMaster",
+      //图标
+      "icon": "https://www.gameboxcn.xyz/upload/logo/2.png",
+      //游戏链接
+      "url": "https://www.gameboxcn.xyz/CarRaceMaster/",
+      "weight": 999,
+      "status": 1
+    },
+    {
+      "id": 488,
+      "name": "Color Line",
+      "icon": "https://www.gameboxcn.xyz/upload/logo/3.png",
+      "url": "https://www.gameboxcn.xyz/ColorLine/",
+      "weight": 999,
+      "status": 1
+    },
+    {
+      "id": 489,
+      "name": "FrozenHoneyAsmr",
+      "icon": "https://www.gameboxcn.xyz/upload/logo/4.png",
+      "url": "https://www.gameboxcn.xyz/FrozenHoneyAsmr/",
+      "weight": 999,
+      "status": 1
+    },
+    {
+      "id": 490,
+      "name": "HeroShooter3D",
+      "icon": "https://www.gameboxcn.xyz/upload/logo/5.png",
+      "url": "https://www.gameboxcn.xyz/HeroShooter3D/",
+      "weight": 999,
+      "status": 1
+    },
+    {
+      "id": 491,
+      "name": "MotorHeroOnline",
+      "icon": "https://www.gameboxcn.xyz/upload/logo/6.png",
+      "url": "https://www.gameboxcn.xyz/MotorHeroOnline/",
+      "weight": 999,
+      "status": 1
+    },
+    {
+      "id": 492,
+      "name": "PaperFoldMaster",
+      "icon": "https://www.gameboxcn.xyz/upload/logo/8.png",
+      "url": "https://www.gameboxcn.xyz/PaperFoldMaster/",
+      "weight": 999,
+      "status": 1
+    },
+    {
+      "id": 493,
+      "name": "PaperFoldMaster",
+      "icon": "https://www.gameboxcn.xyz/upload/logo/8.png",
+      "url": "https://www.gameboxcn.xyz/PaperFoldMaster/",
+      "weight": 999,
+      "status": 1
+    },
+    {
+      "id": 494,
+      "name": "PhoneCaseDIY4",
+      "icon": "https://www.gameboxcn.xyz/upload/logo/9.png",
+      "url": "https://www.gameboxcn.xyz/PhoneCaseDIY4/",
+      "weight": 999,
+      "status": 1
+    }
+  ]
+}
+```
+
 
 
 

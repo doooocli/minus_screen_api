@@ -1,8 +1,12 @@
 package model
 
 type RecommendSymbol struct {
-	CompanyName string `json:"company_name"` //公司名称
-	Symbol      string `json:"symbol"`       //股票代码
+	Id          int64  `json:"id" field:"id"`
+	CompanyName string `json:"company_name" field:"company_name"` //公司名称
+	Symbol      string `json:"symbol" field:"symbol"`             //股票代码
+	Weight      int    `json:"weight" field:"weight"`
+	Status      int    `json:"status" field:"status"` // 1-正常 2-禁用
+	CreatedAt   int64  `json:"created_at" field:"created_at"`
 }
 
 type StockMeta struct {
