@@ -12,8 +12,7 @@ import (
 
 var (
 	recommendNum = *config.Int("games.recommend", 8, "游戏推荐数量")
-	//https://{domain}.com/detail.html?id={id}  游戏详情页地址格式
-	gameDomain = *config.String("games.domain", "http://192.168.1.30:10900/detail.html?id=", "游戏详情页")
+	gameDomain   = *config.String("games.domain", "http://192.168.1.30:10900", "游戏详情页")
 )
 
 type H5GameHandler struct {
@@ -38,7 +37,8 @@ func (h *H5GameHandler) GetRecommendGames(ctx *server.Context) (interface{}, err
 			log.Err(fmt.Sprintf("%v %+v", querySql, err))
 			return nil, err
 		}
-		item.Url = fmt.Sprintf("%v%v", gameDomain, item.Id)
+		//https://{domain}/detail.html?id={id}  游戏详情页地址格式
+		item.Url = fmt.Sprintf("%v/detail.html?id=%v", gameDomain, item.Id)
 		list = append(list, item)
 	}
 
