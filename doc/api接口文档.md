@@ -806,7 +806,85 @@ msg: "APINotFound": "API方法有误",
   }
 }
 ```
+### 5. 应用市场
+#### 5.1 获取热门应用列表
 
+- POST {host}/GetHotAppList
+
+##### 5.1.1 请求参数
+
+| 名称     | 位置 | 类型   | 必选           | 说明                                                         |
+| -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
+| topType | body | int | 否 | default:0，0：免费榜单，1：收费榜单，2：收入榜单 |
+| num | body | int | 否 | default:4，查询榜单排名前个数 |
+
+##### 5.1.2 返回示例
+```shell
+curl --location 'http://192.168.113.129:10860/GetHotAppList' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'topType=1'
+```
+
+```json
+{
+    "Code": 0,
+    "Data": [
+        {
+            "id": 0,
+            "appid": "com.google.android.apps.subscriptions.red",
+            "rank": 1,
+            "name": "Google One",
+            "icon": "https://play-lh.googleusercontent.com/B5AENJqFOd91t5cWZLTQbVUm7iDWzYVM1n0Pe2RI_46dhlWMtVAUBioUvy4YMXWdwA=s64-rw",
+            "downloads": 0,
+            "score": 4.2,
+            "link": "https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red",
+            "majorCategory": 0,
+            "topType": 1,
+            "deleted": 0
+        },
+        {
+            "id": 0,
+            "appid": "com.peacocktv.peacockandroid",
+            "rank": 6,
+            "name": "Peacock TV: Stream TV & Movies",
+            "icon": "https://play-lh.googleusercontent.com/tmGaBmInLjXVZIb4lWe5-LXINRP2RiY77Vg_hOLu-rxXBsY9vKC78A_A3Pkyx9vNBE8=s64-rw",
+            "downloads": 0,
+            "score": 4.5,
+            "link": "https://play.google.com/store/apps/details?id=com.peacocktv.peacockandroid",
+            "majorCategory": 0,
+            "topType": 1,
+            "deleted": 0
+        },
+        {
+            "id": 0,
+            "appid": "com.spotify.music",
+            "rank": 7,
+            "name": "Spotify: Music and Podcasts",
+            "icon": "https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN=s64-rw",
+            "downloads": 0,
+            "score": 4.3,
+            "link": "https://play.google.com/store/apps/details?id=com.spotify.music",
+            "majorCategory": 0,
+            "topType": 1,
+            "deleted": 0
+        },
+        {
+            "id": 0,
+            "appid": "com.tinder",
+            "rank": 8,
+            "name": "Tinder Dating App: Chat & Date",
+            "icon": "https://play-lh.googleusercontent.com/fDpoqIbZ884ylRnMK8Lx9Fu4DsLQk5yt4f9WkxeOAPpGnzc9BTi_YKkMsLvoMdx7Uzg=s64-rw",
+            "downloads": 0,
+            "score": 3.8,
+            "link": "https://play.google.com/store/apps/details?id=com.tinder",
+            "majorCategory": 0,
+            "topType": 1,
+            "deleted": 0
+        }
+    ]
+}
+
+```
 ### 6.H5游戏相关
 
 #### 6.1 获取推荐游戏
