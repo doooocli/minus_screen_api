@@ -9,6 +9,7 @@ import (
 func RegisterAPI() {
 	server.RegMod(NewModFinanceApi(&handler.FinanceHandler{}))
 	server.RegMod(NewModNewsApi(&handler.NewsHandler{}))
+	server.RegMod(NewModAppMkApi(&handler.AppMkHandler{}))
 }
 
 type Mod_API struct{}
