@@ -3,7 +3,7 @@ package model
 type AppInfo struct {
 	Id             int64   `json:"id" field:"id"`
 	AppId          string  `json:"appid" field:"app_id"`
-	Rank           int64   `json:"rank" field:"rank"`
+	Weight         int64   `json:"weight" field:"weight"`
 	Name           string  `json:"name" field:"name"`
 	Icon           string  `json:"icon" field:"icon"`
 	Provider       string  `json:"provider" field:"provider"`
@@ -30,7 +30,8 @@ type AppInfo struct {
 type HotAppInfoData struct {
 	Id            int64   `json:"id" field:"id"`
 	AppId         string  `json:"appid" field:"app_id"`
-	Rank          int64   `json:"rank" field:"rank"`
+	Weight        int64   `json:"-" field:"weight"`
+	Rank          int64   `json:"rank" field:"-"`
 	Name          string  `json:"name" field:"name"`
 	Icon          string  `json:"icon" field:"icon"`
 	Downloads     int64   `json:"downloads" field:"downloads"`

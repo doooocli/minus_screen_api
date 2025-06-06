@@ -64,16 +64,18 @@ func (h *AppMkHandler) GetHotAppList(ctx *server.Context) (interface{}, error) {
 	}
 
 	var querySQL = fmt.Sprintf("SELECT " + formatStruct.ParseStructFields(&model.HotAppInfoData{}, "id").ColsToString() +
-		" from apps_info a where major_category=0 and deleted=0 and top_type = ? ORDER BY rank ASC LIMIT ?;")
+		" from apps_info a where major_category=0 and deleted=0 and top_type = ? ORDER BY weight DESC LIMIT ?;")
 	rows, err := db.DB().Query(querySQL, topType, limit)
 	if err != nil {
 		log.Err(fmt.Sprintf("%v %v %v %+v", querySQL, ctx.Args.Get("_ip"), topType, err))
 		return nil, err
 	}
 	defer rows.Close()
+	var rank int64
 	for rows.Next() {
+		rank++
 		info := &model.HotAppInfoData{}
-		if err := rows.Scan(formatStruct.ParseStructFields(info, "id").GetPtrs()...); err != nil {
+		if err = rows.Scan(formatStruct.ParseStructFields(info, "id").GetPtrs()...); err != nil {
 			log.Err(err)
 			return nil, err
 		}
@@ -81,7 +83,7 @@ func (h *AppMkHandler) GetHotAppList(ctx *server.Context) (interface{}, error) {
 		buffer.WriteString("https://play.google.com")
 		buffer.WriteString(info.Link)
 		info.Link = buffer.String()
-
+		info.Rank = rank
 		res = append(res, info)
 	}
 	return res, nil
@@ -110,8 +112,7 @@ func (h *AppMkHandler) GetAppInfo(ctx *server.Context) (*model.AppInfo, error) {
 					" from apps_info a " + "where a.app_id = ?")
 			)
 			row := db.DB().QueryRow(querySQL, appId)
-			err = row.Scan(appInfo)
-			if err != nil {
+			if err = row.Scan(formatStruct.ParseStructFields(appInfo, "id").GetPtrs()...); err != nil {
 				log.Err(fmt.Sprintf("%v %+v", querySQL, err))
 				if err == sql.ErrNoRows {
 					return nil, errors.New("未录入此应用，请联系管理员录入该应用")
@@ -331,7 +332,9 @@ func topDoc2Data(categoryId string, doc *goquery.Document, topId int64) {
 		if exists {
 			app.Icon = src
 		}
-		app.Rank, _ = strconv.ParseInt(topItem.Find(".fy9T3c").Eq(0).Text(), 10, 64)
+		rank, _ := strconv.ParseInt(topItem.Find(".fy9T3c").Eq(0).Text(), 10, 64)
+		//设置权重
+		app.Weight = 999 - rank
 		href, exists := topItem.Attr("href")
 		if exists {
 			app.Link = href
