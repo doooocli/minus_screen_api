@@ -2,6 +2,7 @@ package cache
 
 import (
 	"fmt"
+	"go.manyji.com/lib/config"
 	"go.manyji.com/lib/formatStruct"
 	"go.manyji.com/lib/log"
 	"go.manyji.com/lib/redis"
@@ -14,6 +15,7 @@ import (
 var (
 	NewsViewCacheDataPrefix       = "newsViewCacheData"
 	NewsChoiceDataCacheDataPrefix = "newsChoiceDataCacheData"
+	newsDomain                    = *config.String("news.domain", "http://192.168.1.30:10920", "新闻详情页")
 )
 
 // 获取缓存数据
@@ -52,6 +54,7 @@ func GetChoiceNewsCache() ([]*model.NewsData, error) {
 			log.Err(fmt.Sprintf("%+v %+v", querySQL, err))
 			continue
 		}
+		info.Link = fmt.Sprintf("%s%s%d", newsDomain, "/detail?id=", info.Id)
 		list = append(list, info)
 	}
 	if len(list) == 0 {
