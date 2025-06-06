@@ -2,8 +2,13 @@ package handler
 
 import (
 	"errors"
+	"fmt"
 	"go.manyji.com/lib/config"
+	"go.manyji.com/lib/formatStruct"
 	"go.manyji.com/lib/log"
+	"go.manyji.com/lib/redis"
+	"minus_screen_api/cache"
+	"minus_screen_api/internal/db"
 	"minus_screen_api/internal/model"
 	"minus_screen_api/internal/server"
 	"minus_screen_api/pkg/errorMsg"
@@ -42,7 +47,48 @@ func (h *FinanceHandler) GetRecommendTickers(ctx *server.Context) (interface{}, 
 	//香港恒生指数（HSI）^HSI
 	//沪深300指数 000300.SS
 
-	tickers := []string{"DJIA", "ES=F", "NQ=F", "^FTSE", "^GDAXI", "^FCHI", "^N225", "^HSI", "000300.SS"}
+	tickersCache, err := cache.GetRecommendTickersCache()
+	if err != nil && !errors.Is(err, redis.ErrNil) {
+		log.Err("GetRecommendTickersCacheErr", err)
+	}
+
+	if len(tickersCache) > 0 {
+		return map[string]interface{}{
+			"list": tickersCache,
+		}, nil
+	}
+
+	querySql := "select " + formatStruct.ParseStructFields(&model.RecommendSymbol{}).ColsToString() +
+		" from `stock_list` where status=1 " +
+		" order by `weight` desc"
+	rows, err := db.DB().Query(querySql)
+	if err != nil {
+		log.Err("SelectStockListErr", err.Error(), querySql)
+		return map[string]interface{}{
+			"list": []model.RecommendSymbol{},
+		}, nil
+	}
+
+	defer rows.Close()
+
+	list := []model.RecommendSymbol{}
+
+	for rows.Next() {
+		item := model.RecommendSymbol{}
+		if err = rows.Scan(formatStruct.ParseStructFields(&item).GetPtrs()...); err != nil {
+			log.Err(fmt.Sprintf("SelectStockListErr %+v %v", err, querySql))
+			break
+		}
+		list = append(list, item)
+	}
+
+	if len(list) > 0 {
+		if err = cache.SetRecommendTickersCache(list); err != nil {
+			log.Err("SetRecommendTickersCacheErr", err.Error())
+		}
+	}
+
+	/*tickers := []string{"DJIA", "ES=F", "NQ=F", "^FTSE", "^GDAXI", "^FCHI", "^N225", "^HSI", "000300.SS"}
 	companyName := []string{"道琼斯工业平均指数", "标普500指数", "纳斯达克综合指数", "英国富时100指数", "德国DAX指数", "法国CAC40指数",
 		"日经225指数", "香港恒生指数", "沪深300指数"}
 
@@ -53,7 +99,7 @@ func (h *FinanceHandler) GetRecommendTickers(ctx *server.Context) (interface{}, 
 			CompanyName: companyName[index],
 			Symbol:      tickers[index],
 		})
-	}
+	}*/
 
 	return map[string]interface{}{
 		"list": list,
