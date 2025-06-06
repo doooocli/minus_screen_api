@@ -150,7 +150,7 @@ func (h *NewsHandler) GetNewsCate(ctx *server.Context) (interface{}, error) {
 	var (
 		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsSource{}).ColsToString()+
 			" FROM news_source "+
-			"WHERE %v ", strings.Join(conds, " AND "))
+			"WHERE %v order by sort asc", strings.Join(conds, " AND "))
 	)
 	row, err := db.DB().Query(querySQL)
 	if err != nil {

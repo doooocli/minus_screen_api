@@ -22,3 +22,16 @@ func SetRecommendTickersCache(list []model.RecommendSymbol) error {
 	}
 	return nil
 }
+
+func GetRecommendTickersCache() ([]model.RecommendSymbol, error) {
+	list := []model.RecommendSymbol{}
+
+	result, err := db.SysRedis().String(StockListCachePrefix).Get().String()
+	if err != nil {
+		return nil, err
+	}
+
+	err = json.Unmarshal([]byte(result), &list)
+
+	return list, err
+}
