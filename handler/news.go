@@ -3,6 +3,7 @@ package handler
 import (
 	"errors"
 	"fmt"
+	"go.manyji.com/lib/config"
 	"go.manyji.com/lib/formatStruct"
 	"go.manyji.com/lib/log"
 	"go.manyji.com/lib/util/convert"
@@ -18,6 +19,10 @@ import (
 
 type NewsHandler struct {
 }
+
+var (
+	newsDomain = *config.String("news.domain", "http://192.168.1.30:10920", "新闻详情页")
+)
 
 // 获取精选资讯
 func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
@@ -107,6 +112,7 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 			continue
 		}
 		info.Views, _ = cache.GetNewsViewsCache(info.Id)
+		info.Link = fmt.Sprintf("%s%s%d", newsDomain, "/detail?id=", info.Id)
 		list = append(list, info)
 	}
 	return map[string]interface{}{
@@ -134,6 +140,7 @@ func (h *NewsHandler) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 		log.Err(fmt.Sprintf("NewsViewCacheData  %v  %+v", ctx.Args.Get("id"), err))
 	}
 	info.Views, _ = cache.GetNewsViewsCache(info.Id)
+	info.Link = fmt.Sprintf("%s%s%d", newsDomain, "/detail?id=", info.Id)
 	return map[string]interface{}{
 		"info": info,
 	}, nil
