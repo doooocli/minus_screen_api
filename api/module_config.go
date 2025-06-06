@@ -1,0 +1,28 @@
+package api
+
+import (
+	"minus_screen_api/handler"
+	"minus_screen_api/internal/server"
+)
+
+type ModConfigApi struct {
+	handler *handler.ConfigHandler
+}
+
+func NewModConfigApi(h *handler.ConfigHandler) *ModConfigApi {
+
+	return &ModConfigApi{
+		handler: h,
+	}
+}
+
+// 模块配置
+func (h *ModConfigApi) API_ModuleConfigList(ctx *server.Context) string {
+
+	result, err := h.handler.GetConfigList(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}
