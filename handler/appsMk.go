@@ -1,7 +1,6 @@
 package handler
 
 import (
-	"bytes"
 	"context"
 	"database/sql"
 	"errors"
@@ -62,10 +61,13 @@ func (h *AppMkHandler) GetHotAppList(ctx *server.Context) (interface{}, error) {
 			return err.Error(), nil
 		}
 	}
-
+	mjName, _ := getMJName("0")
 	var querySQL = fmt.Sprintf("SELECT " + formatStruct.ParseStructFields(&model.HotAppInfoData{}, "id").ColsToString() +
-		" from apps_info a where major_category=0 and deleted=0 and top_type = ? ORDER BY weight DESC LIMIT ?;")
-	rows, err := db.DB().Query(querySQL, topType, limit)
+		" from apps_info a where app_category LIKE ? and deleted=0 and top_type = ? ORDER BY weight DESC LIMIT ?;")
+	//var querySQL = fmt.Sprintf("SELECT " + formatStruct.ParseStructFields(&model.HotAppInfoData{}, "id").ColsToString() +
+	//	" FROM apps_info a WHERE app_category LIKE ? and deleted=0 ORDER BY weight DESC LIMIT ?;")
+
+	rows, err := db.DB().Query(querySQL, fmt.Sprintf("%%%s%%", mjName), topType, limit)
 	if err != nil {
 		log.Err(fmt.Sprintf("%v %v %v %+v", querySQL, ctx.Args.Get("_ip"), topType, err))
 		return nil, err
@@ -79,10 +81,10 @@ func (h *AppMkHandler) GetHotAppList(ctx *server.Context) (interface{}, error) {
 			log.Err(err)
 			return nil, err
 		}
-		var buffer bytes.Buffer
-		buffer.WriteString("https://play.google.com")
-		buffer.WriteString(info.Link)
-		info.Link = buffer.String()
+		//var buffer bytes.Buffer
+		//buffer.WriteString("https://play.google.com")
+		//buffer.WriteString(info.Link)
+		//info.Link = buffer.String()
 		info.Rank = rank
 		res = append(res, info)
 	}
@@ -288,6 +290,7 @@ func (h *AppMkHandler) GetAppHtml(ctx *server.Context) (interface{}, error) {
 		chromedp.WaitVisible(`//section/header[@class='oVnAB']//span[contains(text(),'Top')]`, chromedp.BySearch),
 		chromedp.OuterHTML(`//section/header[@class='oVnAB']//span[contains(text(),'Top')]/../../..`, &top_paid_html, chromedp.BySearch),
 	)
+
 	if err != nil {
 		log.Err(err)
 	}
@@ -326,6 +329,7 @@ func topDoc2Data(categoryId string, doc *goquery.Document, topId int64) {
 		//app.Rank, _ = strconv.ParseInt(topItem.Find(".vlGucd").Text(), 10, 64)
 		app.Name = topItem.Find(".ubGTjb").Eq(0).Text()
 		app.TopType = topId
+
 		//app.SmallCategory = topItem.Find(".ubGTjb").Eq(1).Text()
 		app.Score, _ = strconv.ParseFloat(strings.TrimSuffix(topItem.Find(".ubGTjb").Eq(2).Text(), "star"), 64)
 		src, exists := topItem.Find("img").Attr("src")
@@ -337,7 +341,7 @@ func topDoc2Data(categoryId string, doc *goquery.Document, topId int64) {
 		app.Weight = 999 - rank
 		href, exists := topItem.Attr("href")
 		if exists {
-			app.Link = href
+			app.Link = "https://play.google.com" + href
 		}
 		parsedURL, err := url.Parse(href)
 		if err != nil {
@@ -345,7 +349,9 @@ func topDoc2Data(categoryId string, doc *goquery.Document, topId int64) {
 		}
 		app.AppId = parsedURL.Query().Get("id")
 		app.CreateTime = time.Now().Unix()
-		app.MajorCategory, _ = strconv.ParseInt(categoryId, 10, 64)
+		//app.MajorCategory, _ = strconv.ParseInt(categoryId, 10, 64)
+		mjName, _ := getMJName(categoryId)
+		app.AppCategory = mjName
 		err = cache.SaveAppInfo(app)
 		if err != nil {
 			if strings.Contains(err.Error(), "Duplicate entry") {
@@ -361,4 +367,16 @@ func topDoc2Data(categoryId string, doc *goquery.Document, topId int64) {
 		//fmt.Println("链接:", href)
 		//fmt.Println("-----------------------------------")
 	})
+}
+
+func getMJName(id any) (string, error) {
+	queryMCSQL := fmt.Sprintf("SELECT " + formatStruct.ParseStructFields(&model.MajorCate{}).ColsToString() +
+		" FROM apps_major_cate WHERE id=?")
+	mjObject := &model.MajorCate{}
+	err := db.DB().QueryRow(queryMCSQL, id).Scan(formatStruct.ParseStructFields(mjObject).GetPtrs()...)
+	if err != nil {
+		log.Err(fmt.Sprintf("%v %+v", queryMCSQL, err))
+		return "", err
+	}
+	return mjObject.Name, nil
 }
