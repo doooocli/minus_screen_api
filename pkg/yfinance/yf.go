@@ -54,7 +54,7 @@ func doRequest(symbol string, startDate, endDate int64, interval, proxyUrl strin
 		transport *http.Transport
 	)
 
-	if len(proxyUrl) > 0 {
+	if len(proxyUrl) > 0 && proxyUrl != "" {
 		// 代理服务器的地址
 		proxyURL, err := url.Parse(proxyUrl)
 		if err != nil {
@@ -65,11 +65,13 @@ func doRequest(symbol string, startDate, endDate int64, interval, proxyUrl strin
 		transport = &http.Transport{
 			Proxy: http.ProxyURL(proxyURL),
 		}
-	}
 
-	// 创建一个新的 HTTP 客户端，使用自定义的 Transport
-	client = &http.Client{
-		Transport: transport,
+		//// 创建一个新的 HTTP 客户端，使用自定义的 Transport
+		client = &http.Client{
+			Transport: transport,
+		}
+	} else {
+		client = &http.Client{}
 	}
 
 	params := url.Values{}
