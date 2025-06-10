@@ -38,7 +38,7 @@ func GetChoiceNewsCache() ([]*model.NewsData, error) {
 		return list, err
 	}
 	var (
-		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsData{}, "content", "views").ColsToString()+
+		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsData{}, "n.content").ColsToString()+
 			" FROM news  as n INNER JOIN news_source as s ON n.source_id = s.id AND s.status = 1 "+
 			"WHERE %v  ORDER BY published DESC LIMIT ? ", strings.Join(conds, " AND "))
 	)
@@ -50,7 +50,7 @@ func GetChoiceNewsCache() ([]*model.NewsData, error) {
 	defer row.Close()
 	for row.Next() {
 		info := &model.NewsData{}
-		if err := row.Scan(formatStruct.ParseStructFields(info, "content", "views").GetPtrs()...); err != nil {
+		if err := row.Scan(formatStruct.ParseStructFields(info, "n.content").GetPtrs()...); err != nil {
 			log.Err(fmt.Sprintf("%+v %+v", querySQL, err))
 			continue
 		}
