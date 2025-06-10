@@ -108,7 +108,7 @@ func doRequestV2(reqUrl, proxyUrl string, params url.Values) (*http.Response, er
 		transport *http.Transport
 	)
 
-	if len(proxyUrl) > 0 {
+	if len(proxyUrl) > 0 && proxyUrl != "" {
 		// 代理服务器的地址
 		proxyURL, err := url.Parse(proxyUrl)
 		if err != nil {
@@ -119,12 +119,15 @@ func doRequestV2(reqUrl, proxyUrl string, params url.Values) (*http.Response, er
 		transport = &http.Transport{
 			Proxy: http.ProxyURL(proxyURL),
 		}
+
+		//// 创建一个新的 HTTP 客户端，使用自定义的 Transport
+		client = &http.Client{
+			Transport: transport,
+		}
+	} else {
+		client = &http.Client{}
 	}
 
-	// 创建一个新的 HTTP 客户端，使用自定义的 Transport
-	client = &http.Client{
-		Transport: transport,
-	}
 	encode := params.Encode()
 
 	reqUrl = fmt.Sprintf("%v?%v", reqUrl, encode)
