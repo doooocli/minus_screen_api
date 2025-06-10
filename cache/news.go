@@ -23,8 +23,8 @@ func GetChoiceNewsCache() ([]*model.NewsData, error) {
 	var (
 		cacheNum = 30
 		conds    = []string{
-			"status = 2",
-			"deleted = 0",
+			"n.status = 2",
+			"n.deleted = 0",
 		}
 	)
 	list := []*model.NewsData{}
@@ -39,7 +39,7 @@ func GetChoiceNewsCache() ([]*model.NewsData, error) {
 	}
 	var (
 		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsData{}, "content", "views").ColsToString()+
-			" FROM news "+
+			" FROM news  as n INNER JOIN news_source as s ON n.source_id = s.id AND s.status = 1 "+
 			"WHERE %v  ORDER BY published DESC LIMIT ? ", strings.Join(conds, " AND "))
 	)
 	row, err := db.DB().Query(querySQL, cacheNum)
