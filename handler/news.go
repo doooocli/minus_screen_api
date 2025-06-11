@@ -78,8 +78,8 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 		pageIndex = 1
 		pageSize  = 30
 		conds     = []string{
-			"status = 2",
-			"deleted = 0",
+			"n.status = 2",
+			"n.deleted = 0",
 		}
 	)
 	if ctx.Args.Has("page_index") && ctx.Args.Get("page_index") != "" {
@@ -92,11 +92,11 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 		conds = append(conds, fmt.Sprintf("source_id = %s", ctx.Args.Get("source_id")))
 	}
 	count := 0
-	db.DB().QueryRow(fmt.Sprintf("SELECT COUNT(*) as count FROM `news` WHERE %v", strings.Join(conds, " AND "))).Scan(&count)
+	db.DB().QueryRow(fmt.Sprintf("SELECT COUNT(*) as count FROM `news` as n INNER JOIN `news_source` as s ON n.source_id = s.id AND s.status = 1 WHERE %v", strings.Join(conds, " AND "))).Scan(&count)
 	var (
-		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsData{}, "content", "views").ColsToString()+
-			" FROM news "+
-			"WHERE %v  ORDER BY published DESC LIMIT ? OFFSET ?", strings.Join(conds, " AND "))
+		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsData{}, "n.content").ColsToString()+
+			" FROM news as n INNER JOIN news_source as s ON n.source_id = s.id AND s.status = 1 "+
+			"WHERE %v  ORDER BY n.published DESC LIMIT ? OFFSET ?", strings.Join(conds, " AND "))
 	)
 	row, err := db.DB().Query(querySQL, pageSize, (pageIndex-1)*pageSize)
 	if err != nil {
@@ -107,7 +107,7 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 	list := []*model.NewsData{}
 	for row.Next() {
 		info := &model.NewsData{}
-		if err := row.Scan(formatStruct.ParseStructFields(info, "content", "views").GetPtrs()...); err != nil {
+		if err := row.Scan(formatStruct.ParseStructFields(info, "n.content").GetPtrs()...); err != nil {
 			log.Err(fmt.Sprintf("%v  %+v", querySQL, err))
 			continue
 		}
@@ -127,9 +127,9 @@ func (h *NewsHandler) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 		return nil, errors.New(errorMsg.ParamError)
 	}
 	info := &model.NewsData{}
-	querySql := "SELECT " + formatStruct.ParseStructFields(&model.NewsData{}, "views").ColsToString() + " FROM `news` WHERE id = ?"
+	querySql := "SELECT " + formatStruct.ParseStructFields(&model.NewsData{}).ColsToString() + " FROM `news` as n WHERE n.id = ?"
 	row := db.DB().QueryRow(querySql, ctx.Args.Get("id"))
-	err := row.Scan(formatStruct.ParseStructFields(info, "views").GetPtrs()...)
+	err := row.Scan(formatStruct.ParseStructFields(info).GetPtrs()...)
 	if err != nil {
 		log.Err(fmt.Sprintf("GetNewsInfo %v  %v %+v", querySql, ctx.Args.Get("id"), err))
 		return nil, errors.New(errorMsg.DataError)
