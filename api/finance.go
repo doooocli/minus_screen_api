@@ -1,6 +1,7 @@
 package api
 
 import (
+	"go.manyji.com/lib/log"
 	"minus_screen_api/handler"
 	"minus_screen_api/internal/server"
 )
@@ -18,7 +19,7 @@ func NewModFinanceApi(h *handler.FinanceHandler) *ModFinanceApi {
 
 // 搜索股票信息
 func (h *ModFinanceApi) API_SearchFinance(ctx *server.Context) string {
-
+	log.Debug("API_SearchFinance")
 	result, err := h.handler.SearchFinance(ctx)
 	if err != nil {
 		return ctx.MakeErrResult(err.Error())
@@ -29,7 +30,7 @@ func (h *ModFinanceApi) API_SearchFinance(ctx *server.Context) string {
 
 // 推荐股票列表
 func (h *ModFinanceApi) API_GetRecommendSymbol(ctx *server.Context) string {
-
+	log.Debug("API_GetRecommendSymbol")
 	result, err := h.handler.GetRecommendTickers(ctx)
 	if err != nil {
 		return ctx.MakeErrResult(err.Error())
@@ -40,7 +41,7 @@ func (h *ModFinanceApi) API_GetRecommendSymbol(ctx *server.Context) string {
 
 // 某股票的不同Period的数据
 func (h *ModFinanceApi) API_GetFinanceInfo(ctx *server.Context) string {
-
+	log.Debug("API_GetFinanceInfo")
 	result, err := h.handler.GetFinanceInfoByPeriod(ctx)
 	if err != nil {
 		return ctx.MakeErrResult(err.Error())
@@ -51,7 +52,7 @@ func (h *ModFinanceApi) API_GetFinanceInfo(ctx *server.Context) string {
 
 // 某股票当天实时数据
 func (h *ModFinanceApi) API_GetFinanceLive(ctx *server.Context) string {
-
+	log.Debug("API_GetFinanceLive")
 	result, err := h.handler.GetFinanceLiveInfo(ctx)
 	if err != nil {
 		return ctx.MakeErrResult(err.Error())

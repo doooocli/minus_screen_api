@@ -221,7 +221,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 		log.Err("GetFinanceLiveInfo err", err)
 	}
 
-	if stock != nil {
+	if stock != nil && len(stock.Timestamp) > 0 {
 		meta = &model.StockMeta{
 			Currency:             stock.Meta.Currency,
 			Symbol:               stock.Meta.Symbol,
@@ -262,6 +262,8 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 				Volume:    stock.Indicators.Quote[0].Volume[index],
 			})
 		}
+	} else {
+		return h.GetLastFinanceLiveInfo(ctx)
 	}
 
 	//前一个交易日
@@ -281,6 +283,95 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 					yesterdayClose = list[total-1].Close
 				} else {
 					yesterdayClose = list[total-2].Close
+				}
+			}
+		}
+	} else {
+		yesterdayClose = 0
+	}
+
+	resp := map[string]interface{}{
+		"meta":            meta,           //股票元信息
+		"indicators":      quoteMap,       //当天实时数据指标
+		"yesterday_close": yesterdayClose, //前一天收盘价
+	}
+
+	return resp, nil
+}
+
+// 前一个交易日实时数据
+func (h *FinanceHandler) GetLastFinanceLiveInfo(ctx *server.Context) (interface{}, error) {
+
+	var (
+		meta           *model.StockMeta
+		quoteMap       []model.StockQuote
+		yesterdayClose float64
+	)
+
+	//前一个交易日
+	ctx.Args.Add("period", "1M")
+	lastInfo, err := h.GetFinanceInfoByPeriod(ctx)
+	if err != nil {
+		log.Err("GetLastFinanceLiveInfo err", "1d", err)
+	}
+
+	if lastInfo != nil {
+		if item, ok := lastInfo["indicators"]; ok {
+			if list := item.([]model.StockQuote); len(list) > 0 {
+				total := len(list)
+				yesterdayClose = list[total-2].Close
+
+				lastDay := time.Unix(list[total-1].Timestamp, 0)
+				dateTime := lastDay.Format("2006-01-02")
+				ctx.Args.Add("start", dateTime)
+				ctx.Args.Add("end", dateTime)
+				//实时
+				stock, open, err := h.getFinanceData(ctx, "1m")
+				if err != nil {
+					log.Err("GetLastFinanceLiveInfo err", err)
+				}
+
+				if stock != nil {
+					meta = &model.StockMeta{
+						Currency:             stock.Meta.Currency,
+						Symbol:               stock.Meta.Symbol,
+						ExchangeName:         stock.Meta.ExchangeName,
+						FullExchangeName:     stock.Meta.FullExchangeName,
+						InstrumentType:       stock.Meta.InstrumentType,
+						FirstTradeDate:       stock.Meta.FirstTradeDate,
+						RegularMarketTime:    stock.Meta.RegularMarketTime,
+						RegularMarketPrice:   stock.Meta.RegularMarketPrice,
+						GmtOffset:            stock.Meta.GmtOffset,
+						Timezone:             stock.Meta.Timezone,
+						ExchangeTimezoneName: stock.Meta.ExchangeTimezoneName,
+						FiftyTwoWeekLow:      stock.Meta.FiftyTwoWeekLow,
+						FiftyTwoWeekHigh:     stock.Meta.FiftyTwoWeekHigh,
+						RegularMarketDayHigh: stock.Meta.RegularMarketDayHigh,
+						RegularMarketDayLow:  stock.Meta.RegularMarketDayLow,
+						RegularMarketDayOpen: open,
+						RegularMarketVolume:  stock.Meta.RegularMarketVolume,
+						LongName:             stock.Meta.LongName,
+						ShortName:            stock.Meta.ShortName,
+						ChartPreviousClose:   stock.Meta.ChartPreviousClose,
+						PreviousClose:        stock.Meta.PreviousClose,
+						Scale:                stock.Meta.Scale,
+						PriceHint:            stock.Meta.PriceHint,
+					}
+
+					quoteMap = make([]model.StockQuote, 0, len(stock.Timestamp))
+					for index, v := range stock.Timestamp {
+						if stock.Indicators.Quote[0].Open[index] <= 0 {
+							continue
+						}
+						quoteMap = append(quoteMap, model.StockQuote{
+							Timestamp: v,
+							Low:       stock.Indicators.Quote[0].Low[index],
+							High:      stock.Indicators.Quote[0].High[index],
+							Open:      stock.Indicators.Quote[0].Open[index],
+							Close:     stock.Indicators.Quote[0].Close[index],
+							Volume:    stock.Indicators.Quote[0].Volume[index],
+						})
+					}
 				}
 			}
 		}
