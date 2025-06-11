@@ -7,7 +7,7 @@
 
 线上api host：http://35.240.167.184:10860
 ```
-
+###  请求 body 内容格式   'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8'
 - 错误码
 
 ```json
