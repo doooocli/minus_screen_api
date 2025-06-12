@@ -48,6 +48,7 @@ func GetChoiceNewsCache() ([]*model.NewsData, error) {
 		return list, err
 	}
 	defer row.Close()
+	desLen := 300
 	for row.Next() {
 		info := &model.NewsData{}
 		if err := row.Scan(formatStruct.ParseStructFields(info, "n.content").GetPtrs()...); err != nil {
@@ -55,6 +56,12 @@ func GetChoiceNewsCache() ([]*model.NewsData, error) {
 			continue
 		}
 		info.Link = fmt.Sprintf("%s%s%d", newsDomain, "/detail?id=", info.Id)
+		// 截取简介
+		runes := []rune(info.Description)
+		info.Description = string(runes)
+		if len(runes) > desLen {
+			info.Description = string(runes[:desLen])
+		}
 		list = append(list, info)
 	}
 	if len(list) == 0 {

@@ -105,6 +105,7 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 	}
 	defer row.Close()
 	list := []*model.NewsData{}
+	desLen := 300
 	for row.Next() {
 		info := &model.NewsData{}
 		if err := row.Scan(formatStruct.ParseStructFields(info, "n.content").GetPtrs()...); err != nil {
@@ -113,6 +114,12 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 		}
 		info.Views, _ = cache.GetNewsViewsCache(info.Id)
 		info.Link = fmt.Sprintf("%s%s%d", newsDomain, "/detail?id=", info.Id)
+		// 截取简介
+		runes := []rune(info.Description)
+		info.Description = string(runes)
+		if len(runes) > desLen {
+			info.Description = string(runes[:desLen])
+		}
 		list = append(list, info)
 	}
 	return map[string]interface{}{
