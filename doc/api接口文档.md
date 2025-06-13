@@ -974,6 +974,89 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
 }
 ```
 
+### 7.模块配置
+
+#### 7.1 获取模块配置
+
+- POST {host}/ModuleConfigList
+
+##### 7.1.1 请求参数
+
+- 无
+
+##### 7.1.2 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "id": 1,
+      "name": "新闻资讯",
+      //下载链接
+      "download_url": "",
+      //网页链接
+      "html_url": "https://h5news.adcsnx.com",
+      //跳转类型 1-APP  2-网页
+      "redirect_type": 2,
+      "weight": 100,
+      "status": 1,
+      "created_at": 1749188469
+    },
+    {
+      "id": 2,
+      "name": "股票",
+      "download_url": "http://www.abc.com",
+      "html_url": "http://www.abc.com",
+      "redirect_type": 1,
+      "weight": 10,
+      "status": 1,
+      "created_at": 1749188658
+    },
+    {
+      "id": 3,
+      "name": "天气",
+      "download_url": "http://www.abc.com",
+      "html_url": "http://www.abc.com",
+      "redirect_type": 2,
+      "weight": 10,
+      "status": 1,
+      "created_at": 1749780570
+    },
+    {
+      "id": 4,
+      "name": "应用市场",
+      "download_url": "http://www.abc.com",
+      "html_url": "http://www.abc.com",
+      "redirect_type": 1,
+      "weight": 10,
+      "status": 1,
+      "created_at": 1749780586
+    },
+    {
+      "id": 5,
+      "name": "星座",
+      "download_url": "http://www.abc.com",
+      "html_url": "http://www.abc.com",
+      "redirect_type": 1,
+      "weight": 10,
+      "status": 1,
+      "created_at": 1749780603
+    },
+    {
+      "id": 6,
+      "name": "H5游戏",
+      "download_url": "",
+      "html_url": "https://h5games.adcsnx.com",
+      "redirect_type": 2,
+      "weight": 10,
+      "status": 1,
+      "created_at": 1749780633
+    }
+  ]
+}
+```
+
 
 
 
