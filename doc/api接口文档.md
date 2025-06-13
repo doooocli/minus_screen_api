@@ -5,7 +5,8 @@
 ```json
 测试 api链接：http: //127.0.0.1:10860/
 
-线上api host：http://35.240.167.184:10860
+线上ip host：http://35.240.167.184:10860
+线上host：https://www.adcsnx.com/api
 ```
 ###  请求 body 内容格式   'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8'
 - 错误码
