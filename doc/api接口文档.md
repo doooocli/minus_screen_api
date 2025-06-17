@@ -1408,17 +1408,21 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
   "Code": 0,
   "Data": [
     {
+      //编号，模块唯一标识
       "id": 1,
       "name": "新闻资讯",
       //下载链接
       "download_url": "",
       //网页链接
       "html_url": "https://h5news.adcsnx.com",
-      //跳转类型 1-APP  2-网页
+      //跳转类型 1-APP  2-网页  3-直接展示
       "redirect_type": 2,
-      "weight": 100,
-      "status": 1,
-      "created_at": 1749188469
+      //展示区大小限制，宽
+      "width": 100.6,
+      //高
+      "height": 50.9,
+      //排序
+      "weight": 100
     },
     {
       "id": 2,
@@ -1426,9 +1430,9 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 1,
-      "weight": 10,
-      "status": 1,
-      "created_at": 1749188658
+      "width": 0,
+      "height": 0,
+      "weight": 100
     },
     {
       "id": 3,
@@ -1436,9 +1440,9 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 2,
-      "weight": 10,
-      "status": 1,
-      "created_at": 1749780570
+      "width": 0,
+      "height": 0,
+      "weight": 100
     },
     {
       "id": 4,
@@ -1446,9 +1450,9 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 1,
-      "weight": 10,
-      "status": 1,
-      "created_at": 1749780586
+      "width": 0,
+      "height": 0,
+      "weight": 100
     },
     {
       "id": 5,
@@ -1456,9 +1460,9 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 1,
-      "weight": 10,
-      "status": 1,
-      "created_at": 1749780603
+      "width": 0,
+      "height": 0,
+      "weight": 100
     },
     {
       "id": 6,
@@ -1466,9 +1470,9 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "download_url": "",
       "html_url": "https://h5games.adcsnx.com",
       "redirect_type": 2,
-      "weight": 10,
-      "status": 1,
-      "created_at": 1749780633
+      "width": 0,
+      "height": 0,
+      "weight": 100
     }
   ]
 }
