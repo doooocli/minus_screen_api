@@ -6,6 +6,7 @@ type ModuleConfig struct {
 	DownloadUrl  string  `json:"download_url" field:"download_url"`   //app下载地址
 	HtmlUrl      string  `json:"html_url" field:"html_url"`           //网页地址
 	RedirectType int     `json:"redirect_type" field:"redirect_type"` //跳转类型 1-app  2-网页
+	AppId        string  `json:"app_id" field:"app_id"`               //小程序appid
 	Width        float64 `json:"width" field:"width"`                 //展示宽高
 	Height       float64 `json:"height" field:"height"`
 	Weight       int     `json:"weight" field:"weight"` //排序
