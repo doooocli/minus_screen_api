@@ -6,6 +6,7 @@ type WeatherData struct {
 	FxLink     string         `json:"fxLink"`
 	Now        NowWeatherData `json:"now"`
 	Daily      []DailyData    `json:"daily"`
+	Hours      []HoursData    `json:"hourly"`
 	Refer      Refer          `json:"refer"`
 }
 
@@ -82,4 +83,21 @@ type LocationData struct {
 	Type      string `json:"type"`
 	Rank      string `json:"rank"`
 	FxLink    string `json:"fxLink"`
+}
+
+type HoursData struct {
+	FxTime    string `json:"fxTime"`
+	Temp      string `json:"temp"`
+	Icon      string `json:"icon"`
+	Text      string `json:"text"`
+	Wind360   string `json:"wind360"`
+	WindDir   string `json:"windDir"`
+	WindScale string `json:"windScale"`
+	WindSpeed string `json:"windSpeed"`
+	Humidity  string `json:"humidity"`
+	Pop       string `json:"pop"`
+	Precip    string `json:"precip"`
+	Pressure  string `json:"pressure"`
+	Cloud     string `json:"cloud"`
+	Dew       string `json:"dew"`
 }

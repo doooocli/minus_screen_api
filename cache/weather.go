@@ -15,6 +15,7 @@ var (
 	WeatherTokenCachePrefix = "weatherToken"
 	WeatherDataCachePrefix  = "weatherData"
 	WeatherDayCachePrefix   = "weatherDay"
+	WeatherHoursCachePrefix = "weatherHours"
 	HFApi                   = map[string]string{
 		"apiUrl":    "https://mb487qrcgc.re.qweatherapi.com",
 		"projectId": "4D2EBCBFRC",
@@ -105,5 +106,18 @@ func SaveWeatherDayCache(url string, cacheData string) error {
 	k := fmt.Sprintf("%s_%s", WeatherDayCachePrefix, url)
 	err := db.SysRedis().String(k).Set(cacheData).Error()
 	_ = db.SysRedis().Key(k).ExpireAt(int(timestamp)).Error()
+	return err
+}
+
+// 获取小时天气预报缓存
+func GetWeatherHoursCache(url string) (string, error) {
+	return db.SysRedis().String(fmt.Sprintf("%s_%s", WeatherHoursCachePrefix, url)).Get().String()
+}
+
+// 保存小时天气预报缓存
+func SaveWeatherHoursCache(url string, cacheData string) error {
+	k := fmt.Sprintf("%s_%s", WeatherHoursCachePrefix, url)
+	err := db.SysRedis().String(k).Set(cacheData).Error()
+	_ = db.SysRedis().Key(k).Expire(3600).Error()
 	return err
 }

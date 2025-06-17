@@ -42,3 +42,12 @@ func (h *ModWeatherApi) API_GetDayWeather(ctx *server.Context) string {
 	}
 	return ctx.MakeResult(result)
 }
+
+// 获取小时天气预报
+func (h *ModWeatherApi) API_GetHoursWeather(ctx *server.Context) string {
+	result, err := h.handler.GetHoursWeather(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+	return ctx.MakeResult(result)
+}

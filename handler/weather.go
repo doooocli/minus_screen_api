@@ -196,6 +196,63 @@ func (h *WeatherHandler) GetDayWeather(ctx *server.Context) (map[string][]model.
 	}, nil
 }
 
+// 获取小时天气预报
+func (h *WeatherHandler) GetHoursWeather(ctx *server.Context) (map[string][]model.HoursData, error) {
+	apiPath := "/v7/weather/"
+	var (
+		lang  = "zh"
+		unit  = "m"
+		hours = 24
+	)
+	if !ctx.Args.Has("location") || ctx.Args.Get("location") == "" {
+		return nil, errors.New(errorMsg.ParamError)
+	}
+	if ctx.Args.Has("lang") && ctx.Args.Get("lang") != "" {
+		lang = ctx.Args.Get("lang")
+	}
+	if ctx.Args.Has("unit") && ctx.Args.Get("unit") != "" {
+		unit = ctx.Args.Get("unit")
+	}
+	if ctx.Args.Has("hours") && ctx.Args.Get("hours") != "" {
+		hours = convert.Atoi(ctx.Args.Get("hours"))
+	}
+	ableHours := map[int]int{24: 1, 72: 1, 168: 1}
+	if _, ok := ableHours[hours]; !ok {
+		return nil, errors.New(errorMsg.ParamError)
+	}
+	apiPath = fmt.Sprintf("%s%dh", apiPath, hours)
+	params := map[string]string{
+		"location": ctx.Args.Get("location"),
+		"lang":     lang,
+		"unit":     unit,
+	}
+	apiUrl := createUrl(apiPath, params)
+	apiData, err := cache.GetWeatherHoursCache(apiUrl)
+	if apiData == "" {
+		apiData, err = geApiData(apiUrl)
+		if err != nil {
+			return nil, errors.New(errorMsg.DataError)
+		}
+		err = cache.SaveWeatherHoursCache(apiUrl, apiData)
+		if err != nil {
+			log.Err("SaveWeatherHoursCache url : %s error: %s", apiUrl, err.Error())
+		}
+	}
+	WeatherData := &model.WeatherData{}
+	err = libcom.JsonDecode(apiData, &WeatherData)
+	if err != nil {
+		log.Err("GetHoursWeather json decode error.", apiData, err.Error())
+		return nil, errors.New(errorMsg.DataError)
+	}
+	if WeatherData.Code != "200" {
+		log.Err("GetHoursWeather api data err data=", apiData)
+		return nil, errors.New(errorMsg.DataError)
+	}
+	return map[string][]model.HoursData{
+		"hours": WeatherData.Hours,
+	}, nil
+}
+
 // 获取接口数据
 func geApiData(apiUrl string) (string, error) {
 	token, err := cache.GetWeatherTokenCache()
