@@ -1432,17 +1432,17 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "redirect_type": 1,
       "width": 0,
       "height": 0,
-      "weight": 100
+      "weight": 10
     },
     {
       "id": 3,
       "name": "天气",
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
-      "redirect_type": 2,
+      "redirect_type": 1,
       "width": 0,
       "height": 0,
-      "weight": 100
+      "weight": 10
     },
     {
       "id": 4,
@@ -1452,7 +1452,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "redirect_type": 1,
       "width": 0,
       "height": 0,
-      "weight": 100
+      "weight": 10
     },
     {
       "id": 5,
@@ -1462,7 +1462,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "redirect_type": 1,
       "width": 0,
       "height": 0,
-      "weight": 100
+      "weight": 10
     },
     {
       "id": 6,
@@ -1472,7 +1472,17 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "redirect_type": 2,
       "width": 0,
       "height": 0,
-      "weight": 100
+      "weight": 10
+    },
+    {
+      "id": 7,
+      "name": "内嵌网页",
+      "download_url": "",
+      "html_url": "http://www.abc.com",
+      "redirect_type": 3,
+      "width": 0,
+      "height": 500,
+      "weight": 10
     }
   ]
 }
