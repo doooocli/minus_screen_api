@@ -1415,11 +1415,11 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "download_url": "",
       //网页链接
       "html_url": "https://h5news.adcsnx.com",
-      //跳转类型 1-APP  2-网页  3-直接展示
+      //跳转类型 1-APP  2-网页  3-内嵌网页
       "redirect_type": 2,
-      //展示区大小限制，宽
+      //内嵌网页大小限制，宽
       "width": 100.6,
-      //高
+      //内嵌网页大小限制，高
       "height": 50.9,
       //排序
       "weight": 100
