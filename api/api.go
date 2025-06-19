@@ -13,6 +13,7 @@ func RegisterAPI() {
 	server.RegMod(NewModWeatherApi(&handler.WeatherHandler{}))
 	server.RegMod(NewH5GameAPI(&handler.H5GameHandler{}))
 	server.RegMod(NewModConfigApi(&handler.ConfigHandler{}))
+	server.RegMod(NewMiniProgramAPI(&handler.MiniProgramHandler{}))
 }
 
 type Mod_API struct{}
