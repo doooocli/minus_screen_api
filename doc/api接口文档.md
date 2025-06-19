@@ -1496,6 +1496,46 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
 }
 ```
 
+### 8.小程序列表
+
+#### 8.1 获取小程序列表
+
+- POST {host}/GetMiniPrograms
+
+##### 8.1.1 请求参数
+
+- 无
+
+##### 8.1.2 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "id": 1,
+      "name": "Uni UI",
+      "app_id": "__UNI__004632F",
+      "icon": "https://www.adcsnx.com/policy/logo/1750320191000638366.png",
+      "download": "https://www.adcsnx.com/policy/program/1750320405341109729.wgt",
+      "pack_size": 1060760,
+      "pack_md5": "c6c7d557b211c6eb4865b3a225213239",
+      "weight": 100
+    },
+    {
+      "id": 2,
+      "name": "ThorUI",
+      "app_id": "__UNI__A7EC97A",
+      "icon": "https://www.adcsnx.com/policy/logo/1750320460657270597.png",
+      "download": "https://www.adcsnx.com/policy/program/1750320470719289513.wgt",
+      "pack_size": 2794345,
+      "pack_md5": "6d5198a146400d422dd4671303ec16b7",
+      "weight": 99
+    }
+  ]
+}
+```
+
 
 
 
