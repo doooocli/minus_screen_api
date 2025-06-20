@@ -1491,6 +1491,16 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "width": 0,
       "height": 500,
       "weight": 10
+    },
+    {
+      "id": 8,
+      "name": "小程序",
+      "download_url": "",
+      "html_url": "",
+      "redirect_type": 4,
+      "width": 0,
+      "height": 0,
+      "weight": 10
     }
   ]
 }
