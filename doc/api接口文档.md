@@ -1408,9 +1408,10 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
   "Code": 0,
   "Data": [
     {
+      //模块ID
       "id": 1,
       "name": "新闻资讯",
-      //模块唯一标识
+      //模块分类唯一标识
       "category_id": 1,
       //下载链接
       "download_url": "",
@@ -1430,7 +1431,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
     {
       "id": 2,
       "name": "股票",
-      //模块唯一标识
+      //分类唯一标识
       "category_id":2,
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
@@ -1443,7 +1444,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
     {
       "id": 3,
       "name": "天气",
-      //模块唯一标识
+      //分类唯一标识
       "category_id":3,
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
@@ -1456,7 +1457,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
     {
       "id": 4,
       "name": "应用市场",
-      //模块唯一标识
+      //分类唯一标识
       "category_id":4,
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
@@ -1469,7 +1470,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
     {
       "id": 5,
       "name": "星座",
-      //模块唯一标识
+      //分类唯一标识
       "category_id":5,
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
@@ -1482,7 +1483,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
     {
       "id": 6,
       "name": "H5游戏",
-      //模块唯一标识
+      //分类唯一标识
       "category_id":6,
       "download_url": "",
       "html_url": "https://h5games.adcsnx.com",
@@ -1495,7 +1496,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
     {
       "id": 8,
       "name": "小程序",
-      //模块唯一标识
+      //分类唯一标识
       "category_id":7,
       "download_url": "",
       "html_url": "",
