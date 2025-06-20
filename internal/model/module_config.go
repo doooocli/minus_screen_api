@@ -3,6 +3,7 @@ package model
 type ModuleConfig struct {
 	Id           int64  `json:"id" field:"id"`
 	Name         string `json:"name" field:"name"`                   //模块名称
+	CategoryId   int64  `json:"category_id" field:"category_id"`     //模块分类
 	DownloadUrl  string `json:"download_url" field:"download_url"`   //app下载地址
 	HtmlUrl      string `json:"html_url" field:"html_url"`           //网页地址
 	RedirectType int    `json:"redirect_type" field:"redirect_type"` //跳转类型 1-app  2-网页  3-内嵌网页  4-小程序
