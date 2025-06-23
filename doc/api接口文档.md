@@ -1236,9 +1236,11 @@ msg: "APINotFound": "API方法有误",
 | num | body | int | 否 | default:4，查询榜单排名前个数 |
 
 <<<<<<< HEAD
+
 ##### 5.1.2 返回示例
 
 =======
+
 ##### 5.1.2 响应参数
 
 | 名称     | 说明                                                         |
@@ -1255,6 +1257,7 @@ msg: "APINotFound": "API方法有误",
 | md5 | app下载文件md5 |
 
 ##### 5.1.3 返回示例
+
 ```shell
 curl --location 'http://192.168.1.122:10860/GetHotAppList' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
@@ -1263,57 +1266,57 @@ curl --location 'http://192.168.1.122:10860/GetHotAppList' \
 
 ```json
 {
-    "Code": 0,
-    "Data": [
-        {
-            "appid": "test",
-            "rank": 1,
-            "name": "xxxxxx",
-            "icon": "http://192.168.113.129:10085/policy/apps/1750238469801453135.png",
-            "downloads": 1000000000,
-            "score": 0,
-            "app_source": 1,
-            "link": "http://192.168.113.129:10085/policy/apk/pingtoolspro4.66.apk",
-            "size": 8708140,
-            "md5": "e6fa4e8e3204d201dc726a2a5d16e7b5"
-        },
-        {
-            "appid": "com.tdr3.hs.android",
-            "rank": 2,
-            "name": "HotSchedules",
-            "icon": "https://play-lh.googleusercontent.com/cudBRDzsvi50wundWmjnvvaotvejOERDJP4XDur6VtmeiI3aBdGEYmqNVc3Knev5BA=s64-rw",
-            "downloads": 0,
-            "score": 0,
-            "app_source": 0,
-            "link": "https://play.google.com/store/apps/details?id=com.tdr3.hs.android",
-            "size": 0,
-            "md5": ""
-        },
-        {
-            "appid": "com.openai.chatgpt",
-            "rank": 3,
-            "name": "ChatGPT",
-            "icon": "https://play-lh.googleusercontent.com/lmG9HlI0awHie0cyBieWXeNjpyXvHPwDBb8MNOVIyp0P8VEh95AiBHtUZSDVR3HLe3A=s64-rw",
-            "downloads": 0,
-            "score": 4.8,
-            "app_source": 0,
-            "link": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
-            "size": 0,
-            "md5": ""
-        },
-        {
-            "appid": "com.google.android.apps.subscriptions.red",
-            "rank": 4,
-            "name": "Google One",
-            "icon": "https://play-lh.googleusercontent.com/B5AENJqFOd91t5cWZLTQbVUm7iDWzYVM1n0Pe2RI_46dhlWMtVAUBioUvy4YMXWdwA=s64-rw",
-            "downloads": 0,
-            "score": 4.2,
-            "app_source": 0,
-            "link": "https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red",
-            "size": 0,
-            "md5": ""
-        }
-    ]
+  "Code": 0,
+  "Data": [
+    {
+      "appid": "test",
+      "rank": 1,
+      "name": "xxxxxx",
+      "icon": "http://192.168.113.129:10085/policy/apps/1750238469801453135.png",
+      "downloads": 1000000000,
+      "score": 0,
+      "app_source": 1,
+      "link": "http://192.168.113.129:10085/policy/apk/pingtoolspro4.66.apk",
+      "size": 8708140,
+      "md5": "e6fa4e8e3204d201dc726a2a5d16e7b5"
+    },
+    {
+      "appid": "com.tdr3.hs.android",
+      "rank": 2,
+      "name": "HotSchedules",
+      "icon": "https://play-lh.googleusercontent.com/cudBRDzsvi50wundWmjnvvaotvejOERDJP4XDur6VtmeiI3aBdGEYmqNVc3Knev5BA=s64-rw",
+      "downloads": 0,
+      "score": 0,
+      "app_source": 0,
+      "link": "https://play.google.com/store/apps/details?id=com.tdr3.hs.android",
+      "size": 0,
+      "md5": ""
+    },
+    {
+      "appid": "com.openai.chatgpt",
+      "rank": 3,
+      "name": "ChatGPT",
+      "icon": "https://play-lh.googleusercontent.com/lmG9HlI0awHie0cyBieWXeNjpyXvHPwDBb8MNOVIyp0P8VEh95AiBHtUZSDVR3HLe3A=s64-rw",
+      "downloads": 0,
+      "score": 4.8,
+      "app_source": 0,
+      "link": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+      "size": 0,
+      "md5": ""
+    },
+    {
+      "appid": "com.google.android.apps.subscriptions.red",
+      "rank": 4,
+      "name": "Google One",
+      "icon": "https://play-lh.googleusercontent.com/B5AENJqFOd91t5cWZLTQbVUm7iDWzYVM1n0Pe2RI_46dhlWMtVAUBioUvy4YMXWdwA=s64-rw",
+      "downloads": 0,
+      "score": 4.2,
+      "app_source": 0,
+      "link": "https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red",
+      "size": 0,
+      "md5": ""
+    }
+  ]
 }
 
 ```
@@ -1417,7 +1420,7 @@ curl --location 'http://192.168.1.122:10860/GetHotAppList' \
 
 ##### 7.1.2 返回参数
 
-| 字段      | 类型     | 说明                                                                                | 
+| 字段      | 类型     | 说明  | 
 |---------|--------|-----------------------------------------------------------------------------------|
 | id | int    | 模块ID                                                                              |
 | category_id     | int    | 模块分类唯一标识                                                                          |
