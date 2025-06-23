@@ -111,11 +111,12 @@ func handleHttp(w http.ResponseWriter, r *http.Request) {
 			ret = context.MakeErrResult("TokenError")
 		}
 	} else {
-		if context.DeviceId != "" {
+		ret = fn(context)
+		/*if context.DeviceId != "" {
 			ret = fn(context)
 		} else {
 			ret = context.MakeErrResult("DeviceIdNotFound")
-		}
+		}*/
 	}
 	log.Debug("req <=", context.Uid, api, ret)
 	b := []byte(ret)
