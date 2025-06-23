@@ -1432,8 +1432,6 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "html_url": "https://h5news.adcsnx.com",
       //跳转类型 1-APP  2-网页  3-内嵌网页  4-小程序
       "redirect_type": 2,
-      //小程序APPID
-      "app_id": "xxxx",
       //内嵌网页大小限制，宽
       "width": 100.6,
       //内嵌网页大小限制，高
@@ -1449,7 +1447,6 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 1,
-      "app_id": "",
       "width": 0,
       "height": 0,
       "weight": 10
@@ -1462,7 +1459,6 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 1,
-      "app_id": "",
       "width": 0,
       "height": 0,
       "weight": 10
@@ -1475,7 +1471,6 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 1,
-      "app_id": "",
       "width": 0,
       "height": 0,
       "weight": 10
@@ -1488,7 +1483,6 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 1,
-      "app_id": "",
       "width": 0,
       "height": 0,
       "weight": 10
@@ -1501,7 +1495,6 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "download_url": "",
       "html_url": "https://h5games.adcsnx.com",
       "redirect_type": 2,
-      "app_id": "",
       "width": 0,
       "height": 0,
       "weight": 10
