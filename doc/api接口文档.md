@@ -1249,7 +1249,7 @@ msg: "APINotFound": "API方法有误",
 | score | app评分 |
 | app_source | app源，0官方\|1第三方 |
 | link | app链接，当app_source为0，link为app主页链接，app_source为1，link为下载链接 |
-| size | app大小，单位MB |
+| size | app大小，单位字节 |
 | md5 | app下载文件md5 |
 
 ##### 5.1.3 返回示例
@@ -1272,7 +1272,7 @@ curl --location 'http://192.168.1.122:10860/GetHotAppList' \
             "score": 0,
             "app_source": 1,
             "link": "http://192.168.113.129:10085/policy/apk/pingtoolspro4.66.apk",
-            "size": 8.3,
+            "size": 8708140,
             "md5": "e6fa4e8e3204d201dc726a2a5d16e7b5"
         },
         {
