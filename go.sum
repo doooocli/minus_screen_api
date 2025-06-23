@@ -44,8 +44,8 @@ github.com/stretchr/testify v1.3.0/go.mod h1:M5WIy9Dh21IEIfnGCwXGc5bZfKNJtfHm1UV
 github.com/stretchr/testify v1.7.0 h1:nwc3DEeHmmLAfoZucVR881uASk0Mfjw8xYJ99tb5CcY=
 github.com/stretchr/testify v1.7.0/go.mod h1:6Fq8oRcR53rry900zMqJjRRixrwX3KX962/h/Wwjteg=
 github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
-go.manyji.com/lib v0.0.0-20250606060312-59bd013c0d31 h1:j1QEiD0JaadfxQnFf5iKnffXCyrGIeo+JEUlwAbMAvU=
-go.manyji.com/lib v0.0.0-20250606060312-59bd013c0d31/go.mod h1:j+hF1b4s9xyrVaCDGnhCyK0O5ZoXMj32UwsNmuBRE+0=
+go.manyji.com/lib v0.0.0-20250623061649-8cee80fdae52 h1:TpPRnVXNT7VJSC4gVLSMTRanDv5AWT5qprh3girVzAw=
+go.manyji.com/lib v0.0.0-20250623061649-8cee80fdae52/go.mod h1:j+hF1b4s9xyrVaCDGnhCyK0O5ZoXMj32UwsNmuBRE+0=
 golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
 golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
 golang.org/x/crypto v0.13.0/go.mod h1:y6Z2r+Rw4iayiXXAIxJIDAJ1zMW4yaTpebo8fPOliYc=
