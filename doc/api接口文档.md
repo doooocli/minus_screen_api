@@ -1232,13 +1232,10 @@ msg: "APINotFound": "API方法有误",
 
 | 名称     | 位置 | 类型   | 必选           | 说明                                                         |
 | -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
+| module_id | body | int | 是 | 应用模块ID |
 | topType | body | int | 否 | default:0，0：免费榜单，1：收费榜单，2：收入榜单 |
 | num | body | int | 否 | default:4，查询榜单排名前个数 |
 
-<<<<<<< HEAD
-##### 5.1.2 返回示例
-
-=======
 ##### 5.1.2 响应参数
 
 | 名称     | 说明                                                         |
@@ -1249,8 +1246,7 @@ msg: "APINotFound": "API方法有误",
 | icon | app图标 |
 | downloads | app下载次数 |
 | score | app评分 |
-| app_source | app源，0官方\|1第三方 |
-| link | app链接，当app_source为0，link为app主页链接，app_source为1，link为下载链接 |
+| link | app主页链接或下载链接 |
 | size | app大小，单位字节 |
 | md5 | app下载文件md5 |
 
