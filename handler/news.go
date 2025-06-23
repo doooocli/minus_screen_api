@@ -27,12 +27,16 @@ var (
 // 获取精选资讯
 func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 	var (
-		num = 5
+		num    = 5
+		module = 1
 	)
 	if ctx.Args.Has("num") && ctx.Args.Get("num") != "" {
 		num = convert.Atoi(ctx.Args.Get("num"))
 	}
-	list, err := cache.GetChoiceNewsCache()
+	if ctx.Args.Has("module") && ctx.Args.Get("module") != "" {
+		module = convert.Atoi(ctx.Args.Get("module"))
+	}
+	list, err := cache.GetChoiceNewsCache(module)
 	if err != nil {
 		return nil, errors.New(errorMsg.DataError)
 	}
