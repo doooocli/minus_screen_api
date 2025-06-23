@@ -17,17 +17,6 @@
 /bin/minus_server_report
 /src/minus_server_report
 /bin/minus_server_report.exe
-/release
-
-/app/test/data
-/tmp
-/vendor
-/www
-/static
-
-
 # IDE configs
 .idea
 .vscode
-
-log/
