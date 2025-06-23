@@ -5,10 +5,12 @@
 ```json
 测试 api链接：http: //127.0.0.1:10860/
 
-线上ip host：http://35.240.167.184:10860
-线上host：https://www.adcsnx.com/api
+线上ip host：http: //35.240.167.184:10860
+线上host：https: //www.adcsnx.com/api
 ```
-###  请求 body 内容格式   'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8'
+
+### 请求 body 内容格式   'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8'
+
 - 错误码
 
 ```json
@@ -810,7 +812,6 @@ msg: "APINotFound": "API方法有误",
 }
 ```
 
-
 #### 4.4 获取逐小时**天气预报**
 
 - POST {host}/GetHoursWeather
@@ -828,401 +829,397 @@ msg: "APINotFound": "API方法有误",
 
 ```json
 {
-    "Code": 0,
-    "Data": {
-        "hours": [
-            {
-                "fxTime": "2025-06-17T12:00+08:00",
-                "temp": "32",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "145",
-                "windDir": "东南风",
-                "windScale": "1-3",
-                "windSpeed": "9",
-                "humidity": "38",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "994",
-                "cloud": "60",
-                "dew": "15"
-            },
-            {
-                "fxTime": "2025-06-17T13:00+08:00",
-                "temp": "32",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "158",
-                "windDir": "南风",
-                "windScale": "1-3",
-                "windSpeed": "11",
-                "humidity": "34",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "995",
-                "cloud": "76",
-                "dew": "15"
-            },
-            {
-                "fxTime": "2025-06-17T14:00+08:00",
-                "temp": "33",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "164",
-                "windDir": "南风",
-                "windScale": "1-3",
-                "windSpeed": "11",
-                "humidity": "32",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "995",
-                "cloud": "91",
-                "dew": "15"
-            },
-            {
-                "fxTime": "2025-06-17T15:00+08:00",
-                "temp": "33",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "169",
-                "windDir": "南风",
-                "windScale": "1-3",
-                "windSpeed": "11",
-                "humidity": "31",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "996",
-                "cloud": "94",
-                "dew": "14"
-            },
-            {
-                "fxTime": "2025-06-17T16:00+08:00",
-                "temp": "33",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "174",
-                "windDir": "南风",
-                "windScale": "1-3",
-                "windSpeed": "11",
-                "humidity": "28",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "997",
-                "cloud": "97",
-                "dew": "14"
-            },
-            {
-                "fxTime": "2025-06-17T17:00+08:00",
-                "temp": "33",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "177",
-                "windDir": "南风",
-                "windScale": "1-3",
-                "windSpeed": "13",
-                "humidity": "29",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "997",
-                "cloud": "100",
-                "dew": "13"
-            },
-            {
-                "fxTime": "2025-06-17T18:00+08:00",
-                "temp": "32",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "166",
-                "windDir": "南风",
-                "windScale": "1-3",
-                "windSpeed": "11",
-                "humidity": "28",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "998",
-                "cloud": "71",
-                "dew": "13"
-            },
-            {
-                "fxTime": "2025-06-17T19:00+08:00",
-                "temp": "31",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "143",
-                "windDir": "东南风",
-                "windScale": "1-3",
-                "windSpeed": "11",
-                "humidity": "30",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "997",
-                "cloud": "43",
-                "dew": "13"
-            },
-            {
-                "fxTime": "2025-06-17T20:00+08:00",
-                "temp": "31",
-                "icon": "150",
-                "text": "晴",
-                "wind360": "129",
-                "windDir": "东南风",
-                "windScale": "1-3",
-                "windSpeed": "9",
-                "humidity": "34",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "998",
-                "cloud": "14",
-                "dew": "13"
-            },
-            {
-                "fxTime": "2025-06-17T21:00+08:00",
-                "temp": "29",
-                "icon": "150",
-                "text": "晴",
-                "wind360": "133",
-                "windDir": "东南风",
-                "windScale": "1-3",
-                "windSpeed": "9",
-                "humidity": "42",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "998",
-                "cloud": "28",
-                "dew": "14"
-            },
-            {
-                "fxTime": "2025-06-17T22:00+08:00",
-                "temp": "27",
-                "icon": "150",
-                "text": "晴",
-                "wind360": "152",
-                "windDir": "东南风",
-                "windScale": "1-3",
-                "windSpeed": "9",
-                "humidity": "50",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "998",
-                "cloud": "42",
-                "dew": "15"
-            },
-            {
-                "fxTime": "2025-06-17T23:00+08:00",
-                "temp": "25",
-                "icon": "150",
-                "text": "晴",
-                "wind360": "167",
-                "windDir": "南风",
-                "windScale": "1-3",
-                "windSpeed": "7",
-                "humidity": "56",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "998",
-                "cloud": "56",
-                "dew": "15"
-            },
-            {
-                "fxTime": "2025-06-18T00:00+08:00",
-                "temp": "24",
-                "icon": "150",
-                "text": "晴",
-                "wind360": "127",
-                "windDir": "东南风",
-                "windScale": "1-3",
-                "windSpeed": "7",
-                "humidity": "63",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "998",
-                "cloud": "60",
-                "dew": "16"
-            },
-            {
-                "fxTime": "2025-06-18T01:00+08:00",
-                "temp": "23",
-                "icon": "150",
-                "text": "晴",
-                "wind360": "89",
-                "windDir": "东风",
-                "windScale": "1-3",
-                "windSpeed": "7",
-                "humidity": "70",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "997",
-                "cloud": "65",
-                "dew": "16"
-            },
-            {
-                "fxTime": "2025-06-18T02:00+08:00",
-                "temp": "21",
-                "icon": "150",
-                "text": "晴",
-                "wind360": "78",
-                "windDir": "东风",
-                "windScale": "1-3",
-                "windSpeed": "7",
-                "humidity": "73",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "997",
-                "cloud": "70",
-                "dew": "17"
-            },
-            {
-                "fxTime": "2025-06-18T03:00+08:00",
-                "temp": "22",
-                "icon": "150",
-                "text": "晴",
-                "wind360": "71",
-                "windDir": "东风",
-                "windScale": "1-3",
-                "windSpeed": "7",
-                "humidity": "76",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "997",
-                "cloud": "80",
-                "dew": "17"
-            },
-            {
-                "fxTime": "2025-06-18T04:00+08:00",
-                "temp": "22",
-                "icon": "150",
-                "text": "晴",
-                "wind360": "62",
-                "windDir": "东北风",
-                "windScale": "1-3",
-                "windSpeed": "7",
-                "humidity": "79",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "997",
-                "cloud": "90",
-                "dew": "17"
-            },
-            {
-                "fxTime": "2025-06-18T05:00+08:00",
-                "temp": "22",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "56",
-                "windDir": "东北风",
-                "windScale": "1-3",
-                "windSpeed": "7",
-                "humidity": "86",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "996",
-                "cloud": "100",
-                "dew": "17"
-            },
-            {
-                "fxTime": "2025-06-18T06:00+08:00",
-                "temp": "22",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "60",
-                "windDir": "东北风",
-                "windScale": "1-3",
-                "windSpeed": "9",
-                "humidity": "83",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "996",
-                "cloud": "100",
-                "dew": "17"
-            },
-            {
-                "fxTime": "2025-06-18T07:00+08:00",
-                "temp": "23",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "66",
-                "windDir": "东北风",
-                "windScale": "1-3",
-                "windSpeed": "9",
-                "humidity": "69",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "995",
-                "cloud": "100",
-                "dew": "17"
-            },
-            {
-                "fxTime": "2025-06-18T08:00+08:00",
-                "temp": "23",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "73",
-                "windDir": "东风",
-                "windScale": "1-3",
-                "windSpeed": "9",
-                "humidity": "60",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "994",
-                "cloud": "100",
-                "dew": "17"
-            },
-            {
-                "fxTime": "2025-06-18T09:00+08:00",
-                "temp": "25",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "85",
-                "windDir": "东风",
-                "windScale": "1-3",
-                "windSpeed": "9",
-                "humidity": "53",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "993",
-                "cloud": "100",
-                "dew": "17"
-            },
-            {
-                "fxTime": "2025-06-18T10:00+08:00",
-                "temp": "26",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "100",
-                "windDir": "东风",
-                "windScale": "1-3",
-                "windSpeed": "9",
-                "humidity": "47",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "993",
-                "cloud": "99",
-                "dew": "16"
-            },
-            {
-                "fxTime": "2025-06-18T11:00+08:00",
-                "temp": "28",
-                "icon": "100",
-                "text": "晴",
-                "wind360": "117",
-                "windDir": "东南风",
-                "windScale": "1-3",
-                "windSpeed": "9",
-                "humidity": "42",
-                "pop": "0",
-                "precip": "0.0",
-                "pressure": "995",
-                "cloud": "99",
-                "dew": "16"
-            }
-        ]
-    }
+  "Code": 0,
+  "Data": {
+    "hours": [
+      {
+        "fxTime": "2025-06-17T12:00+08:00",
+        "temp": "32",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "145",
+        "windDir": "东南风",
+        "windScale": "1-3",
+        "windSpeed": "9",
+        "humidity": "38",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "994",
+        "cloud": "60",
+        "dew": "15"
+      },
+      {
+        "fxTime": "2025-06-17T13:00+08:00",
+        "temp": "32",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "158",
+        "windDir": "南风",
+        "windScale": "1-3",
+        "windSpeed": "11",
+        "humidity": "34",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "995",
+        "cloud": "76",
+        "dew": "15"
+      },
+      {
+        "fxTime": "2025-06-17T14:00+08:00",
+        "temp": "33",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "164",
+        "windDir": "南风",
+        "windScale": "1-3",
+        "windSpeed": "11",
+        "humidity": "32",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "995",
+        "cloud": "91",
+        "dew": "15"
+      },
+      {
+        "fxTime": "2025-06-17T15:00+08:00",
+        "temp": "33",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "169",
+        "windDir": "南风",
+        "windScale": "1-3",
+        "windSpeed": "11",
+        "humidity": "31",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "996",
+        "cloud": "94",
+        "dew": "14"
+      },
+      {
+        "fxTime": "2025-06-17T16:00+08:00",
+        "temp": "33",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "174",
+        "windDir": "南风",
+        "windScale": "1-3",
+        "windSpeed": "11",
+        "humidity": "28",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "997",
+        "cloud": "97",
+        "dew": "14"
+      },
+      {
+        "fxTime": "2025-06-17T17:00+08:00",
+        "temp": "33",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "177",
+        "windDir": "南风",
+        "windScale": "1-3",
+        "windSpeed": "13",
+        "humidity": "29",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "997",
+        "cloud": "100",
+        "dew": "13"
+      },
+      {
+        "fxTime": "2025-06-17T18:00+08:00",
+        "temp": "32",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "166",
+        "windDir": "南风",
+        "windScale": "1-3",
+        "windSpeed": "11",
+        "humidity": "28",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "998",
+        "cloud": "71",
+        "dew": "13"
+      },
+      {
+        "fxTime": "2025-06-17T19:00+08:00",
+        "temp": "31",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "143",
+        "windDir": "东南风",
+        "windScale": "1-3",
+        "windSpeed": "11",
+        "humidity": "30",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "997",
+        "cloud": "43",
+        "dew": "13"
+      },
+      {
+        "fxTime": "2025-06-17T20:00+08:00",
+        "temp": "31",
+        "icon": "150",
+        "text": "晴",
+        "wind360": "129",
+        "windDir": "东南风",
+        "windScale": "1-3",
+        "windSpeed": "9",
+        "humidity": "34",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "998",
+        "cloud": "14",
+        "dew": "13"
+      },
+      {
+        "fxTime": "2025-06-17T21:00+08:00",
+        "temp": "29",
+        "icon": "150",
+        "text": "晴",
+        "wind360": "133",
+        "windDir": "东南风",
+        "windScale": "1-3",
+        "windSpeed": "9",
+        "humidity": "42",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "998",
+        "cloud": "28",
+        "dew": "14"
+      },
+      {
+        "fxTime": "2025-06-17T22:00+08:00",
+        "temp": "27",
+        "icon": "150",
+        "text": "晴",
+        "wind360": "152",
+        "windDir": "东南风",
+        "windScale": "1-3",
+        "windSpeed": "9",
+        "humidity": "50",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "998",
+        "cloud": "42",
+        "dew": "15"
+      },
+      {
+        "fxTime": "2025-06-17T23:00+08:00",
+        "temp": "25",
+        "icon": "150",
+        "text": "晴",
+        "wind360": "167",
+        "windDir": "南风",
+        "windScale": "1-3",
+        "windSpeed": "7",
+        "humidity": "56",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "998",
+        "cloud": "56",
+        "dew": "15"
+      },
+      {
+        "fxTime": "2025-06-18T00:00+08:00",
+        "temp": "24",
+        "icon": "150",
+        "text": "晴",
+        "wind360": "127",
+        "windDir": "东南风",
+        "windScale": "1-3",
+        "windSpeed": "7",
+        "humidity": "63",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "998",
+        "cloud": "60",
+        "dew": "16"
+      },
+      {
+        "fxTime": "2025-06-18T01:00+08:00",
+        "temp": "23",
+        "icon": "150",
+        "text": "晴",
+        "wind360": "89",
+        "windDir": "东风",
+        "windScale": "1-3",
+        "windSpeed": "7",
+        "humidity": "70",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "997",
+        "cloud": "65",
+        "dew": "16"
+      },
+      {
+        "fxTime": "2025-06-18T02:00+08:00",
+        "temp": "21",
+        "icon": "150",
+        "text": "晴",
+        "wind360": "78",
+        "windDir": "东风",
+        "windScale": "1-3",
+        "windSpeed": "7",
+        "humidity": "73",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "997",
+        "cloud": "70",
+        "dew": "17"
+      },
+      {
+        "fxTime": "2025-06-18T03:00+08:00",
+        "temp": "22",
+        "icon": "150",
+        "text": "晴",
+        "wind360": "71",
+        "windDir": "东风",
+        "windScale": "1-3",
+        "windSpeed": "7",
+        "humidity": "76",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "997",
+        "cloud": "80",
+        "dew": "17"
+      },
+      {
+        "fxTime": "2025-06-18T04:00+08:00",
+        "temp": "22",
+        "icon": "150",
+        "text": "晴",
+        "wind360": "62",
+        "windDir": "东北风",
+        "windScale": "1-3",
+        "windSpeed": "7",
+        "humidity": "79",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "997",
+        "cloud": "90",
+        "dew": "17"
+      },
+      {
+        "fxTime": "2025-06-18T05:00+08:00",
+        "temp": "22",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "56",
+        "windDir": "东北风",
+        "windScale": "1-3",
+        "windSpeed": "7",
+        "humidity": "86",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "996",
+        "cloud": "100",
+        "dew": "17"
+      },
+      {
+        "fxTime": "2025-06-18T06:00+08:00",
+        "temp": "22",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "60",
+        "windDir": "东北风",
+        "windScale": "1-3",
+        "windSpeed": "9",
+        "humidity": "83",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "996",
+        "cloud": "100",
+        "dew": "17"
+      },
+      {
+        "fxTime": "2025-06-18T07:00+08:00",
+        "temp": "23",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "66",
+        "windDir": "东北风",
+        "windScale": "1-3",
+        "windSpeed": "9",
+        "humidity": "69",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "995",
+        "cloud": "100",
+        "dew": "17"
+      },
+      {
+        "fxTime": "2025-06-18T08:00+08:00",
+        "temp": "23",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "73",
+        "windDir": "东风",
+        "windScale": "1-3",
+        "windSpeed": "9",
+        "humidity": "60",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "994",
+        "cloud": "100",
+        "dew": "17"
+      },
+      {
+        "fxTime": "2025-06-18T09:00+08:00",
+        "temp": "25",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "85",
+        "windDir": "东风",
+        "windScale": "1-3",
+        "windSpeed": "9",
+        "humidity": "53",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "993",
+        "cloud": "100",
+        "dew": "17"
+      },
+      {
+        "fxTime": "2025-06-18T10:00+08:00",
+        "temp": "26",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "100",
+        "windDir": "东风",
+        "windScale": "1-3",
+        "windSpeed": "9",
+        "humidity": "47",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "993",
+        "cloud": "99",
+        "dew": "16"
+      },
+      {
+        "fxTime": "2025-06-18T11:00+08:00",
+        "temp": "28",
+        "icon": "100",
+        "text": "晴",
+        "wind360": "117",
+        "windDir": "东南风",
+        "windScale": "1-3",
+        "windSpeed": "9",
+        "humidity": "42",
+        "pop": "0",
+        "precip": "0.0",
+        "pressure": "995",
+        "cloud": "99",
+        "dew": "16"
+      }
+    ]
+  }
 }
 ```
-
-
-
-
 
 ### 5. 应用市场
 
@@ -1238,6 +1235,7 @@ msg: "APINotFound": "API方法有误",
 | num | body | int | 否 | default:4，查询榜单排名前个数 |
 
 ##### 5.1.2 返回示例
+
 ```shell
 curl --location 'http://192.168.113.129:10860/GetHotAppList' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
@@ -1246,64 +1244,65 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
 
 ```json
 {
-    "Code": 0,
-    "Data": [
-        {
-            "id": 0,
-            "appid": "com.google.android.apps.subscriptions.red",
-            "rank": 1,
-            "name": "Google One",
-            "icon": "https://play-lh.googleusercontent.com/B5AENJqFOd91t5cWZLTQbVUm7iDWzYVM1n0Pe2RI_46dhlWMtVAUBioUvy4YMXWdwA=s64-rw",
-            "downloads": 0,
-            "score": 4.2,
-            "link": "https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red",
-            "majorCategory": 0,
-            "topType": 1,
-            "deleted": 0
-        },
-        {
-            "id": 0,
-            "appid": "com.peacocktv.peacockandroid",
-            "rank": 6,
-            "name": "Peacock TV: Stream TV & Movies",
-            "icon": "https://play-lh.googleusercontent.com/tmGaBmInLjXVZIb4lWe5-LXINRP2RiY77Vg_hOLu-rxXBsY9vKC78A_A3Pkyx9vNBE8=s64-rw",
-            "downloads": 0,
-            "score": 4.5,
-            "link": "https://play.google.com/store/apps/details?id=com.peacocktv.peacockandroid",
-            "majorCategory": 0,
-            "topType": 1,
-            "deleted": 0
-        },
-        {
-            "id": 0,
-            "appid": "com.spotify.music",
-            "rank": 7,
-            "name": "Spotify: Music and Podcasts",
-            "icon": "https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN=s64-rw",
-            "downloads": 0,
-            "score": 4.3,
-            "link": "https://play.google.com/store/apps/details?id=com.spotify.music",
-            "majorCategory": 0,
-            "topType": 1,
-            "deleted": 0
-        },
-        {
-            "id": 0,
-            "appid": "com.tinder",
-            "rank": 8,
-            "name": "Tinder Dating App: Chat & Date",
-            "icon": "https://play-lh.googleusercontent.com/fDpoqIbZ884ylRnMK8Lx9Fu4DsLQk5yt4f9WkxeOAPpGnzc9BTi_YKkMsLvoMdx7Uzg=s64-rw",
-            "downloads": 0,
-            "score": 3.8,
-            "link": "https://play.google.com/store/apps/details?id=com.tinder",
-            "majorCategory": 0,
-            "topType": 1,
-            "deleted": 0
-        }
-    ]
+  "Code": 0,
+  "Data": [
+    {
+      "id": 0,
+      "appid": "com.google.android.apps.subscriptions.red",
+      "rank": 1,
+      "name": "Google One",
+      "icon": "https://play-lh.googleusercontent.com/B5AENJqFOd91t5cWZLTQbVUm7iDWzYVM1n0Pe2RI_46dhlWMtVAUBioUvy4YMXWdwA=s64-rw",
+      "downloads": 0,
+      "score": 4.2,
+      "link": "https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red",
+      "majorCategory": 0,
+      "topType": 1,
+      "deleted": 0
+    },
+    {
+      "id": 0,
+      "appid": "com.peacocktv.peacockandroid",
+      "rank": 6,
+      "name": "Peacock TV: Stream TV & Movies",
+      "icon": "https://play-lh.googleusercontent.com/tmGaBmInLjXVZIb4lWe5-LXINRP2RiY77Vg_hOLu-rxXBsY9vKC78A_A3Pkyx9vNBE8=s64-rw",
+      "downloads": 0,
+      "score": 4.5,
+      "link": "https://play.google.com/store/apps/details?id=com.peacocktv.peacockandroid",
+      "majorCategory": 0,
+      "topType": 1,
+      "deleted": 0
+    },
+    {
+      "id": 0,
+      "appid": "com.spotify.music",
+      "rank": 7,
+      "name": "Spotify: Music and Podcasts",
+      "icon": "https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN=s64-rw",
+      "downloads": 0,
+      "score": 4.3,
+      "link": "https://play.google.com/store/apps/details?id=com.spotify.music",
+      "majorCategory": 0,
+      "topType": 1,
+      "deleted": 0
+    },
+    {
+      "id": 0,
+      "appid": "com.tinder",
+      "rank": 8,
+      "name": "Tinder Dating App: Chat & Date",
+      "icon": "https://play-lh.googleusercontent.com/fDpoqIbZ884ylRnMK8Lx9Fu4DsLQk5yt4f9WkxeOAPpGnzc9BTi_YKkMsLvoMdx7Uzg=s64-rw",
+      "downloads": 0,
+      "score": 3.8,
+      "link": "https://play.google.com/store/apps/details?id=com.tinder",
+      "majorCategory": 0,
+      "topType": 1,
+      "deleted": 0
+    }
+  ]
 }
 
 ```
+
 ### 6.H5游戏相关
 
 #### 6.1 获取推荐游戏
@@ -1401,7 +1400,21 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
 
 - 无
 
-##### 7.1.2 返回示例
+##### 7.1.2 返回参数
+
+| 字段      | 类型     | 说明                                                                                | 
+|---------|--------|-----------------------------------------------------------------------------------|
+| id | int    | 模块ID                                                                              |
+| category_id     | int    | 模块分类唯一标识                                                                          |
+| name     | string | 模块名称                                                                              |
+| download_url     | string | 下载链接                                                                              |
+| html_url     | string | 网页链接                                                                              |
+| redirect_type     | int    | 跳转类型，可选值  <br/>1-APP   <br/>2-浏览器   <br/>3-内嵌网页   <br/>4-小程序   <br/>5-google play |
+| width     | double | 内嵌网页大小限制，宽                                                                        |
+| height     | double | 内嵌网页大小限制，高                                                                        |
+| weight     | int    | 排序                                                                                |
+
+##### 7.1.3 返回示例
 
 ```json
 {
@@ -1432,7 +1445,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "id": 2,
       "name": "股票",
       //分类唯一标识
-      "category_id":2,
+      "category_id": 2,
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 1,
@@ -1445,7 +1458,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "id": 3,
       "name": "天气",
       //分类唯一标识
-      "category_id":3,
+      "category_id": 3,
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 1,
@@ -1458,7 +1471,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "id": 4,
       "name": "应用市场",
       //分类唯一标识
-      "category_id":4,
+      "category_id": 4,
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 1,
@@ -1471,7 +1484,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "id": 5,
       "name": "星座",
       //分类唯一标识
-      "category_id":5,
+      "category_id": 5,
       "download_url": "http://www.abc.com",
       "html_url": "http://www.abc.com",
       "redirect_type": 1,
@@ -1484,7 +1497,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "id": 6,
       "name": "H5游戏",
       //分类唯一标识
-      "category_id":6,
+      "category_id": 6,
       "download_url": "",
       "html_url": "https://h5games.adcsnx.com",
       "redirect_type": 2,
@@ -1497,7 +1510,7 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
       "id": 8,
       "name": "小程序",
       //分类唯一标识
-      "category_id":7,
+      "category_id": 7,
       "download_url": "",
       "html_url": "",
       "redirect_type": 4,
