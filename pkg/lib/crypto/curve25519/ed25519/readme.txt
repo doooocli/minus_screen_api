@@ -1,0 +1,1 @@
+from github.com/agl/ed25519 with pr-12
