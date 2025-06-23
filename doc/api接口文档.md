@@ -1414,10 +1414,17 @@ curl --location 'http://192.168.1.122:10860/GetHotAppList' \
 
 ##### 7.1.2 返回参数
 
-| 字段 | 类型 | 说明|
-|---|---|---|
-|id | int | 模块ID|
-
+| 字段          | 类型     | 说明                                                                                |
+|-------------|--------|-----------------------------------------------------------------------------------|
+| id          | int    | 模块ID                                                                              |
+| category_id | int    | 模块分类唯一标识                                                                          |
+| name        | string | 模块名称                                                                              |
+| download_url        | string | 下载链接                                                                              |
+| html_url        | string | 网页链接                                                                              |
+| redirect_type        | int    | 跳转类型，可选值  <br/>1-APP   <br/>2-浏览器   <br/>3-内嵌网页   <br/>4-小程序   <br/>5-google play |
+| width        | double | 内嵌网页大小限制，宽                                                                        |
+| height        | double    | 内嵌网页大小限制，高                                                                        |
+| weight        | int    | 排序                                                                                |
 
 ##### 7.1.3 返回示例
 
