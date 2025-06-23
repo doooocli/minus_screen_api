@@ -1237,9 +1237,24 @@ msg: "APINotFound": "API方法有误",
 | topType | body | int | 否 | default:0，0：免费榜单，1：收费榜单，2：收入榜单 |
 | num | body | int | 否 | default:4，查询榜单排名前个数 |
 
-##### 5.1.2 返回示例
+##### 5.1.2 响应参数
+
+| 名称     | 说明                                                         |
+| -------- | ------------------------------------------------------------ |
+| appid | APP ID |
+| rank | app榜单排名 |
+| name | app名称 |
+| icon | app图标 |
+| downloads | app下载次数 |
+| score | app评分 |
+| app_source | app源，0官方\|1第三方 |
+| link | app链接，当app_source为0，link为app主页链接，app_source为1，link为下载链接 |
+| size | app大小，单位MB |
+| md5 | app下载文件md5 |
+
+##### 5.1.3 返回示例
 ```shell
-curl --location 'http://192.168.113.129:10860/GetHotAppList' \
+curl --location 'http://192.168.1.122:10860/GetHotAppList' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'topType=1'
 ```
@@ -1249,56 +1264,52 @@ curl --location 'http://192.168.113.129:10860/GetHotAppList' \
     "Code": 0,
     "Data": [
         {
-            "id": 0,
-            "appid": "com.google.android.apps.subscriptions.red",
+            "appid": "test",
             "rank": 1,
+            "name": "xxxxxx",
+            "icon": "http://192.168.113.129:10085/policy/apps/1750238469801453135.png",
+            "downloads": 1000000000,
+            "score": 0,
+            "app_source": 1,
+            "link": "http://192.168.113.129:10085/policy/apk/pingtoolspro4.66.apk",
+            "size": 8.3,
+            "md5": "e6fa4e8e3204d201dc726a2a5d16e7b5"
+        },
+        {
+            "appid": "com.tdr3.hs.android",
+            "rank": 2,
+            "name": "HotSchedules",
+            "icon": "https://play-lh.googleusercontent.com/cudBRDzsvi50wundWmjnvvaotvejOERDJP4XDur6VtmeiI3aBdGEYmqNVc3Knev5BA=s64-rw",
+            "downloads": 0,
+            "score": 0,
+            "app_source": 0,
+            "link": "https://play.google.com/store/apps/details?id=com.tdr3.hs.android",
+            "size": 0,
+            "md5": ""
+        },
+        {
+            "appid": "com.openai.chatgpt",
+            "rank": 3,
+            "name": "ChatGPT",
+            "icon": "https://play-lh.googleusercontent.com/lmG9HlI0awHie0cyBieWXeNjpyXvHPwDBb8MNOVIyp0P8VEh95AiBHtUZSDVR3HLe3A=s64-rw",
+            "downloads": 0,
+            "score": 4.8,
+            "app_source": 0,
+            "link": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+            "size": 0,
+            "md5": ""
+        },
+        {
+            "appid": "com.google.android.apps.subscriptions.red",
+            "rank": 4,
             "name": "Google One",
             "icon": "https://play-lh.googleusercontent.com/B5AENJqFOd91t5cWZLTQbVUm7iDWzYVM1n0Pe2RI_46dhlWMtVAUBioUvy4YMXWdwA=s64-rw",
             "downloads": 0,
             "score": 4.2,
+            "app_source": 0,
             "link": "https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red",
-            "majorCategory": 0,
-            "topType": 1,
-            "deleted": 0
-        },
-        {
-            "id": 0,
-            "appid": "com.peacocktv.peacockandroid",
-            "rank": 6,
-            "name": "Peacock TV: Stream TV & Movies",
-            "icon": "https://play-lh.googleusercontent.com/tmGaBmInLjXVZIb4lWe5-LXINRP2RiY77Vg_hOLu-rxXBsY9vKC78A_A3Pkyx9vNBE8=s64-rw",
-            "downloads": 0,
-            "score": 4.5,
-            "link": "https://play.google.com/store/apps/details?id=com.peacocktv.peacockandroid",
-            "majorCategory": 0,
-            "topType": 1,
-            "deleted": 0
-        },
-        {
-            "id": 0,
-            "appid": "com.spotify.music",
-            "rank": 7,
-            "name": "Spotify: Music and Podcasts",
-            "icon": "https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN=s64-rw",
-            "downloads": 0,
-            "score": 4.3,
-            "link": "https://play.google.com/store/apps/details?id=com.spotify.music",
-            "majorCategory": 0,
-            "topType": 1,
-            "deleted": 0
-        },
-        {
-            "id": 0,
-            "appid": "com.tinder",
-            "rank": 8,
-            "name": "Tinder Dating App: Chat & Date",
-            "icon": "https://play-lh.googleusercontent.com/fDpoqIbZ884ylRnMK8Lx9Fu4DsLQk5yt4f9WkxeOAPpGnzc9BTi_YKkMsLvoMdx7Uzg=s64-rw",
-            "downloads": 0,
-            "score": 3.8,
-            "link": "https://play.google.com/store/apps/details?id=com.tinder",
-            "majorCategory": 0,
-            "topType": 1,
-            "deleted": 0
+            "size": 0,
+            "md5": ""
         }
     ]
 }
