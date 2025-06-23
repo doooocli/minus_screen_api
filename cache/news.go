@@ -9,6 +9,7 @@ import (
 	"minus_screen_api/internal/db"
 	"minus_screen_api/internal/model"
 	libcom "minus_screen_api/internal/server/com"
+	"strconv"
 	"strings"
 )
 
@@ -19,18 +20,20 @@ var (
 )
 
 // 获取缓存数据
-func GetChoiceNewsCache() ([]*model.NewsData, error) {
+func GetChoiceNewsCache(module int) ([]*model.NewsData, error) {
 	var (
-		cacheNum = 30
+		cacheNum = 50
 		conds    = []string{
 			"n.status = 2",
 			"n.deleted = 0",
+			"nm.module_id = " + strconv.Itoa(module),
 		}
 	)
 	list := []*model.NewsData{}
-	isset, _ := db.SysRedis().Key(NewsChoiceDataCacheDataPrefix).Exists().Bool()
+	k := NewsChoiceDataCacheDataPrefix
+	isset, _ := db.SysRedis().Hash(k).HExists(strconv.Itoa(module)).Bool()
 	if isset {
-		cacheData, _ := db.SysRedis().String(NewsChoiceDataCacheDataPrefix).Get().String()
+		cacheData, _ := db.SysRedis().Hash(k).HGet(strconv.Itoa(module)).String()
 		err := libcom.JsonDecode(cacheData, &list)
 		if err != nil {
 			log.Err(fmt.Sprintf("%v ", err))
@@ -40,7 +43,8 @@ func GetChoiceNewsCache() ([]*model.NewsData, error) {
 	var (
 		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsData{}, "n.content").ColsToString()+
 			" FROM news  as n INNER JOIN news_source as s ON n.source_id = s.id AND s.status = 1 "+
-			"WHERE %v  ORDER BY published DESC LIMIT ? ", strings.Join(conds, " AND "))
+			"INNER JOIN news_module as nm ON n.id = nm.news_id "+
+			"WHERE %v  GROUP BY n.id ORDER BY published DESC LIMIT ? ", strings.Join(conds, " AND "))
 	)
 	row, err := db.DB().Query(querySQL, cacheNum)
 	if err != nil {
@@ -68,8 +72,8 @@ func GetChoiceNewsCache() ([]*model.NewsData, error) {
 		return list, nil
 	}
 	_Json, err := libcom.JsonEncode(list)
-	err = db.SysRedis().String(NewsChoiceDataCacheDataPrefix).Set(_Json).Error()
-	db.SysRedis().Key(NewsChoiceDataCacheDataPrefix).Expire(1800).Error()
+	err = db.SysRedis().Hash(k).HSet(strconv.Itoa(module), _Json).Error()
+	db.SysRedis().Key(k).Expire(1800).Error()
 	if err != nil {
 		log.Err(fmt.Sprintf("GetChoiceNews 缓存数据失败 %v", err))
 	}
