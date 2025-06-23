@@ -56,17 +56,28 @@ msg: "APINotFound": "API方法有误",
 
 ##### 1.1.2 请求参数
 
+###### 公共参数
+
 | 名称 | 位置 | 类型 | 必选 | 说明     |
 |-----------|------|--------|-----|--------|
 | device_id | body | string | 是 | 设备唯一标识 |
 | event | body | string | 是 | 事件类型   |
 
-| event | 事件可选值 |
-|---|-------|
-| ModuleReport | 2|
-| ModuleReport | 2|
-| ModuleReport | 2|
-| ModuleReport | 2|
+| event 事件可选值| 说明| 
+|---|---|
+| ModuleReport | 模块与内容交互统计|
+| UserReport | 用户行为统计|
+| DeviceReport | 机型与设备分布统计|
+| PerformanceReport | 系统性能 & 稳定性统计|
+
+###### 各事件参数
+
+- ModuleReport事件参数
+
+| 名称     | 位置   | 类型  | 必选  | 说明     |
+|--------|------|-----|-----|--------|
+| open_num | body | int | 是   | 打开次数   |
+| duration | body | int | 是   | 时长，单位秒 |
 
 ##### 2.2.2 返回示例
 
