@@ -63,6 +63,14 @@ msg: "APINotFound": "API方法有误",
 | device_id | body | string | 是 | 设备唯一标识 |
 | event | body | string | 是 | 事件类型   |
 
+| event 事件可选值| 说明|
+|---|---|
+| ModuleReport | 模块与内容交互统计|
+| UserReport | 用户行为统计|
+| DeviceReport | 机型与设备分布统计|
+| PerformanceReport | 系统性能 & 稳定性统计|
+
+
 | event 事件可选值| 说明| 
 |---|---|
 | ModuleReport | 模块与内容交互统计|
