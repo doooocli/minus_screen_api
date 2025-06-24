@@ -104,7 +104,7 @@ msg: "APINotFound": "API方法有误",
 
 | 名称       | 位置 | 类型 | 必选 | 说明     |
 | ---------- | ---- | ---- | ---- | -------- |
-| data_time | body | string  | 是   | 报错时间 |
+| data_time | body | int  | 是   | 报错时间 |
 | err_type   | body | string  | 是   | 错误类型 |
 | err_info   | body | string  | 是   | 错误信息 |
 
