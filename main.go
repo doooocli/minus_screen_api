@@ -9,7 +9,7 @@ import (
 	"minus_screen_report/internal/server"
 	"minus_screen_report/pkg/lib/app"
 	"minus_screen_report/pkg/lib/log"
-	//_ "minus_screen_report/pkg/lib/log/filelog"
+	_ "minus_screen_report/pkg/lib/log/filelog"
 	"minus_screen_report/pkg/lib/redis"
 	"minus_screen_report/pkg/lib/worker"
 	"time"
