@@ -1,5 +1,12 @@
 package handler
 
+import (
+	"encoding/json"
+	"minus_screen_report/internal/db"
+	"minus_screen_report/pkg/lib/log"
+	"time"
+)
+
 var (
 	//mq队列key
 	ScreenReportApiMq = "screenReportApi"
@@ -16,6 +23,14 @@ type ReportApiBaseData struct {
 	DeviceId string `json:"device_id"`
 	Time     int64  `json:"time"`
 	Data     string `json:"data"`
+}
+
+func SaveReportLog(t *ReportApiBaseData) {
+	rawData, _ := json.Marshal(t)
+	addSql := "INSERT INTO `report_log`(`event`,`raw_data`,`created_at`)VALUES(?,?,?)"
+	if _, err := db.DB().Exec(addSql, t.Action, string(rawData), time.Now().Unix()); err != nil {
+		log.Err("SaveReportLogErr", err, addSql)
+	}
 }
 
 func DoReportApiData(t *ReportApiBaseData) {

@@ -1,3 +1,15 @@
+DROP TABLE IF EXISTS `report_log`;
+CREATE TABLE `report_log`
+(
+    `id`         BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '自增ID',
+    `event`      VARCHAR(64) NOT NULL COMMENT '事件类型',
+    `raw_data`   TEXT COMMENT '内容',
+    `created_at` INT(11) NOT NULL DEFAULT '0',
+    PRIMARY KEY (`id`),
+    KEY          `module_event_idx`(`event`,`created_at`),
+    KEY          `date_idx`(`created_at`)
+) ENGINE=INNODB DEFAULT CHARSET=utf8mb4 COMMENT='数据日志';
+
 DROP TABLE IF EXISTS `module_report`;
 CREATE TABLE `module_report`
 (

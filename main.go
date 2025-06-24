@@ -16,7 +16,7 @@ import (
 )
 
 var (
-	screenReportApiWorker = worker.NewDispatcher(handler.DoReportApiData)
+	screenReportApiWorker = worker.NewDispatcher(handler.SaveReportLog)
 )
 
 func init() {
