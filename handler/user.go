@@ -2,13 +2,11 @@ package handler
 
 import (
 	"encoding/json"
-	"log"
 	"minus_screen_report/internal/db"
 	"minus_screen_report/internal/model"
 	"minus_screen_report/pkg/lib/formatStruct"
+	"minus_screen_report/pkg/lib/log"
 	"minus_screen_report/pkg/lib/util/convert"
-	"net/url"
-	"strconv"
 	"time"
 )
 
@@ -16,22 +14,34 @@ import (
 func UserReport(t *ReportApiBaseData) {
 	data := map[string]string{}
 	_ = json.Unmarshal([]byte(t.Data), &data)
-	start := convert.Atoi(data["start_time"])
-	end := convert.Atoi(data["end_time"])
-	now := time.Now()
-	date := now.Format("20060102")
-	params := url.Values{}
-	params.Set("device_id", t.DeviceId)
-	params.Set("duration", strconv.Itoa(end-start))
-	params.Set("date", date)
-	params.Set("start_at", data["start_time"])
-	params.Set("end_at", data["end_time"])
-	params.Set("create_at", strconv.Itoa(int(t.Time)))
-	parseData := formatStruct.ParseStructFields(&model.UserStatistics{}, "id")
-	sql, values := parseData.FormatAddSql("activate_log", params)
-	_, err := db.DB().Exec(sql, values...)
+	timeList := []map[string]int64{}
+	err := json.Unmarshal([]byte(data["time_list"]), &timeList)
 	if err != nil {
-		log.Println("UserReport err:", err.Error())
+		log.Err("UserReport err:", err.Error())
+	}
+	list := []*model.UserStatistics{}
+	for _, item := range timeList {
+		start := item["start"]
+		end := item["end"]
+		timestampSec := item["start"]
+		tSec := time.Unix(timestampSec, 0)
+		date := tSec.Format("20060102")
+		hour := tSec.Hour()
+		params := &model.UserStatistics{
+			DeviceId: t.DeviceId,
+			Duration: int(end - start),
+			Date:     convert.Atoi(date),
+			Hour:     hour,
+			StartAt:  item["start"],
+			EndAt:    item["end"],
+			CreateAt: t.Time,
+		}
+		list = append(list, params)
+	}
+	sql, batchVals, err := formatStruct.BatchFormatAddSql(list, "activate_log", "id")
+	_, err = db.DB().Exec(sql, batchVals...)
+	if err != nil {
+		log.Err("UserReport 批量写入失败", sql, err)
 	}
 
 }

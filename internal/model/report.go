@@ -4,6 +4,7 @@ type UserStatistics struct {
 	DeviceId string `json:"device_id" field:"device_id"`
 	Duration int    `json:"duration" field:"duration"` //使用时长，单位秒
 	Date     int    `json:"date" field:"date"`
+	Hour     int    `json:"hour" field:"hour"`
 	StartAt  int64  `json:"start_at" field:"start_at"`
 	EndAt    int64  `json:"end_at" field:"end_at"`
 	CreateAt int64  `json:"create_at" field:"create_at"`
