@@ -30,19 +30,6 @@ var (
 
 func Run() error {
 	http.HandleFunc("/", handleHttp)
-	for _, p := range *fWebStatic {
-		if p != "" {
-			http.HandleFunc("/"+p+"/", func(w http.ResponseWriter, r *http.Request) {
-				http.ServeFile(w, r, filepath.Join(*fFilePath, r.URL.Path[1:]))
-			})
-		}
-	}
-
-	//资源
-	http.HandleFunc("/relaxsleep/", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, filepath.Join(*relaxSleepPath, r.URL.Path[1:]))
-	})
-
 	sv := &http.Server{Addr: ":" + strconv.Itoa(*fPort)}
 	sv.SetKeepAlivesEnabled(false)
 	return sv.ListenAndServe()

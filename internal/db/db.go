@@ -8,10 +8,10 @@ import (
 )
 
 var (
-	fDBAddr = config.String("api.mysql.addr", "127.0.0.1:3306", "mysql addr")
-	fDBName = config.String("api.mysql.name", "", "mysql db name")
-	fDBUser = config.String("api.mysql.user", "", "mysql db user")
-	fDBPwd  = config.String("api.mysql.pwd", "", "mysql db password")
+	fDBAddr = config.String("db.mysql.addr", "127.0.0.1:3306", "mysql addr")
+	fDBName = config.String("db.mysql.name", "", "mysql db name")
+	fDBUser = config.String("db.mysql.user", "", "mysql db user")
+	fDBPwd  = config.String("db.mysql.pwd", "", "mysql db password")
 
 	fSysRedisAddr   = config.String("sys.redis.addr", "127.0.0.1:6041", "redis addr")
 	fSysRedisPwd    = config.String("sys.redis.pwd", "", "redis password")
