@@ -1548,7 +1548,18 @@ curl --location 'http://192.168.1.122:10860/GetHotAppList' \
 
 - 无
 
-##### 8.1.2 返回示例
+##### 8.1.2 返回参数
+
+| 字段 |类型| 说明     |
+|--------|---|--------|
+| name | string | 名称     |
+| app_id | string | appid  |
+| icon | string | 图标     |
+| download | string | 下载地址   |
+| pack_size | int | 包大小（B） |
+| pack_md5 | string | 包文件md5 |
+
+##### 8.1.3 返回示例
 
 ```json
 {
