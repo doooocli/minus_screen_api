@@ -80,7 +80,19 @@ msg: "APINotFound": "API方法有误",
 | click_num | body | int | 否   | 点击次数 |
 | req_num   | body | int | 否   | 请求次数 |
 
+
+
+- UserReport事件参数
+
+| 名称       | 位置 | 类型 | 必选 | 说明     |
+| ---------- | ---- | ---- | ---- | -------- |
+| start_time | body | int  | 是   | 开始时间 |
+| end_time   | body | int  | 是   | 结束时间 |
+
+
+
 ##### 2.2.2 返回示例
+
 ```json
 {
   "Code": 0,

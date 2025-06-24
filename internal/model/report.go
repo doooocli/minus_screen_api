@@ -1,11 +1,12 @@
 package model
 
 type UserStatistics struct {
-	DeviceId string `json:"device_id"`
-	DataTime int64  `json:"data_time"` //日期时间  yyyy-mm-dd 00:00:00 时间戳
-	OpenNum  int    `json:"open_num"`  //打开次数
-	Duration int    `json:"duration"`  //使用时长，单位秒
-	//其他字段
+	DeviceId string `json:"device_id" field:"device_id"`
+	Duration int    `json:"duration" field:"duration"` //使用时长，单位秒
+	Date     int    `json:"date" field:"date"`
+	StartAt  int64  `json:"start_at" field:"start_at"`
+	EndAt    int64  `json:"end_at" field:"end_at"`
+	CreateAt int64  `json:"create_at" field:"create_at"`
 }
 
 // 用户模块使用情况
