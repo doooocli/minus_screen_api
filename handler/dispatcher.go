@@ -2,6 +2,7 @@ package handler
 
 import (
 	"encoding/json"
+	"fmt"
 	"minus_screen_report/internal/db"
 	"minus_screen_report/pkg/lib/log"
 	"time"
@@ -26,9 +27,14 @@ type ReportApiBaseData struct {
 }
 
 func SaveReportLog(t *ReportApiBaseData) {
+	var (
+		now = time.Now()
+	)
+
+	tableName := now.Format("20060102")
 	rawData, _ := json.Marshal(t)
-	addSql := "INSERT INTO `report_log`(`event`,`raw_data`,`created_at`)VALUES(?,?,?)"
-	if _, err := db.DB().Exec(addSql, t.Action, string(rawData), time.Now().Unix()); err != nil {
+	addSql := fmt.Sprintf("INSERT INTO `report_log_%v`(`event`,`raw_data`,`created_at`)VALUES(?,?,?)", tableName)
+	if _, err := db.DB().Exec(addSql, t.Action, string(rawData), now.Unix()); err != nil {
 		log.Err("SaveReportLogErr", err, addSql)
 	}
 }
