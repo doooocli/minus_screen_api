@@ -89,7 +89,24 @@ msg: "APINotFound": "API方法有误",
 | start_time | body | int  | 是   | 开始时间 |
 | end_time   | body | int  | 是   | 结束时间 |
 
+- DeviceReport事件参数
 
+| 名称       | 位置 | 类型 | 必选 | 说明     |
+| ---------- | ---- | ---- | ---- | -------- |
+| dev_brand | body | string  | 是   | 设备品牌 |
+| dev_model   | body | string  | 是   | 设备型号 |
+| sys_version   | body | string  | 是   | 系统版本 |
+| base_sys_version   | body | string  | 是   | 基础系统版本 |
+| dev_screen_size   | body | string  | 是   | 屏幕尺寸 |
+| user_region   | body | string  | 是   | 用户地区 |
+
+- PerformanceReport事件参数
+
+| 名称       | 位置 | 类型 | 必选 | 说明     |
+| ---------- | ---- | ---- | ---- | -------- |
+| data_time | body | string  | 是   | 报错时间 |
+| err_type   | body | string  | 是   | 错误类型 |
+| err_info   | body | string  | 是   | 错误信息 |
 
 ##### 2.2.2 返回示例
 
