@@ -5,9 +5,15 @@ import (
 	"fmt"
 	"minus_screen_report/handler"
 	"minus_screen_report/internal/db"
+	"minus_screen_report/pkg/lib/config"
 	"minus_screen_report/pkg/lib/formatStruct"
 	"minus_screen_report/pkg/lib/log"
+	"minus_screen_report/pkg/xgoroutine"
 	"time"
+)
+
+var (
+	interval = *config.Int64("statistics.interval", 3600, "时间间隔（秒）")
 )
 
 type dataInfo struct {
@@ -18,48 +24,66 @@ type dataInfo struct {
 
 func Statistics() {
 	log.Err("cron statistics started...")
+
+	pool := xgoroutine.NewPool(3, 16)
+	pool.Start()
+	defer pool.Stop()
+
 	for {
-		doHandler()
-		time.Sleep(time.Hour)
+		doHandler(pool)
+		time.Sleep(time.Duration(interval) * time.Second)
 	}
 
 	log.Err("cron statistics stopping...")
 }
 
-func doHandler() {
+func doHandler(pool *xgoroutine.Pool) {
 	var (
-		now       = time.Now()
+		//起始
+		index     int64 = 0
+		now             = time.Now()
 		tableName string
 	)
 
 	tableName = fmt.Sprintf("`report_log_%v`", now.Format("20060102"))
-	data := loadData(tableName)
 
-	if len(data) > 0 {
+	for {
+		data := loadData(tableName, index)
+		if len(data) < 1 {
+			return
+		}
+
+		index = data[len(data)-1].Id
 		for _, v := range data {
 			if len(v.RawData) != 0 {
 				item := handler.ReportApiBaseData{}
 				if err := json.Unmarshal([]byte(v.RawData), &item); err != nil {
 					log.Err(err)
-				} else {
-					handler.DoReportApiData(&item)
+					continue
 				}
+				pool.Submit(func() {
+					handler.DoReportApiData(&item)
+				})
 			}
 		}
 
+		//更新已处理
 		updateSql := fmt.Sprintf("UPDATE %v SET `done`=1 WHERE id<=?", tableName)
-		if _, err := db.DB().Exec(updateSql, data[len(data)-1].Id); err != nil {
+		if _, err := db.DB().Exec(updateSql, index); err != nil {
 			log.Err(err, updateSql)
 		}
 	}
 }
 
-func loadData(tableName string) []dataInfo {
-	var list []dataInfo
+func loadData(tableName string, index int64) []dataInfo {
+	var (
+		list []dataInfo
+	)
 
-	querySql := fmt.Sprintf("SELECT rl.`id`,rl.`event`,rl.`raw_data` FROM %v rl WHERE rl.`done`=0 ORDER BY rl.`id` ASC LIMIT 200",
+	querySql := fmt.Sprintf("SELECT rl.`id`,rl.`event`,rl.`raw_data` FROM %v rl WHERE rl.`done`=0 and rl.`id`>? ORDER BY rl.`id` ASC LIMIT 200",
 		tableName)
-	rows, err := db.DB().Query(querySql)
+
+	rows, err := db.DB().Query(querySql, index)
 	if err != nil {
 		log.Err(err, querySql)
 		return list
@@ -68,7 +92,7 @@ func loadData(tableName string) []dataInfo {
 
 	for rows.Next() {
 		item := dataInfo{}
-		if err := rows.Scan(formatStruct.ParseStructFields(&item).GetPtrs()...); err != nil {
+		if err = rows.Scan(formatStruct.ParseStructFields(&item).GetPtrs()...); err != nil {
 			log.Err(err, querySql)
 			continue
 		}
