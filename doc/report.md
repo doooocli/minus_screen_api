@@ -57,12 +57,28 @@ msg: "APINotFound": "API方法有误",
 
 ##### 1.1.2 请求参数
 
-###### 公共参数
+###### 参数
 
-| 名称        | 位置 | 类型 | 必选 | 说明          |
-|-----------|------|--------|-----|-------------|
-| device_id | body | string | 是 | 设备唯一标识  md5(GoogleAdId+uuid) |
-| event     | body | string | 是 | 事件类型        |
+| 名称        | 位置 | 类型 | 必选 | 说明                                                                                                               |
+|-----------|------|--------|-----|------------------------------------------------------------------------------------------------------------------|
+| device_id | body | string | 是 | 设备唯一标识  md5(GoogleAdId+uuid)                                                                                     |
+| event     | body | string | 是 | 事件类型                                                                                                             |
+| module_id | body | int | 否   | (event=ModuleReport时必带) 模块ID                                                                                     |
+| click_num | body | int | 否   | (event=ModuleReport时必带) 点击次数（客户端上报模块点击数）                                                                         |
+| req_num   | body | int | 否   | (event=ModuleReport时必带) 请求（刷新，换一换）次数（客户端上报内容接口请求次数                                                               |
+| time_list | body | string | 否   | (event=UserReport时必带)<br/>json 示例([{"start":1750752309,"end":1750752450},{"start":1750752568,"end":1750752980}]) |
+| uuid             | body | string  | 否   | (event=DeviceReport时必带) uuid                                                                                     |
+| google_adid      | body | string  | 否   | (event=DeviceReport时必带) GoogleAdId                                                                               |
+| dev_brand        | body | string  | 否   | (event=DeviceReport时必带) 设备品牌                                                                                     |
+| dev_model        | body | string  | 否   | (event=DeviceReport时必带) 设备型号                                                                                     |
+| sys_version      | body | string  | 否   | (event=DeviceReport时必带) 系统版本                                                                                     |
+| base_sys_version | body | string  | 否   | (event=DeviceReport时必带) 基础系统版本                                                                                   |
+| dev_screen_size  | body | string  | 否   | (event=DeviceReport时必带) 屏幕尺寸                                                                                     |
+| user_region      | body | string  | 否   | (event=DeviceReport时必带) 用户国家地区                                                                                   |
+| eid   | body | string  | 否   | (event=PerformanceReport时必带) 报错信息的唯一标识                                                                           |
+| data_time | body | int  | 否   | (event=PerformanceReport时必带) 报错时间                                                                                |
+| err_type   | body | string  | 否   | (event=PerformanceReport时必带) 错误类型                                                                                |
+| err_info   | body | string  | 否   | (event=PerformanceReport时必带) 错误信息                                                                                |
 
 | event 事件可选值| 说明|
 |---|---|
