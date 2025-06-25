@@ -111,11 +111,12 @@ msg: "APINotFound": "API方法有误",
 
 ##### 1.1.3 请求示例
 
-|参数名| 参数值          |
-|---|--------------|
-|device_id| 6984f3270fb1ab4d0cd06e02507178a3         |
-|event| ModuleReport |
-|click_num| 1            |
+| 参数名       | 参数值                              |
+|-----------|----------------------------------|
+| device_id | 6984f3270fb1ab4d0cd06e02507178a3 |
+| event     | ModuleReport                     |
+| module_id | 2                                |
+| click_num | 1                                |
 
 ##### 2.2.2 返回示例
 
