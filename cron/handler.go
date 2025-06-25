@@ -17,6 +17,7 @@ type dataInfo struct {
 }
 
 func Statistics() {
+	log.Err("cron statistics started...")
 	for {
 		doHandler()
 		time.Sleep(time.Hour)

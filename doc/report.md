@@ -5,7 +5,7 @@
 ```json
 所有接口请求 body 内容格式   'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8'
 
-线上host：http: //minus-report.adcsnx.com/api/
+线上host：http://minus-report.adcsnx.com/api/
 ```
 
 - 错误码
