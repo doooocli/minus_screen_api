@@ -59,10 +59,10 @@ msg: "APINotFound": "API方法有误",
 
 ###### 公共参数
 
-| 名称 | 位置 | 类型 | 必选 | 说明     |
-|-----------|------|--------|-----|--------|
-| device_id | body | string | 是 | 设备唯一标识 |
-| event | body | string | 是 | 事件类型   |
+| 名称        | 位置 | 类型 | 必选 | 说明          |
+|-----------|------|--------|-----|-------------|
+| device_id | body | string | 是 | 设备唯一标识  md5(GoogleAdId+uuid) |
+| event     | body | string | 是 | 事件类型        |
 
 | event 事件可选值| 说明|
 |---|---|
@@ -75,11 +75,11 @@ msg: "APINotFound": "API方法有误",
 
 - ModuleReport事件参数
 
-| 名称        | 位置   | 类型  | 必选  | 说明                  |
-|-----------|------|-----|-----|---------------------|
-| module_id | body | int | 是   | 模块ID                |
-| click_num | body | int | 否   | 点击次数（客户端上报模块点击数）    |
-| req_num   | body | int | 否   | 请求次数（客户端上报内容接口请求次数） |
+| 名称        | 位置   | 类型  | 必选  | 说明                          |
+|-----------|------|-----|-----|-----------------------------|
+| module_id | body | int | 是   | 模块ID                        |
+| click_num | body | int | 否   | 点击次数（客户端上报模块点击数）            |
+| req_num   | body | int | 否   | 请求（刷新，换一换）次数（客户端上报内容接口请求次数） |
 
 - UserReport事件参数
 
@@ -89,14 +89,16 @@ msg: "APINotFound": "API方法有误",
 
 - DeviceReport事件参数 （负一屏首次打开上报，只需上报一次即可）
 
-| 名称       | 位置 | 类型 | 必选 | 说明     |
-| ---------- | ---- | ---- | ---- | -------- |
-| dev_brand | body | string  | 是   | 设备品牌 |
-| dev_model   | body | string  | 是   | 设备型号 |
-| sys_version   | body | string  | 是   | 系统版本 |
-| base_sys_version   | body | string  | 是   | 基础系统版本 |
-| dev_screen_size   | body | string  | 是   | 屏幕尺寸 |
-| user_region   | body | string  | 是   | 用户地区 |
+| 名称               | 位置 | 类型 | 必选 | 说明     |
+|------------------| ---- | ---- | ---- |--------|
+| uuid             | body | string  | 是   | uuid   |
+| google_adid      | body | string  | 是   | GoogleAdId   |
+| dev_brand        | body | string  | 是   | 设备品牌   |
+| dev_model        | body | string  | 是   | 设备型号   |
+| sys_version      | body | string  | 是   | 系统版本   |
+| base_sys_version | body | string  | 是   | 基础系统版本 |
+| dev_screen_size  | body | string  | 是   | 屏幕尺寸   |
+| user_region      | body | string  | 是   | 用户国家地区 |
 
 - PerformanceReport事件参数
 
@@ -106,6 +108,14 @@ msg: "APINotFound": "API方法有误",
 | data_time | body | int  | 是   | 报错时间 |
 | err_type   | body | string  | 是   | 错误类型 |
 | err_info   | body | string  | 是   | 错误信息 |
+
+##### 1.1.3 请求示例
+
+|参数名| 参数值          |
+|---|--------------|
+|device_id| 6984f3270fb1ab4d0cd06e02507178a3         |
+|event| ModuleReport |
+|click_num| 1            |
 
 ##### 2.2.2 返回示例
 

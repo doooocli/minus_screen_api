@@ -4,6 +4,7 @@ CREATE TABLE `report_log`
     `id`         BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '自增ID',
     `event`      VARCHAR(64) NOT NULL COMMENT '事件类型',
     `raw_data`   TEXT COMMENT '内容',
+    `done`       tinyint(2) NOT NULL DEFAULT 0 COMMENT '处理状态，0-否 1-是',
     `created_at` INT(11) NOT NULL DEFAULT '0',
     PRIMARY KEY (`id`),
     KEY          `module_event_idx`(`event`,`created_at`),

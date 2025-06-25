@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	_ "minus_screen_report/api"
+	"minus_screen_report/cron"
 	"minus_screen_report/handler"
 	"minus_screen_report/internal/db"
 	"minus_screen_report/internal/mq"
@@ -22,6 +23,8 @@ var (
 func init() {
 	mq.Init(handler.ScreenReportApiMq)
 	db.AfterDbOpen(func() {
+		app.Async(cron.CheckTable)
+		app.Async(cron.Statistics)
 		app.Async(loopReportApiData)
 	})
 }
