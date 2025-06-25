@@ -5,7 +5,7 @@
 ```json
 所有接口请求 body 内容格式   'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8'
 
-线上host：http://minus-report.adcsnx.com/api/
+线上host：http: //minus-report.adcsnx.com/api/
 ```
 
 - 错误码
@@ -75,13 +75,11 @@ msg: "APINotFound": "API方法有误",
 
 - ModuleReport事件参数
 
-| 名称        | 位置   | 类型  | 必选  | 说明   |
-|-----------|------|-----|-----|------|
-| module_id | body | int | 是   | 模块ID |
-| click_num | body | int | 否   | 点击次数 |
-| req_num   | body | int | 否   | 请求次数 |
-
-
+| 名称        | 位置   | 类型  | 必选  | 说明                  |
+|-----------|------|-----|-----|---------------------|
+| module_id | body | int | 是   | 模块ID                |
+| click_num | body | int | 否   | 点击次数（客户端上报模块点击数）    |
+| req_num   | body | int | 否   | 请求次数（客户端上报内容接口请求次数） |
 
 - UserReport事件参数
 
@@ -89,7 +87,7 @@ msg: "APINotFound": "API方法有误",
 | --------- | ---- | ------ | ---- | ------------------------------------------------------------ |
 | time_list | body | string | 是   | json 示例([{"start":1750752309,"end":1750752450},{"start":1750752568,"end":1750752980}]) |
 
-- DeviceReport事件参数
+- DeviceReport事件参数 （负一屏首次打开上报，只需上报一次即可）
 
 | 名称       | 位置 | 类型 | 必选 | 说明     |
 | ---------- | ---- | ---- | ---- | -------- |
