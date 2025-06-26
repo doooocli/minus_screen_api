@@ -23,7 +23,7 @@ type dataInfo struct {
 }
 
 func Statistics() {
-	log.Err("cron statistics started...")
+	log.Info("cron statistics started...")
 
 	pool := xgoroutine.NewPool(3, 16)
 	pool.Start()
