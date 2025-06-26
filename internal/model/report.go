@@ -22,8 +22,9 @@ type UserModuleStatistics struct {
 
 // 模块使用情况
 type ModuleStatistics struct {
-	ModuleId int64 `json:"module_id"`
-	DataTime int64 `json:"data_time"` //日期时间  yyyy-mm-dd 00:00:00 时间戳
-	ClickNum int   `json:"click_num"` //点击次数
-	ReqNum   int   `json:"req_num"`   //请求次数
+	ModuleId int64  `json:"module_id"`
+	AppId    string `json:"app_id"`
+	DataTime int64  `json:"data_time"` //日期时间  yyyy-mm-dd 00:00:00 时间戳
+	ClickNum int    `json:"click_num"` //点击次数
+	ReqNum   int    `json:"req_num"`   //请求次数
 }

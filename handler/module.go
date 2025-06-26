@@ -30,10 +30,10 @@ func ModuleReport(info *ReportApiBaseData) {
 		return
 	}
 
-	addSql := "INSERT INTO `user_module_report`(`data_time`,`device_id`,`module_id`,`click_num`,`req_num`,`created_at`)VALUES(?,?,?,?,?,?) " +
+	addSql := "INSERT INTO `user_module_report`(`data_time`,`device_id`,`module_id`,`app_id`,`click_num`,`req_num`,`created_at`)VALUES(?,?,?,?,?,?,?) " +
 		"ON DUPLICATE KEY UPDATE `click_num`=`click_num`+VALUES(`click_num`),`req_num`=`req_num`+VALUES(`req_num`)"
 
-	if _, err := db.DB().Exec(addSql, dataTime, info.DeviceId, moduleId, clickNum, reqNum, createdAt); err != nil {
+	if _, err := db.DB().Exec(addSql, dataTime, info.DeviceId, moduleId, data["app_id"], clickNum, reqNum, createdAt); err != nil {
 		log.Err("ModuleReportErr", err, addSql)
 	}
 }
