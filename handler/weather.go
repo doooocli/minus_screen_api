@@ -170,7 +170,7 @@ func (h *WeatherHandler) GetDayWeather(ctx *server.Context) (map[string][]model.
 		"unit":     unit,
 	}
 	apiUrl := createUrl(apiPath, params)
-	apiData, err := cache.GetWeatherDayCache(apiUrl)
+	apiData, err := cache.GetWeatherDataCache(apiUrl)
 	if apiData == "" {
 		apiData, err = geApiData(apiUrl)
 		if err != nil {
@@ -200,9 +200,10 @@ func (h *WeatherHandler) GetDayWeather(ctx *server.Context) (map[string][]model.
 func (h *WeatherHandler) GetHoursWeather(ctx *server.Context) (map[string][]model.HoursData, error) {
 	apiPath := "/v7/weather/"
 	var (
-		lang  = "zh"
-		unit  = "m"
-		hours = 24
+		lang     = "zh"
+		unit     = "m"
+		hours    = 24
+		cacheExp = 3600
 	)
 	if !ctx.Args.Has("location") || ctx.Args.Get("location") == "" {
 		return nil, errors.New(errorMsg.ParamError)
@@ -227,13 +228,13 @@ func (h *WeatherHandler) GetHoursWeather(ctx *server.Context) (map[string][]mode
 		"unit":     unit,
 	}
 	apiUrl := createUrl(apiPath, params)
-	apiData, err := cache.GetWeatherHoursCache(apiUrl)
+	apiData, err := cache.GetWeatherDataCache(apiUrl)
 	if apiData == "" {
 		apiData, err = geApiData(apiUrl)
 		if err != nil {
 			return nil, errors.New(errorMsg.DataError)
 		}
-		err = cache.SaveWeatherHoursCache(apiUrl, apiData)
+		err = cache.SaveWeatherDataCache(apiUrl, apiData, cacheExp)
 		if err != nil {
 			log.Err("SaveWeatherHoursCache url : %s error: %s", apiUrl, err.Error())
 		}
