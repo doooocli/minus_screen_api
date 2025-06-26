@@ -5,7 +5,7 @@
 ```json
 所有接口请求 body 内容格式   'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8'
 
-线上host：http://minus-report.adcsnx.com/api/
+线上host：http: //minus-report.adcsnx.com/api/
 ```
 
 - 错误码
@@ -64,6 +64,7 @@ msg: "APINotFound": "API方法有误",
 | device_id        | body | string | 是 | 设备唯一标识  md5(GoogleAdId+uuid)                                                                                     |
 | event            | body | string | 是 | 事件类型                                                                                                             |
 | module_id        | body | int    | 否   | (event=ModuleReport时必带) 模块ID                                                                                     |
+| app_id           | body | int    | 否   | (event=ModuleReport时必带) 应用ID，即点击哪个应用、小程序的id                                                                      |
 | click_num        | body | int    | 否   | (event=ModuleReport时必带) 点击次数（客户端上报模块点击数）                                                                         |
 | req_num          | body | int    | 否   | (event=ModuleReport时必带) 请求（刷新，换一换）次数（客户端上报内容接口请求次数                                                               |
 | time_list        | body | string | 否   | (event=UserReport时必带)<br/>json 示例([{"start":1750752309,"end":1750752450},{"start":1750752568,"end":1750752980}]) |
@@ -71,7 +72,7 @@ msg: "APINotFound": "API方法有误",
 | google_adid      | body | string | 否   | (event=DeviceReport时必带) GoogleAdId                                                                               |
 | ch               | body | string | 否 | (event=DeviceReport时带上) 渠道                                                                                       |
 | zch              | body | string | 否 | (event=DeviceReport时带上) 子渠道                                                                                      |
-| package_name     | body | string | 否 | (event=DeviceReport/AppBehaviorReport时带上) 包名                                                                                      |
+| package_name     | body | string | 否 | (event=DeviceReport/AppBehaviorReport时带上) 包名                                                                     |
 | app_version_name | body | string | 否 | (event=DeviceReport时带上) app版本号                                                                                   |
 | app_version_code | body | string | 否   | (event=DeviceReport时带上) app版本code                                                                                |
 | dev_brand        | body | string | 否   | (event=DeviceReport时带上) 设备品牌                                                                                     |
@@ -84,7 +85,7 @@ msg: "APINotFound": "API方法有误",
 | data_time        | body | int    | 否   | (event=PerformanceReport时必带) 报错时间                                                                                |
 | err_type         | body | string | 否   | (event=PerformanceReport时必带) 错误类型                                                                                |
 | err_info         | body | string | 否   | (event=PerformanceReport时必带) 错误信息                                                                                |
-| behavior         | body | int    | 否   | (event=AppBehaviorReport时必带) 行为类型：1-安装  ， 0-卸载                                                                                |
+| behavior         | body | int    | 否   | (event=AppBehaviorReport时必带) 行为类型：1-安装 ， 0-卸载                                                                   |
 
 | event 事件可选值       | 说明|
 |-------------------|---|
@@ -101,6 +102,7 @@ msg: "APINotFound": "API方法有误",
 | 名称        | 位置   | 类型  | 必选  | 说明                          |
 |-----------|------|-----|-----|-----------------------------|
 | module_id | body | int | 是   | 模块ID                        |
+| app_id    | body | int | 是   | 应用ID，点击哪个应用、小程序的id          |
 | click_num | body | int | 否   | 点击次数（客户端上报模块点击数）            |
 | req_num   | body | int | 否   | 请求（刷新，换一换）次数（客户端上报内容接口请求次数） |
 
@@ -137,13 +139,12 @@ msg: "APINotFound": "API方法有误",
 | err_type   | body | string  | 是   | 错误类型 |
 | err_info   | body | string  | 是   | 错误信息 |
 
-
 - AppBehaviorReport事件参数（应用或小程序的安装卸载统计）
 
 | 名称           | 位置 | 类型     | 必选 | 说明                |
 |--------------| ---- |--------| ---- |-------------------|
 | package_name | body | string | 是   | 包名                |
-| behavior     | body | int    | 是   | 行为类型：1-安装  ， 0-卸载 |
+| behavior     | body | int    | 是   | 行为类型：1-安装 ， 0-卸载 |
 
 ##### 1.1.3 请求示例
 
