@@ -21,10 +21,9 @@ func UserReport(t *ReportApiBaseData) {
 	}
 	list := []*model.UserStatistics{}
 	for _, item := range timeList {
-		start := item["start"]
-		end := item["end"]
-		timestampSec := item["start"]
-		tSec := time.Unix(timestampSec, 0)
+		start := item["start"] / 1000
+		end := item["end"] / 1000
+		tSec := time.Unix(start, 0)
 		date := tSec.Format("20060102")
 		hour := tSec.Hour()
 		params := &model.UserStatistics{
@@ -32,8 +31,8 @@ func UserReport(t *ReportApiBaseData) {
 			Duration: int(end - start),
 			Date:     convert.Atoi(date),
 			Hour:     hour,
-			StartAt:  item["start"],
-			EndAt:    item["end"],
+			StartAt:  start,
+			EndAt:    end,
 			CreateAt: t.Time,
 		}
 		list = append(list, params)
