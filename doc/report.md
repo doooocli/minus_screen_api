@@ -128,7 +128,7 @@ msg: "APINotFound": "API方法有误",
 | sys_version      | body | string | 否   | 系统版本       |
 | base_sys_version | body | string | 否   | 基础系统版本     |
 | dev_screen_size  | body | string | 否   | 屏幕尺寸       |
-| user_region      | body | string | 否   | 用户国家地区     |
+| user_region      | body | string | 否   | 用户地区json，例如：{"country":"中国","province":"广东省","city":"深圳市","area":"宝安区"}     |
 
 - PerformanceReport事件参数（系统性能 & 稳定性统计）
 
