@@ -13,7 +13,6 @@ import (
 	"minus_screen_api/internal/server"
 	"minus_screen_api/pkg/errorMsg"
 	"minus_screen_api/pkg/yfinance"
-	"slices"
 	"sync"
 	"time"
 )
@@ -560,13 +559,27 @@ func doSearch(symbol string, proxyUrl string) map[string]interface{} {
 		}
 
 		quoteMap = make([]model.StockQuote, 0, 2)
-		slices.Reverse(stock.Timestamp)
+
+		/*slices.Reverse(stock.Timestamp)
 		for index, v := range stock.Timestamp {
 			if index > 1 {
 				break
 			}
 			quoteMap = append(quoteMap, model.StockQuote{
 				Timestamp: v,
+				Low:       stock.Indicators.Quote[0].Low[index],
+				High:      stock.Indicators.Quote[0].High[index],
+				Open:      stock.Indicators.Quote[0].Open[index],
+				Close:     stock.Indicators.Quote[0].Close[index],
+				Volume:    stock.Indicators.Quote[0].Volume[index],
+			})
+		}*/
+		for index := len(stock.Timestamp) - 1; index > 0; index-- {
+			if index < len(stock.Timestamp)-2 {
+				break
+			}
+			quoteMap = append(quoteMap, model.StockQuote{
+				Timestamp: stock.Timestamp[index],
 				Low:       stock.Indicators.Quote[0].Low[index],
 				High:      stock.Indicators.Quote[0].High[index],
 				Open:      stock.Indicators.Quote[0].Open[index],
