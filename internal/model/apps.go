@@ -17,7 +17,7 @@ type AppInfo struct {
 	Downloads      int64   `json:"downloads" field:"downloads"`
 	AppUpdateTime  int64   `json:"app_update_time" field:"app_update_time"`
 	AppPublishTime int64   `json:"app_publish_time" field:"app_publish_time"`
-	Size           float64 `json:"size" field:"size"`
+	Size           int64   `json:"size" field:"size"`
 	Score          float64 `json:"score" field:"score"`
 	Link           string  `json:"link" field:"link"`
 	//MajorCategory  int64   `json:"major_category" field:"major_category"`
@@ -38,9 +38,10 @@ type HotAppInfoData struct {
 	Icon          string  `json:"icon" field:"icon"`
 	Downloads     int64   `json:"downloads" field:"downloads"`
 	Score         float64 `json:"score" field:"score"`
-	AppSource     int64   `json:"app_source" field:"app_source"`
+	AppSource     int64   `json:"-" field:"app_source"`
+	ModuleId      int64   `json:"-" field:"module_id"`
 	Link          string  `json:"link" field:"link"`
-	Size          float64 `json:"size" field:"size"`
+	Size          int64   `json:"size" field:"size"`
 	Md5           string  `json:"md5" field:"file_md5"`
 	MajorCategory int64   `json:"-" field:"major_category"`
 	TopType       int64   `json:"-" field:"top_type"`
