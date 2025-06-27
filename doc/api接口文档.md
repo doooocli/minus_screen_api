@@ -1232,7 +1232,7 @@ msg: "APINotFound": "API方法有误",
 
 | 名称     | 位置 | 类型   | 必选           | 说明                                                         |
 | -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
-| module_id | body | int | 是 | 应用模块ID |
+| module | body | int | 是 | 应用模块ID |
 | topType | body | int | 否 | default:0，0：免费榜单，1：收费榜单，2：收入榜单 |
 | num | body | int | 否 | default:4，查询榜单排名前个数 |
 
@@ -1255,7 +1255,7 @@ msg: "APINotFound": "API方法有误",
 ```shell
 curl --location 'http://192.168.1.122:10860/GetHotAppList' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
---data-urlencode 'topType=1'
+--data-urlencode 'module=8'
 ```
 
 ```json

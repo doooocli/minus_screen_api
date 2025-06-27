@@ -51,7 +51,7 @@ func (h *AppMkHandler) GetHotAppList(ctx *server.Context) (interface{}, error) {
 	var filedKeys []string
 	var filedValue []interface{}
 	req := []common.CheckArgMap{
-		{Key: "module_id", Msg: "缺少模块ID"},
+		{Key: "module", Msg: "缺少模块ID"},
 	}
 	err = common.CheckArgRequired(ctx.Args, req...)
 	if err != nil {
@@ -60,7 +60,7 @@ func (h *AppMkHandler) GetHotAppList(ctx *server.Context) (interface{}, error) {
 	//默认获取应用分类
 	mjName, _ := getMJName("1")
 	filedKeys = append(filedKeys, "app_category", "deleted", "hot_push", "module_id")
-	filedValue = append(filedValue, mjName, 0, 1, ctx.Args.Get("module_id"))
+	filedValue = append(filedValue, mjName, 0, 1, ctx.Args.Get("module"))
 
 	urlFileds := []string{"topType"}
 	tableFileds := []string{"top_type"}
