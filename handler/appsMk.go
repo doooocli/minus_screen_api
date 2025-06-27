@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/PuerkitoBio/goquery"
 	"github.com/chromedp/chromedp"
+	"go.manyji.com/lib/config"
 	"go.manyji.com/lib/formatStruct"
 	"go.manyji.com/lib/log"
 	"minus_screen_api/cache"
@@ -31,7 +32,11 @@ var (
 	icon string
 )
 
-const CDNURL = "http://192.168.113.129:10085/policy/"
+//const CDNURL = "http://192.168.113.129:10085/policy/"
+
+var (
+	CDNURL = *config.String("apps.domain", "", "apps domain")
+)
 
 func scrollToBottom(repeat int, delay time.Duration) chromedp.Tasks {
 	var tasks chromedp.Tasks
