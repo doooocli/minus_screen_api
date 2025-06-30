@@ -28,3 +28,12 @@ type ModuleStatistics struct {
 	ClickNum int    `json:"click_num"` //点击次数
 	ReqNum   int    `json:"req_num"`   //请求次数
 }
+
+type AppBehaviorReport struct {
+	Id          int64  `json:"id"`
+	DataTime    int64  `json:"data_time"`    //日期时间  yyyy-mm-dd 00:00:00 时间戳
+	PackageName string `json:"package_name"` //包名
+	AppType     int    `json:"app_type"`     //应用类型：0-原生  1-小程序
+	Behavior    int    `json:"behavior"`     //行为类型：1-安装 ， 0-卸载
+	CreatedAt   int64  `json:"created_at" field:"created_at"`
+}

@@ -37,3 +37,23 @@ func ModuleReport(info *ReportApiBaseData) {
 		log.Err("ModuleReportErr", err, addSql)
 	}
 }
+
+// 应用或小程序的安装卸载统计
+
+func AppBehaviorReport(info *ReportApiBaseData) {
+
+	var (
+		now = time.Now()
+	)
+
+	data := com.ReqArgs{}
+	_ = json.Unmarshal([]byte(info.Data), &data)
+	createdAt := info.Time
+	dataTime := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.Local).Unix()
+
+	addSql := "INSERT INTO `app_behavior_report`(`data_time`,`package_name`,`app_type`,`behavior`,`created_at`)VALUES(?,?,?,?,?)"
+
+	if _, err := db.DB().Exec(addSql, dataTime, data["package_name"], data["app_type"], data["behavior"], createdAt); err != nil {
+		log.Err("AppBehaviorReportErr", err, addSql)
+	}
+}

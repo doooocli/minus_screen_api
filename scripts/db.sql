@@ -31,9 +31,9 @@ CREATE TABLE `user_module_report`
 (
     `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增ID',
     `data_time`  bigint(20) NOT NULL,
-    `device_id`  varchar(64) NOT NULL comment '设备ID',
+    `device_id`  varchar(128) NOT NULL comment '设备ID',
     `module_id`  int(11) NOT NULL COMMENT '模块ID',
-    `app_id`     varchar(64) NOT NULL COMMENT '应用ID，点击哪个应用、小程序的id',
+    `app_id`     varchar(64)  NOT NULL COMMENT '应用ID，点击哪个应用、小程序的id',
     `click_num`  int(11) NOT NULL DEFAULT 0 COMMENT '点击数',
     `req_num`    int(11) NOT NULL DEFAULT 0 COMMENT '请求数',
     `created_at` int(11) NOT NULL DEFAULT '0',
@@ -41,3 +41,16 @@ CREATE TABLE `user_module_report`
     UNIQUE KEY `module_device_idx`(`data_time`,`device_id`,`module_id`,`app_id`),
     KEY          `device_module_idx`(`device_id`,`module_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户使用模块统计';
+
+DROP TABLE IF EXISTS `app_behavior_report`;
+CREATE TABLE `app_behavior_report`
+(
+    `id`           bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增ID',
+    `data_time`    bigint(20) NOT NULL,
+    `package_name` varchar(64) NOT NULL comment '包名',
+    `app_type`     tinyint(2) NOT NULL COMMENT '应用类型：0-原生  1-小程序',
+    `behavior`     tinyint(2) NOT NULL DEFAULT 0 COMMENT '行为类型：1-安装 ， 0-卸载',
+    `created_at`   int(11) NOT NULL DEFAULT '0',
+    PRIMARY KEY (`id`),
+    KEY            `device_module_idx`(`data_time`,`package_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='应用或小程序的安装卸载统计';
