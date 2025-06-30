@@ -80,12 +80,12 @@ msg: "APINotFound": "API方法有误",
 | sys_version      | body | string | 否   | (event=DeviceReport时带上) 系统版本                                                                                     |
 | base_sys_version | body | string | 否   | (event=DeviceReport时带上) 基础系统版本                                                                                   |
 | dev_screen_size  | body | string | 否   | (event=DeviceReport时带上) 屏幕尺寸                                                                                     |
-| user_region      | body | string | 否   | (event=DeviceReport时带上) 用户国家地区                                                                                   |
+| user_region      | body | string | 否   | (event=DeviceReport时带上) 用户国家地区json，例如：{"country":"中国","province":"广东省","city":"深圳市","area":"宝安区"}  |
 | eid              | body | string | 否   | (event=PerformanceReport时带上) 报错信息的唯一标识                                                                           |
 | data_time        | body | int    | 否   | (event=PerformanceReport时必带) 报错时间                                                                                |
 | err_type         | body | string | 否   | (event=PerformanceReport时必带) 错误类型                                                                                |
 | err_info         | body | string | 否   | (event=PerformanceReport时必带) 错误信息                                                                                |
-| behavior         | body | int    | 否   | (event=AppBehaviorReport时必带) 行为类型：1-安装 ， 0-卸载                                                                   |
+| behavior         | body | int    | 否   | (event=AppBehaviorReport时必带) 行为类型：1-安装 ， 0-卸载                                                                    |
 
 | event 事件可选值       | 说明|
 |-------------------|---|
