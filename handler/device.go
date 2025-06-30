@@ -21,14 +21,21 @@ func DeviceReport(t *ReportApiBaseData) {
 		log.Err(err)
 	}
 
-	data.Set("dev_id", item.DeviceId)
+	data.Set("dev_id", t.DeviceId)
+	data.Set("rep_time", strconv.FormatInt(t.Time, 10))
 	data.Set("dev_brand", item.DeviceBrand)
 	data.Set("dev_model", item.DeviceModel)
 	data.Set("sys_version", item.SysVersion)
 	data.Set("base_sys_version", item.BaseSysVersion)
 	data.Set("dev_screen_size", item.DevScreenSize)
 	data.Set("user_region", item.UserRegion)
-	data.Set("rep_time", strconv.FormatInt(t.Time, 10))
+	data.Set("uuid", item.Uuid)
+	data.Set("google_adid", item.GoogleAdid)
+	data.Set("app_version_code", item.AppVersionCode)
+	data.Set("app_version_name", item.AppVersionName)
+	data.Set("package_name", item.PackageName)
+	data.Set("ch", item.Ch)
+	data.Set("zch", item.ZCh)
 
 	parseData := formatStruct.ParseStructFields(&model.DeviceInfo{}, "id")
 	sql, values := parseData.FormatAddSql("report_devices", data)
