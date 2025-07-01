@@ -129,13 +129,15 @@ msg: "APINotFound": "API方法有误",
 | base_sys_version | body | string | 否   | 基础系统版本     |
 | dev_screen_size  | body | string | 否   | 屏幕尺寸       |
 | user_region      | body | string | 否   | 用户地区json，例如：{"country":"中国","province":"广东省","city":"深圳市","area":"宝安区"}     |
+| dev_cpu  | body | string | 否   | 设备CPU信息       |
+| dev_mem  | body | string | 否   | 设备内存信息       |
+
 
 - PerformanceReport事件参数（系统性能 & 稳定性统计）
 
 | 名称       | 位置 | 类型 | 必选 | 说明     |
 | ---------- | ---- | ---- | ---- | -------- |
-| eid   | body | string  | 是   | 报错信息的唯一标识 |
-| data_time | body | int  | 是   | 报错时间 |
+| err_class   | body | string  | 是   | 报错类名 |
 | err_type   | body | string  | 是   | 错误类型 |
 | err_info   | body | string  | 是   | 错误信息 |
 
