@@ -77,8 +77,8 @@ msg: "APINotFound": "API方法有误",
 | app_version_code | body | string | 否   | (event=DeviceReport时带上) app版本code                                                                                |
 | dev_brand        | body | string | 否   | (event=DeviceReport时带上) 设备品牌                                                                                     |
 | dev_model        | body | string | 否   | (event=DeviceReport时带上) 设备型号                                                                                     |
-| sys_version      | body | string | 否   | (event=DeviceReport时带上) 系统版本                                                                                     |
-| base_sys_version | body | string | 否   | (event=DeviceReport时带上) 基础系统版本                                                                                   |
+| sys_version      | body | string | 否   | (event=DeviceReport时带上) 系统版本，例如：EMUI，HarmonyOS，MIUI                                                                                       |
+| base_sys_version | body | string | 否   | (event=DeviceReport时带上) 基础系统版本，例如：android10                                                                                   |
 | dev_screen_size  | body | string | 否   | (event=DeviceReport时带上) 屏幕尺寸                                                                                     |
 | user_region      | body | string | 否   | (event=DeviceReport时带上) 用户国家地区json，例如：{"country":"中国","province":"广东省","city":"深圳市","area":"宝安区"}  |
 | eid              | body | string | 否   | (event=PerformanceReport时带上) 报错信息的唯一标识                                                                           |
