@@ -114,21 +114,21 @@ msg: "APINotFound": "API方法有误",
 
 - DeviceReport事件参数 （机型与设备分布统计，负一屏首次打开上报，只需上报一次即可）
 
-| 名称               | 位置 | 类型 | 必选  | 说明         |
-|------------------| ---- | ---- |-----|------------|
-| uuid             | body | string | 是   | uuid       |
-| google_adid      | body | string | 是   | GoogleAdId |
-| ch               | body | string | 否   | 渠道         |
-| zch              | body | string | 否   | 子渠道        |
-| package_name     | body | string | 否   | 包名         |
-| app_version_name | body | string | 否   | app版本号     |
-| app_version_code | body | string | 否   | app版本code  |
-| dev_brand        | body | string | 否   | 设备品牌       |
-| dev_model        | body | string | 否   | 设备型号       |
-| sys_version      | body | string | 否   | 系统版本       |
-| base_sys_version | body | string | 否   | 基础系统版本     |
-| dev_screen_size  | body | string | 否   | 屏幕尺寸       |
-| user_region      | body | string | 否   | 用户地区json，例如：{"country":"中国","province":"广东省","city":"深圳市","area":"宝安区"}     |
+| 名称               | 位置 | 类型 | 必选  | 说明                                                                      |
+|------------------| ---- | ---- |-----|-------------------------------------------------------------------------|
+| uuid             | body | string | 是   | uuid                                                                    |
+| google_adid      | body | string | 是   | GoogleAdId                                                              |
+| ch               | body | string | 否   | 渠道                                                                      |
+| zch              | body | string | 否   | 子渠道                                                                     |
+| package_name     | body | string | 否   | 包名                                                                      |
+| app_version_name | body | string | 否   | app版本号                                                                  |
+| app_version_code | body | string | 否   | app版本code                                                               |
+| dev_brand        | body | string | 否   | 设备品牌                                                                    |
+| dev_model        | body | string | 否   | 设备型号                                                                    |
+| sys_version      | body | string | 否   | 系统版本，例如：EMUI，HarmonyOS，MIUI                                                 |
+| base_sys_version | body | string | 否   | 基础系统版本                                                                  |
+| dev_screen_size  | body | string | 否   | 屏幕尺寸                                                                    |
+| user_region      | body | string | 否   | 用户地区json，例如：{"country":"中国","province":"广东省","city":"深圳市","area":"宝安区"} |
 
 - PerformanceReport事件参数（系统性能 & 稳定性统计）
 
