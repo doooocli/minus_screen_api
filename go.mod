@@ -1,6 +1,6 @@
 module minus_screen_report
 
-go 1.24.3
+go 1.24.0
 
 require (
 	github.com/go-sql-driver/mysql v1.9.3
