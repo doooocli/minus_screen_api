@@ -15,9 +15,11 @@ func DeviceReport(t *ReportApiBaseData) {
 	//fmt.Println("Hello!")
 	item := model.DeviceInfo{}
 	data := url.Values{}
-	err := json.Unmarshal([]byte(t.Data), &item)
-	//err := json.Unmarshal([]byte(t.Data), &data)
-	if err != nil {
+	if err := json.Unmarshal([]byte(t.Data), &item); err != nil {
+		log.Err(err)
+	}
+
+	if err := json.Unmarshal([]byte(item.UserRegion), &item); err != nil {
 		log.Err(err)
 	}
 
@@ -29,7 +31,11 @@ func DeviceReport(t *ReportApiBaseData) {
 	data.Set("android_sys_version", item.AndroidSysVersion)
 	data.Set("sdk_version", item.SDKVersion)
 	data.Set("dev_screen_size", item.DevScreenSize)
-	data.Set("user_region", item.UserRegion)
+	//data.Set("user_region", item.UserRegion)
+	data.Set("user_country", item.UserCountry)
+	data.Set("user_province", item.UserProvince)
+	data.Set("user_city", item.UserCity)
+	data.Set("user_area", item.UserArea)
 	data.Set("uuid", item.Uuid)
 	data.Set("google_adid", item.GoogleAdid)
 	data.Set("app_version_code", item.AppVersionCode)
@@ -43,8 +49,7 @@ func DeviceReport(t *ReportApiBaseData) {
 	parseData := formatStruct.ParseStructFields(&model.DeviceInfo{}, "id")
 	sql, values := parseData.FormatAddSql("report_devices", data)
 	//println(sql)
-	_, err = db.DB().Exec(sql, values...)
-	if err != nil {
+	if _, err := db.DB().Exec(sql, values...); err != nil {
 		log.Err(err)
 	}
 	//fmt.Println(data)
