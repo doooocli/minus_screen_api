@@ -19,12 +19,11 @@ func PerformanceReport(t *ReportApiBaseData) {
     if err != nil {
         log.Err(err)
     }
-
+    data.Set("dev_id", t.DeviceId)
+    data.Set("rep_time", strconv.FormatInt(t.Time, 10))
     data.Set("err_class", item.ErrClass)
-    data.Set("dev_id", item.DeviceId)
     data.Set("err_type", item.ErrType)
     data.Set("err_info", item.ErrInfo)
-    data.Set("rep_time", strconv.FormatInt(t.Time, 10))
 
     parseData := formatStruct.ParseStructFields(&model.ErrInfo{}, "id")
     sql, values := parseData.FormatAddSql("report_client_error", data)
