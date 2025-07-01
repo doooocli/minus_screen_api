@@ -2,10 +2,10 @@ package handler
 
 import (
 	"go.manyji.com/lib/encoding/json"
-	"go.manyji.com/lib/log"
 	"minus_screen_report/internal/db"
 	"minus_screen_report/internal/model"
 	"minus_screen_report/pkg/lib/formatStruct"
+	"minus_screen_report/pkg/lib/log"
 	"net/url"
 	"strconv"
 )
@@ -13,7 +13,7 @@ import (
 // 机型与设备分布统计
 func DeviceReport(t *ReportApiBaseData) {
 	//fmt.Println("Hello!")
-	item := model.DeviceInfoClient{}
+	item := model.DeviceInfo{}
 	data := url.Values{}
 	err := json.Unmarshal([]byte(t.Data), &item)
 	//err := json.Unmarshal([]byte(t.Data), &data)
@@ -36,6 +36,8 @@ func DeviceReport(t *ReportApiBaseData) {
 	data.Set("package_name", item.PackageName)
 	data.Set("ch", item.Ch)
 	data.Set("zch", item.ZCh)
+	data.Set("dev_cpu", item.DeviceCpuInfo)
+	data.Set("dev_mem", item.DeviceMemInfo)
 
 	parseData := formatStruct.ParseStructFields(&model.DeviceInfo{}, "id")
 	sql, values := parseData.FormatAddSql("report_devices", data)

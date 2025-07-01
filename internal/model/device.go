@@ -15,6 +15,8 @@ type DeviceInfoClient struct {
 	PackageName    string `json:"package_name"`     //包名
 	Ch             string `json:"ch"`               //渠道
 	ZCh            string `json:"zch"`              //子渠道
+	DeviceCpuInfo  string `json:"device_cpu_info"`  // 设备CPU信息
+	DeviceMemInfo  string `json:"device_mem_info"`  // 设备内存信息
 }
 
 type DeviceInfo struct {
@@ -28,28 +30,21 @@ type DeviceInfo struct {
 	BaseSysVersion string `json:"base_sys_version" field:"base_sys_version"` //基础系统版本
 	DevScreenSize  string `json:"dev_screen_size" field:"dev_screen_size"`   //屏幕尺寸
 	UserRegion     string `json:"user_region" field:"user_region"`           //用户地区
-	RepTime        string `json:"rep_time" field:"rep_time"`                 //上报时间
+	RepTime        string `json:"-" field:"rep_time"`                        //上报时间
 	AppVersionCode string `json:"app_version_code" field:"app_version_code"`
 	AppVersionName string `json:"app_version_name" field:"app_version_name"`
 	PackageName    string `json:"package_name" field:"package_name"`
 	Ch             string `json:"ch" filed:"ch"`
 	ZCh            string `json:"zch" field:"zch"`
-}
-
-type ErrInfoClient struct {
-	EId      string `json:"eid"`
-	DeviceId string `json:"device_id"`
-	DataTime string `json:"data_time"` //报错日期时间  yyyy-mm-dd 00:00:00 时间戳
-	ErrType  string `json:"err_type"`  //错误类型
-	ErrInfo  string `json:"err_info"`
+	DeviceCpuInfo  string `json:"device_cpu_info" field:"dev_cpu"` // 设备CPU信息
+	DeviceMemInfo  string `json:"device_mem_info" field:"dev_mem"` // 设备内存信息
 }
 
 type ErrInfo struct {
 	Id       int64  `json:"id" field:"id"`
-	EId      string `json:"eid" field:"eid"`
+	ErrClass string `json:"err_class" field:"err_class"` //报错类名
 	DeviceId string `json:"device_id" field:"dev_id"`
 	RepTime  string `json:"rep_time" field:"rep_time"` //上报时间 ，日期时间  yyyy-mm-dd 00:00:00 时间戳
-	DataTime string `json:"data_time" field:"data_time"`
 	ErrType  string `json:"err_type" field:"err_type"` //错误类型
 	ErrInfo  string `json:"err_info" field:"err_info"`
 }
