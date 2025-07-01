@@ -48,8 +48,8 @@ CREATE TABLE `app_behavior_report`
     `id`           bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增ID',
     `data_time`    bigint(20) NOT NULL,
     `package_name` varchar(64) NOT NULL comment '包名',
-    `app_type`     tinyint(2) NOT NULL COMMENT '应用类型：0-原生  1-小程序',
-    `behavior`     tinyint(2) NOT NULL DEFAULT 0 COMMENT '行为类型：1-安装 ， 0-卸载',
+    `app_type`     tinyint(2) NULL COMMENT '应用类型：0-原生  1-小程序',
+    `behavior`     tinyint(2) NULL COMMENT '行为类型：1-安装 ， 0-卸载',
     `created_at`   int(11) NOT NULL DEFAULT '0',
     PRIMARY KEY (`id`),
     KEY            `device_module_idx`(`data_time`,`package_name`)
