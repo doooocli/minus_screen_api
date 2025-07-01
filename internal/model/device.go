@@ -20,24 +20,25 @@ type DeviceInfoClient struct {
 }
 
 type DeviceInfo struct {
-	Id             int64  `json:"id" field:"id"`
-	Uuid           string `json:"uuid" field:"uuid"`
-	GoogleAdid     string `json:"google_adid" field:"google_adid"`
-	DeviceId       string `json:"device_id" field:"dev_id"`
-	DeviceBrand    string `json:"dev_brand" field:"dev_brand"`               //品牌
-	DeviceModel    string `json:"dev_model" field:"dev_model"`               //设备型号
-	SysVersion     string `json:"sys_version" field:"sys_version"`           //系统版本
-	BaseSysVersion string `json:"base_sys_version" field:"base_sys_version"` //基础系统版本
-	DevScreenSize  string `json:"dev_screen_size" field:"dev_screen_size"`   //屏幕尺寸
-	UserRegion     string `json:"user_region" field:"user_region"`           //用户地区
-	RepTime        string `json:"-" field:"rep_time"`                        //上报时间
-	AppVersionCode string `json:"app_version_code" field:"app_version_code"`
-	AppVersionName string `json:"app_version_name" field:"app_version_name"`
-	PackageName    string `json:"package_name" field:"package_name"`
-	Ch             string `json:"ch" filed:"ch"`
-	ZCh            string `json:"zch" field:"zch"`
-	DeviceCpuInfo  string `json:"device_cpu_info" field:"dev_cpu"` // 设备CPU信息
-	DeviceMemInfo  string `json:"device_mem_info" field:"dev_mem"` // 设备内存信息
+	Id                int64  `json:"id" field:"id"`
+	Uuid              string `json:"uuid" field:"uuid"`
+	GoogleAdid        string `json:"google_adid" field:"google_adid"`
+	DeviceId          string `json:"device_id" field:"dev_id"`
+	DeviceBrand       string `json:"dev_brand" field:"dev_brand"`                     //品牌
+	DeviceModel       string `json:"dev_model" field:"dev_model"`                     //设备型号
+	SysVersion        string `json:"sys_version" field:"sys_version"`                 //系统版本
+	AndroidSysVersion string `json:"android_sys_version" field:"android_sys_version"` //Android系统版本
+	SDKVersion        string `json:"sdk_version" field:"sdk_version"`                 //SDK版本
+	DevScreenSize     string `json:"dev_screen_size" field:"dev_screen_size"`         //屏幕尺寸
+	UserRegion        string `json:"user_region" field:"user_region"`                 //用户地区
+	RepTime           string `json:"-" field:"rep_time"`                              //上报时间
+	AppVersionCode    string `json:"app_version_code" field:"app_version_code"`
+	AppVersionName    string `json:"app_version_name" field:"app_version_name"`
+	PackageName       string `json:"package_name" field:"package_name"`
+	Ch                string `json:"ch" filed:"ch"`
+	ZCh               string `json:"zch" field:"zch"`
+	DeviceCpuInfo     string `json:"device_cpu_info" field:"dev_cpu"` // 设备CPU信息
+	DeviceMemInfo     string `json:"device_mem_info" field:"dev_mem"` // 设备内存信息
 }
 
 type ErrInfo struct {
