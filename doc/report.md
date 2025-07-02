@@ -142,7 +142,7 @@ msg: "APINotFound": "API方法有误",
 | err_time   | body | int  | 是   | 报错时间 |
 | err_class   | body | string  | 是   | 报错类名 |
 | err_method   | body | string  | 是   | 报错方法名 |
-| err_line   | body | string  | 是   | 报错行 |
+| err_line   | body | int  | 是   | 报错行 |
 | err_type   | body | string  | 是   | 错误类型 |
 | err_info   | body | string  | 是   | 错误信息 |
 
