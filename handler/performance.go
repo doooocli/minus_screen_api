@@ -13,7 +13,7 @@ import (
 // 系统性能 & 稳定性统计
 
 func PerformanceReport(t *ReportApiBaseData) {
-	item := model.ErrInfo{}
+	item := model.ErrData{}
 	data := url.Values{}
 	err := json.Unmarshal([]byte(t.Data), &item)
 	if err != nil {
@@ -21,7 +21,10 @@ func PerformanceReport(t *ReportApiBaseData) {
 	}
 	data.Set("dev_id", t.DeviceId)
 	data.Set("rep_time", strconv.FormatInt(t.Time, 10))
+	data.Set("err_time", item.ErrTime)
 	data.Set("err_class", item.ErrClass)
+	data.Set("err_method", item.ErrMethod)
+	data.Set("err_function", item.ErrFun)
 	data.Set("err_type", item.ErrType)
 	data.Set("err_info", item.ErrInfo)
 
