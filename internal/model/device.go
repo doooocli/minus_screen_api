@@ -45,23 +45,14 @@ type DeviceInfo struct {
 	DeviceMemInfo     string `json:"device_mem_info" field:"dev_mem"` // 设备内存信息
 }
 
-type ErrInfo struct {
+type ErrData struct {
 	Id        int64  `json:"-" field:"id"`
 	DeviceId  string `json:"-" field:"dev_id"`
-	RepTime   int64  `json:"-" field:"rep_time"`                //上报时间 ，日期时间  yyyy-mm-dd 00:00:00 时间戳
-	ErrTime   int64  `json:"err_time" field:"err_time"`         //报错时间
-	ErrClass  string `json:"err_class" field:"err_class"`       //报错类名
-	ErrMethod string `json:"err_method" field:"err_method"`     //报错方法名
-	ErrFun    string `json:"err_function" field:"err_function"` //报错函数名
-	ErrType   string `json:"err_type" field:"err_type"`         //错误类型
-	ErrInfo   string `json:"err_info" field:"err_info"`         //报错信息
-}
-
-type ErrData struct {
-	ErrTime   string `json:"err_time" field:"err_time"`         //报错时间
-	ErrClass  string `json:"err_class" field:"err_class"`       //报错类名
-	ErrMethod string `json:"err_method" field:"err_method"`     //报错方法名
-	ErrFun    string `json:"err_function" field:"err_function"` //报错函数名
-	ErrType   string `json:"err_type" field:"err_type"`         //错误类型
-	ErrInfo   string `json:"err_info" field:"err_info"`         //报错信息
+	RepTime   int64  `json:"-" field:"rep_time"`            //上报时间 ，日期时间  yyyy-mm-dd 00:00:00 时间戳
+	ErrTime   string `json:"err_time" field:"err_time"`     //报错时间
+	ErrClass  string `json:"err_class" field:"err_class"`   //报错类名
+	ErrMethod string `json:"err_method" field:"err_method"` //报错方法名
+	ErrLine   string `json:"err_line" field:"err_line"`     //报错行
+	ErrType   string `json:"err_type" field:"err_type"`     //错误类型
+	ErrInfo   string `json:"err_info" field:"err_info"`     //报错信息
 }
