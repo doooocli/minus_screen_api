@@ -19,6 +19,7 @@ var (
 	LangCacheDataPrefix           = "langCacheData"
 	newsDomain                    = *config.String("news.domain", "http://192.168.1.30:10920", "新闻详情页")
 	defaultLang                   = 3
+	defaultLangName               = "en"
 )
 
 // 获取缓存数据
@@ -103,8 +104,17 @@ type Lang struct {
 }
 
 // 获取语言
-func GetLang(lang string) int {
+func GetLang(lang string) (int, string) {
 	lang = strings.ToLower(lang)
+	result := GetLangCache()
+	if val, ok := result[lang]; ok {
+		return val, lang
+	}
+	return defaultLang, defaultLangName
+}
+
+// 获取语言缓存数据
+func GetLangCache() map[string]int {
 	list, _ := db.SysRedis().String(LangCacheDataPrefix).Get().String()
 	result := map[string]int{}
 	if list == "" {
@@ -113,7 +123,7 @@ func GetLang(lang string) int {
 		defer row.Close()
 		if err != nil {
 			log.Err(fmt.Sprintf("GetLang 获取数据失败 %v", err))
-			return defaultLang
+			return result
 		}
 		for row.Next() {
 			info := &Lang{}
@@ -124,7 +134,7 @@ func GetLang(lang string) int {
 			result[info.Short] = info.Id
 		}
 		if len(result) == 0 {
-			return defaultLang
+			return result
 		}
 		_Json, err := libcom.JsonEncode(result)
 		//保存语言缓存
@@ -133,8 +143,5 @@ func GetLang(lang string) int {
 	} else {
 		libcom.JsonDecode(list, &result)
 	}
-	if val, ok := result[lang]; ok {
-		return val
-	}
-	return defaultLang
+	return result
 }
