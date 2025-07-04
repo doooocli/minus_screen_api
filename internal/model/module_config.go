@@ -14,3 +14,11 @@ type ModuleConfig struct {
 	Status    int     `json:"-" field:"-"`           //状态，1-正常 2-禁用
 	CreatedAt int64   `json:"-" field:"-"`
 }
+
+type ModuleLanguage struct {
+	Id        int64  `json:"id" field:"id"`               //编号
+	ModuleId  int64  `json:"module_id" field:"module_id"` //模块ID
+	LangId    int64  `json:"lang_id" field:"lang_id"`     //语言ID
+	Translate string `json:"translate" field:"translate"` //对应的语言翻译
+	CreatedAt int64  `json:"created_at" field:"created_at"`
+}

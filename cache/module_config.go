@@ -1,0 +1,79 @@
+package cache
+
+import (
+	"go.manyji.com/lib/json"
+	"minus_screen_api/internal/db"
+	"minus_screen_api/internal/model"
+)
+
+const (
+	ModuleConfigCachePrefix   = "moduleConfigCache"
+	ModuleLanguageCachePrefix = "moduleLanguageCache"
+	ModuleConfigExpired       = 3600 //1小时
+)
+
+func SetModuleConfigListCache(list []model.ModuleConfig) error {
+	if len(list) > 0 {
+		data, _ := json.Marshal(list)
+
+		if err := db.SysRedis().String(ModuleConfigCachePrefix).Set(string(data)).Error(); err != nil {
+			return err
+		}
+		return db.SysRedis().Key(ModuleConfigCachePrefix).Expire(ModuleConfigExpired).Error()
+	}
+	return nil
+}
+
+func GetModuleConfigListCache() ([]model.ModuleConfig, error) {
+
+	list := []model.ModuleConfig{}
+
+	result, err := db.SysRedis().String(ModuleConfigCachePrefix).Get().String()
+	if err != nil {
+		return nil, err
+	}
+
+	err = json.Unmarshal([]byte(result), &list)
+
+	return list, err
+}
+
+func SetModuleLanguageCache(list []model.ModuleLanguage) error {
+	if len(list) > 0 {
+		data, _ := json.Marshal(list)
+
+		if err := db.SysRedis().String(ModuleLanguageCachePrefix).Set(string(data)).Error(); err != nil {
+			return err
+		}
+		return db.SysRedis().Key(ModuleLanguageCachePrefix).Expire(ModuleConfigExpired).Error()
+	}
+	return nil
+}
+
+func GetModuleLanguageCache() (map[int64]map[int64]string, error) {
+
+	list := []model.ModuleLanguage{}
+
+	result, err := db.SysRedis().String(ModuleLanguageCachePrefix).Get().String()
+	if err != nil {
+		return nil, err
+	}
+
+	if err = json.Unmarshal([]byte(result), &list); err != nil {
+		return nil, err
+	}
+
+	resp := make(map[int64]map[int64]string)
+
+	for _, v := range list {
+		if itemList, ok := resp[v.LangId]; ok {
+			itemList[v.ModuleId] = v.Translate
+		} else {
+			resp[v.LangId] = map[int64]string{
+				v.ModuleId: v.Translate,
+			}
+		}
+	}
+
+	return resp, nil
+}
