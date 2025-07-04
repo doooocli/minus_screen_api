@@ -24,7 +24,7 @@ type WeatherHandler struct {
 func (h *WeatherHandler) GetCityInfo(ctx *server.Context) (interface{}, error) {
 	apiPath := "/geo/v2/city/lookup"
 	var (
-		lang   = "zh"
+		lang   = "en"
 		adm    = ""
 		_range = ""
 		number = "1"
@@ -42,7 +42,7 @@ func (h *WeatherHandler) GetCityInfo(ctx *server.Context) (interface{}, error) {
 		number = ctx.Args.Get("number")
 	}
 	if ctx.Args.Has("lang") && ctx.Args.Get("lang") != "" {
-		lang = ctx.Args.Get("lang")
+		_, lang = cache.GetLang(ctx.Args.Get("lang"))
 	}
 	params := map[string]string{
 		"location": ctx.Args.Get("location"),
@@ -72,7 +72,7 @@ func (h *WeatherHandler) GetCityInfo(ctx *server.Context) (interface{}, error) {
 func (h *WeatherHandler) GetNowWeather(ctx *server.Context) (interface{}, error) {
 	apiPath := "/v7/weather/now"
 	var (
-		lang     = "zh"
+		lang     = "en"
 		unit     = "m"
 		cacheExp = 1800
 	)
@@ -80,7 +80,7 @@ func (h *WeatherHandler) GetNowWeather(ctx *server.Context) (interface{}, error)
 		return nil, errors.New(errorMsg.ParamError)
 	}
 	if ctx.Args.Has("lang") && ctx.Args.Get("lang") != "" {
-		lang = ctx.Args.Get("lang")
+		_, lang = cache.GetLang(ctx.Args.Get("lang"))
 	}
 	if ctx.Args.Has("unit") && ctx.Args.Get("unit") != "" {
 		unit = ctx.Args.Get("unit")
@@ -143,7 +143,7 @@ func (h *WeatherHandler) GetNowWeather(ctx *server.Context) (interface{}, error)
 func (h *WeatherHandler) GetDayWeather(ctx *server.Context) (map[string][]model.DailyData, error) {
 	apiPath := "/v7/weather/"
 	var (
-		lang = "zh"
+		lang = "en"
 		unit = "m"
 		day  = 3
 	)
@@ -151,7 +151,7 @@ func (h *WeatherHandler) GetDayWeather(ctx *server.Context) (map[string][]model.
 		return nil, errors.New(errorMsg.ParamError)
 	}
 	if ctx.Args.Has("lang") && ctx.Args.Get("lang") != "" {
-		lang = ctx.Args.Get("lang")
+		_, lang = cache.GetLang(ctx.Args.Get("lang"))
 	}
 	if ctx.Args.Has("unit") && ctx.Args.Get("unit") != "" {
 		unit = ctx.Args.Get("unit")
@@ -200,7 +200,7 @@ func (h *WeatherHandler) GetDayWeather(ctx *server.Context) (map[string][]model.
 func (h *WeatherHandler) GetHoursWeather(ctx *server.Context) (map[string][]model.HoursData, error) {
 	apiPath := "/v7/weather/"
 	var (
-		lang     = "zh"
+		lang     = "en"
 		unit     = "m"
 		hours    = 24
 		cacheExp = 3600
@@ -209,7 +209,7 @@ func (h *WeatherHandler) GetHoursWeather(ctx *server.Context) (map[string][]mode
 		return nil, errors.New(errorMsg.ParamError)
 	}
 	if ctx.Args.Has("lang") && ctx.Args.Get("lang") != "" {
-		lang = ctx.Args.Get("lang")
+		_, lang = cache.GetLang(ctx.Args.Get("lang"))
 	}
 	if ctx.Args.Has("unit") && ctx.Args.Get("unit") != "" {
 		unit = ctx.Args.Get("unit")

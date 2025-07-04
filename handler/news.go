@@ -40,7 +40,7 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 	if ctx.Args.Has("lang") && ctx.Args.Get("lang") != "" {
 		lang = ctx.Args.Get("lang")
 	}
-	langId := cache.GetLang(lang)
+	langId, _ := cache.GetLang(lang)
 	list, err := cache.GetChoiceNewsCache(module, langId)
 	if err != nil {
 		return nil, errors.New(errorMsg.DataError)
@@ -174,7 +174,7 @@ func (h *NewsHandler) GetNewsCate(ctx *server.Context) (interface{}, error) {
 	if ctx.Args.Has("lang") && ctx.Args.Get("lang") != "" {
 		lang = ctx.Args.Get("lang")
 	}
-	langId := cache.GetLang(lang)
+	langId, _ := cache.GetLang(lang)
 	conds = append(conds, fmt.Sprintf("lang = %d", langId))
 	var (
 		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsSource{}).ColsToString()+
