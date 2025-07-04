@@ -16,24 +16,28 @@ import (
 var (
 	NewsViewCacheDataPrefix       = "newsViewCacheData"
 	NewsChoiceDataCacheDataPrefix = "newsChoiceDataCacheData"
+	LangCacheDataPrefix           = "langCacheData"
 	newsDomain                    = *config.String("news.domain", "http://192.168.1.30:10920", "新闻详情页")
+	defaultLang                   = 3
 )
 
 // 获取缓存数据
-func GetChoiceNewsCache(module int) ([]*model.NewsData, error) {
+func GetChoiceNewsCache(module int, lang int) ([]*model.NewsData, error) {
 	var (
 		cacheNum = 50
 		conds    = []string{
 			"n.status = 2",
 			"n.deleted = 0",
 			"n.module = " + strconv.Itoa(module),
+			"s.lang = " + strconv.Itoa(lang),
 		}
 	)
 	list := []*model.NewsData{}
 	k := NewsChoiceDataCacheDataPrefix
-	isset, _ := db.SysRedis().Hash(k).HExists(strconv.Itoa(module)).Bool()
+	key := fmt.Sprintf("%d-%d", module, lang)
+	isset, _ := db.SysRedis().Hash(k).HExists(key).Bool()
 	if isset {
-		cacheData, _ := db.SysRedis().Hash(k).HGet(strconv.Itoa(module)).String()
+		cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
 		err := libcom.JsonDecode(cacheData, &list)
 		if err != nil {
 			log.Err(fmt.Sprintf("%v ", err))
@@ -71,7 +75,7 @@ func GetChoiceNewsCache(module int) ([]*model.NewsData, error) {
 		return list, nil
 	}
 	_Json, err := libcom.JsonEncode(list)
-	err = db.SysRedis().Hash(k).HSet(strconv.Itoa(module), _Json).Error()
+	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
 	db.SysRedis().Key(k).Expire(1800).Error()
 	if err != nil {
 		log.Err(fmt.Sprintf("GetChoiceNews 缓存数据失败 %v", err))
@@ -91,4 +95,46 @@ func SaveNewsViewCache(id int64) error {
 		Member: id,
 	}
 	return db.SysRedis().Zset(NewsViewCacheDataPrefix).ZIncrBy(item).Error()
+}
+
+type Lang struct {
+	Id    int    `json:"id" field:"id"`
+	Short string `json:"short" field:"short"`
+}
+
+// 获取语言
+func GetLang(lang string) int {
+	lang = strings.ToLower(lang)
+	list, _ := db.SysRedis().String(LangCacheDataPrefix).Get().String()
+	result := map[string]int{}
+	if list == "" {
+		querySQL := "SELECT id,short FROM lang"
+		row, err := db.DB().Query(querySQL)
+		defer row.Close()
+		if err != nil {
+			log.Err(fmt.Sprintf("GetLang 获取数据失败 %v", err))
+			return defaultLang
+		}
+		for row.Next() {
+			info := &Lang{}
+			if err := row.Scan(formatStruct.ParseStructFields(info).GetPtrs()...); err != nil {
+				log.Err(fmt.Sprintf("%+v %+v", querySQL, err))
+				continue
+			}
+			result[info.Short] = info.Id
+		}
+		if len(result) == 0 {
+			return defaultLang
+		}
+		_Json, err := libcom.JsonEncode(result)
+		//保存语言缓存
+		db.SysRedis().String(LangCacheDataPrefix).Set(_Json).Error()
+		db.SysRedis().Key(LangCacheDataPrefix).Expire(7200).Error()
+	} else {
+		libcom.JsonDecode(list, &result)
+	}
+	if val, ok := result[lang]; ok {
+		return val
+	}
+	return defaultLang
 }

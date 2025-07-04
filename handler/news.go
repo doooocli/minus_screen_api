@@ -29,6 +29,7 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 	var (
 		num    = 5
 		module = 1
+		lang   = "en"
 	)
 	if ctx.Args.Has("num") && ctx.Args.Get("num") != "" {
 		num = convert.Atoi(ctx.Args.Get("num"))
@@ -36,7 +37,11 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 	if ctx.Args.Has("module") && ctx.Args.Get("module") != "" {
 		module = convert.Atoi(ctx.Args.Get("module"))
 	}
-	list, err := cache.GetChoiceNewsCache(module)
+	if ctx.Args.Has("lang") && ctx.Args.Get("lang") != "" {
+		lang = ctx.Args.Get("lang")
+	}
+	langId := cache.GetLang(lang)
+	list, err := cache.GetChoiceNewsCache(module, langId)
 	if err != nil {
 		return nil, errors.New(errorMsg.DataError)
 	}
@@ -93,7 +98,7 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 		pageSize = convert.Atoi(ctx.Args.Get("page_size"))
 	}
 	if ctx.Args.Has("source_id") && ctx.Args.Get("source_id") != "" {
-		conds = append(conds, fmt.Sprintf("source_id = %s", ctx.Args.Get("source_id")))
+		conds = append(conds, fmt.Sprintf("n.source_id = %s", ctx.Args.Get("source_id")))
 	}
 	count := 0
 	db.DB().QueryRow(fmt.Sprintf("SELECT COUNT(*) as count FROM `news` as n INNER JOIN `news_source` as s ON n.source_id = s.id AND s.status = 1 WHERE %v", strings.Join(conds, " AND "))).Scan(&count)
@@ -160,11 +165,17 @@ func (h *NewsHandler) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 // 获取资讯分类
 func (h *NewsHandler) GetNewsCate(ctx *server.Context) (interface{}, error) {
 	var (
+		lang  = "en"
 		conds = []string{
 			"status = 1",
 			"deleted = 0",
 		}
 	)
+	if ctx.Args.Has("lang") && ctx.Args.Get("lang") != "" {
+		lang = ctx.Args.Get("lang")
+	}
+	langId := cache.GetLang(lang)
+	conds = append(conds, fmt.Sprintf("lang = %d", langId))
 	var (
 		querySQL = fmt.Sprintf("SELECT "+formatStruct.ParseStructFields(&model.NewsSource{}).ColsToString()+
 			" FROM news_source "+
