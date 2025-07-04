@@ -27,7 +27,7 @@ func (c *ConfigHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 		lang = strings.ToLower(ctx.Args.Get("lang"))
 	}
 
-	langId := cache.GetLang(lang)
+	langId, _ := cache.GetLang(lang)
 
 	listCache, err := cache.GetModuleConfigListCache()
 	if err != nil && errors.Is(err, redis.ErrNil) {
