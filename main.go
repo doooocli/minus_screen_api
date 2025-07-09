@@ -4,7 +4,7 @@ import (
 	"go.manyji.com/lib/app"
 	"go.manyji.com/lib/config"
 	"go.manyji.com/lib/log"
-	_ "go.manyji.com/lib/log/filelog"
+	//_ "go.manyji.com/lib/log/filelog"
 	_ "go.manyji.com/lib/systemd/autostart"
 	"minus_screen_api/api"
 	_ "minus_screen_api/internal/db"

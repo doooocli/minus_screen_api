@@ -134,7 +134,7 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 	//从缓存拿
 	stockInfoCache, err := cache.GetPeriodStockInfoCache(ctx.Args.Get("symbol"), period)
 	if err != nil && !errors.Is(err, redis.ErrNil) {
-		log.Err("GetPeriodStockInfoCache err", err.Error())
+		log.Err("GetPeriodStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
 	}
 
 	if stockInfoCache != nil {
@@ -181,19 +181,19 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 			PriceHint:            stock.Meta.PriceHint,
 		}
 
-		quoteMap = make([]model.StockQuote, len(stock.Timestamp))
+		quoteMap = make([]model.StockQuote, 0, len(stock.Timestamp))
 		for index, v := range stock.Timestamp {
 			if stock.Indicators.Quote[0].Open[index] <= 0 {
 				continue
 			}
-			quoteMap[index] = model.StockQuote{
+			quoteMap = append(quoteMap, model.StockQuote{
 				Timestamp: v,
 				Low:       stock.Indicators.Quote[0].Low[index],
 				High:      stock.Indicators.Quote[0].High[index],
 				Open:      stock.Indicators.Quote[0].Open[index],
 				Close:     stock.Indicators.Quote[0].Close[index],
 				Volume:    stock.Indicators.Quote[0].Volume[index],
-			}
+			})
 		}
 
 		//sort.Slice(quoteMap, func(i, j int) bool {
@@ -231,7 +231,7 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 	return resp, nil
 }
 
-// 某股票当天实时数据
+// 某股票当天或上个交易日实时数据
 func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, error) {
 
 	var (
@@ -250,7 +250,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 
 	infoCache, err := cache.GetRealtimeStockInfoCache(ctx.Args.Get("symbol"))
 	if err != nil {
-		log.Err("GetRealtimeStockInfoCache err", err.Error())
+		log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
 	}
 
 	if infoCache != nil {
@@ -264,7 +264,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 	//实时
 	stock, open, err := h.getFinanceData(ctx, "1m")
 	if err != nil {
-		log.Err("GetFinanceLiveInfo err", err)
+		log.Err("GetFinanceLiveInfo err", err, ctx.Args.String())
 	}
 
 	if stock != nil && len(stock.Timestamp) > 0 {
@@ -552,7 +552,10 @@ func (h *FinanceHandler) getFinanceData(ctx *server.Context, internal string) (*
 	await.Add(2)
 	go func() {
 		defer await.Done()
-		stock, err = reqYfinance(symbol, startDate.Unix(), endDate.Unix()+86400, internal, proxyUrl)
+		stock, err = reqYfinance(symbol,
+			time.Date(startDate.Year(), startDate.Month(), startDate.Day(), 0, 0, 0, 0, time.Local).Unix(),
+			time.Date(endDate.Year(), endDate.Month(), endDate.Day(), 0, 0, 0, 0, time.Local).Unix()+86400,
+			internal, proxyUrl)
 		if err != nil {
 			log.Err("getFinanceData reqYfinance err", start, end, symbol, internal, err)
 		}
