@@ -130,7 +130,7 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 
 	if period == yfinance.RangeOneDay {
 		//1d  实时数据
-		internal = yfinance.IntervalOneMinute
+		return h.GetFinanceLiveInfo(ctx)
 	}
 
 	//从缓存拿
@@ -230,7 +230,7 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 }
 
 // 某股票当天或上个交易日实时数据
-func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, error) {
+func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (map[string]interface{}, error) {
 
 	log.Debug("GetFinanceLiveInfo")
 
@@ -358,7 +358,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 }
 
 // 前一个交易日实时数据
-func (h *FinanceHandler) GetLastFinanceLiveInfo(ctx *server.Context) (interface{}, error) {
+func (h *FinanceHandler) GetLastFinanceLiveInfo(ctx *server.Context) (map[string]interface{}, error) {
 
 	log.Debug("GetLastFinanceLiveInfo")
 
