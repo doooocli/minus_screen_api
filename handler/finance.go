@@ -439,6 +439,18 @@ func (h *FinanceHandler) GetLastFinanceLiveInfo(ctx *server.Context) (interface{
 		yesterdayClose = 0
 	}
 
+	//保存到缓存
+	if len(quoteMap) > 0 {
+		cacheInfo := &model.PeriodStockInfoResp{
+			Meta:           meta,
+			Indicators:     quoteMap,
+			YesterdayClose: yesterdayClose,
+		}
+		if err = cache.SetRealtimeStockInfoCache(ctx.Args.Get("symbol"), cacheInfo); err != nil {
+			log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
+		}
+	}
+
 	resp := map[string]interface{}{
 		"meta":            meta,           //股票元信息
 		"indicators":      quoteMap,       //当天实时数据指标
