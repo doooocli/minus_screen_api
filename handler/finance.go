@@ -108,6 +108,8 @@ func (h *FinanceHandler) GetRecommendTickers(ctx *server.Context) (interface{}, 
 // 指定period 获取某股票数据
 func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string]interface{}, error) {
 
+	log.Debug("GetFinanceInfoByPeriod")
+
 	var (
 		internal       = yfinance.IntervalOneDay
 		period         string
@@ -196,10 +198,6 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 			})
 		}
 
-		//sort.Slice(quoteMap, func(i, j int) bool {
-		//	return quoteMap[i].Timestamp < quoteMap[j].Timestamp
-		//})
-
 	}
 
 	//前一个交易日
@@ -233,6 +231,8 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 
 // 某股票当天或上个交易日实时数据
 func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, error) {
+
+	log.Debug("GetFinanceLiveInfo")
 
 	var (
 		now            = time.Now()
@@ -359,6 +359,8 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 
 // 前一个交易日实时数据
 func (h *FinanceHandler) GetLastFinanceLiveInfo(ctx *server.Context) (interface{}, error) {
+
+	log.Debug("GetLastFinanceLiveInfo")
 
 	var (
 		meta           *model.StockMeta
