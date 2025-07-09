@@ -131,20 +131,18 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 		internal = yfinance.IntervalOneMinute
 	}
 
-	//非实时数据，从缓存拿
-	if period != yfinance.RangeOneDay {
-		stockInfoCache, err := cache.GetPeriodStockInfoCache(ctx.Args.Get("symbol"), period)
-		if err != nil && !errors.Is(err, redis.ErrNil) {
-			log.Err("GetPeriodStockInfoCache err", err.Error())
-		}
+	//从缓存拿
+	stockInfoCache, err := cache.GetPeriodStockInfoCache(ctx.Args.Get("symbol"), period)
+	if err != nil && !errors.Is(err, redis.ErrNil) {
+		log.Err("GetPeriodStockInfoCache err", err.Error())
+	}
 
-		if stockInfoCache != nil {
-			return map[string]interface{}{
-				"meta":            stockInfoCache.Meta,           //股票元信息
-				"indicators":      stockInfoCache.Indicators,     //数据指标
-				"yesterday_close": stockInfoCache.YesterdayClose, //前一天收盘价
-			}, nil
-		}
+	if stockInfoCache != nil {
+		return map[string]interface{}{
+			"meta":            stockInfoCache.Meta,           //股票元信息
+			"indicators":      stockInfoCache.Indicators,     //数据指标
+			"yesterday_close": stockInfoCache.YesterdayClose, //前一天收盘价
+		}, nil
 	}
 
 	start, end := getRangeDate(period)
@@ -212,8 +210,8 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 		}
 	}
 
-	//非实时数据，保存缓存
-	if period != yfinance.RangeOneDay {
+	//保存到缓存
+	if len(quoteMap) > 0 {
 		cacheInfo := &model.PeriodStockInfoResp{
 			Meta:           meta,
 			Indicators:     quoteMap,
@@ -245,6 +243,23 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 	dateTime := now.Format("2006-01-02")
 	ctx.Args.Add("start", dateTime)
 	ctx.Args.Add("end", dateTime)
+
+	if !ctx.Args.Has("symbol") || ctx.Args.Get("symbol") == "" {
+		return nil, errors.New(errorMsg.ParamError)
+	}
+
+	infoCache, err := cache.GetRealtimeStockInfoCache(ctx.Args.Get("symbol"))
+	if err != nil {
+		log.Err("GetRealtimeStockInfoCache err", err.Error())
+	}
+
+	if infoCache != nil {
+		return map[string]interface{}{
+			"meta":            infoCache.Meta,           //股票元信息
+			"indicators":      infoCache.Indicators,     //数据指标
+			"yesterday_close": infoCache.YesterdayClose, //前一天收盘价
+		}, nil
+	}
 
 	//实时
 	stock, open, err := h.getFinanceData(ctx, "1m")
@@ -319,6 +334,18 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (interface{}, e
 		}
 	} else {
 		yesterdayClose = 0
+	}
+
+	//保存到缓存
+	if len(quoteMap) > 0 {
+		cacheInfo := &model.PeriodStockInfoResp{
+			Meta:           meta,
+			Indicators:     quoteMap,
+			YesterdayClose: yesterdayClose,
+		}
+		if err = cache.SetRealtimeStockInfoCache(ctx.Args.Get("symbol"), cacheInfo); err != nil {
+			log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
+		}
 	}
 
 	resp := map[string]interface{}{
