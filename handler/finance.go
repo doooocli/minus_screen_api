@@ -116,7 +116,11 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 		yesterdayClose float64
 	)
 
-	if !ctx.Args.Has("period") {
+	if !ctx.Args.Has("period") || ctx.Args.Get("period") == "" {
+		return nil, errors.New(errorMsg.ParamError)
+	}
+
+	if !ctx.Args.Has("symbol") || ctx.Args.Get("symbol") == "" {
 		return nil, errors.New(errorMsg.ParamError)
 	}
 
@@ -125,6 +129,22 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 	if period == yfinance.RangeOneDay {
 		//1d  实时数据
 		internal = yfinance.IntervalOneMinute
+	}
+
+	//非实时数据，从缓存拿
+	if period != yfinance.RangeOneDay {
+		stockInfoCache, err := cache.GetPeriodStockInfoCache(ctx.Args.Get("symbol"), period)
+		if err != nil && !errors.Is(err, redis.ErrNil) {
+			log.Err("GetPeriodStockInfoCache err", err.Error())
+		}
+
+		if stockInfoCache != nil {
+			return map[string]interface{}{
+				"meta":            stockInfoCache.Meta,           //股票元信息
+				"indicators":      stockInfoCache.Indicators,     //数据指标
+				"yesterday_close": stockInfoCache.YesterdayClose, //前一天收盘价
+			}, nil
+		}
 	}
 
 	start, end := getRangeDate(period)
@@ -189,6 +209,18 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 	if pre != nil {
 		if info := pre["indicators"].([]model.StockQuote); len(info) > 1 {
 			yesterdayClose = info[1].Close
+		}
+	}
+
+	//非实时数据，保存缓存
+	if period != yfinance.RangeOneDay {
+		cacheInfo := &model.PeriodStockInfoResp{
+			Meta:           meta,
+			Indicators:     quoteMap,
+			YesterdayClose: yesterdayClose,
+		}
+		if err = cache.SetPeriodStockInfoCache(ctx.Args.Get("symbol"), period, cacheInfo); err != nil {
+			log.Err("SetPeriodStockInfoCache err", err.Error(), ctx.Args.Get("symbol"), period)
 		}
 	}
 
@@ -455,7 +487,7 @@ func (h *FinanceHandler) SearchFinance(ctx *server.Context) (interface{}, error)
 		}
 	}
 
-	return list, err
+	return list, nil
 }
 
 func (h *FinanceHandler) getFinanceData(ctx *server.Context, internal string) (*yfinance.Stock, float64, error) {

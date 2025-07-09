@@ -7,8 +7,9 @@ import (
 )
 
 const (
-	StockListCachePrefix = "stockListCache"
-	StockListExpired     = 1800 //半小时
+	StockListCachePrefix       = "stockListCache"
+	PeriodStockInfoCachePrefix = "periodStockInfoCachePrefix" //某时段股票缓存
+	StockListExpired           = 3600                         //1小时
 )
 
 func SetRecommendTickersCache(list []model.RecommendSymbol) error {
@@ -34,4 +35,27 @@ func GetRecommendTickersCache() ([]model.RecommendSymbol, error) {
 	err = json.Unmarshal([]byte(result), &list)
 
 	return list, err
+}
+
+func SetPeriodStockInfoCache(stock, period string, info *model.PeriodStockInfoResp) error {
+	data, _ := json.Marshal(info)
+	key := db.SysRedis().K(PeriodStockInfoCachePrefix, stock, period)
+	if err := db.SysRedis().String(key).Set(string(data)).Error(); err != nil {
+		return err
+	}
+	return db.SysRedis().Key(key).Expire(StockListExpired).Error()
+}
+
+func GetPeriodStockInfoCache(stock, period string) (*model.PeriodStockInfoResp, error) {
+	key := db.SysRedis().K(PeriodStockInfoCachePrefix, stock, period)
+	info, err := db.SysRedis().String(key).Get().String()
+	if err != nil {
+		return nil, err
+	}
+	data := &model.PeriodStockInfoResp{}
+	if err = json.Unmarshal([]byte(info), data); err != nil {
+		return nil, err
+	}
+
+	return data, nil
 }

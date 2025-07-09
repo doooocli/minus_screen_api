@@ -117,7 +117,7 @@ func handleHttp(w http.ResponseWriter, r *http.Request) {
 			ret = context.MakeErrResult("DeviceIdNotFound")
 		}
 	}
-	log.Debug("req <=", context.Uid, api, ret)
+	//log.Debug("req <=", context.Uid, api, ret)
 	b := []byte(ret)
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	if len(b) > *fGzipThreshold && *fGzipLevel != gzip.NoCompression && strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {

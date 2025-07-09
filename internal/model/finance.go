@@ -44,3 +44,9 @@ type StockQuote struct {
 	Close     float64 `json:"close"`
 	Adjclose  float64 `json:"adjclose"`
 }
+
+type PeriodStockInfoResp struct {
+	Meta           *StockMeta   `json:"meta"`            //股票元信息
+	Indicators     []StockQuote `json:"indicators"`      //数据指标
+	YesterdayClose float64      `json:"yesterday_close"` //前一天收盘价
+}

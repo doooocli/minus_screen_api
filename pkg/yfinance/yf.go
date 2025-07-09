@@ -2,7 +2,11 @@ package yfinance
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"go.manyji.com/lib/log"
+	"io"
+	"minus_screen_api/pkg/errorMsg"
 	"net/http"
 	"net/url"
 )
@@ -28,7 +32,8 @@ func GetStock(symbol string, startDate, endDate int64, interval, proxyUrl string
 	defer resp.Body.Close()
 
 	if resp.StatusCode != 200 {
-		return nil, fmt.Errorf("Unexpected StatusCode: %d", resp.StatusCode)
+		info, _ := io.ReadAll(resp.Body)
+		return nil, fmt.Errorf("unexpected StatusCode: %d %v", resp.StatusCode, string(info))
 	}
 
 	var target struct {
@@ -36,8 +41,9 @@ func GetStock(symbol string, startDate, endDate int64, interval, proxyUrl string
 			Result []Stock
 		}
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&target); err != nil {
-		return nil, err
+	if err = json.NewDecoder(resp.Body).Decode(&target); err != nil {
+		log.Err("GetStock NewDecoder", err.Error())
+		return nil, errors.New(errorMsg.ServerInternalError)
 	}
 
 	if len(target.Chart.Result) != 1 {
@@ -163,17 +169,20 @@ func SearchTicker(company, proxyUrl string) (*Search, error) {
 
 	result, err := doRequestV2(searchUrl, proxyUrl, params)
 	if err != nil {
+		log.Err("SearchTicker doRequestV2", err.Error())
 		return nil, err
 	}
 	defer result.Body.Close()
 
 	if result.StatusCode != 200 {
-		return nil, fmt.Errorf("%v Unexpected StatusCode: %d", searchUrl, result.StatusCode)
+		info, _ := io.ReadAll(result.Body)
+		return nil, fmt.Errorf("%v Unexpected StatusCode: %d %v", searchUrl, result.StatusCode, string(info))
 	}
 
 	var target Search
 	if err = json.NewDecoder(result.Body).Decode(&target); err != nil {
-		return nil, err
+		log.Err("SearchTicker NewDecoder", err.Error())
+		return nil, errors.New(errorMsg.ServerInternalError)
 	}
 	return &target, nil
 }
