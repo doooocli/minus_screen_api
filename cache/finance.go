@@ -10,8 +10,8 @@ import (
 const (
 	StockListCachePrefix       = "stockListCache"
 	PeriodStockInfoCachePrefix = "periodStockInfoCachePrefix" //某时段股票缓存
-	StockListExpired           = 3600                         //1小时
-	RealtimeStockExpired       = 60                           //1分钟
+	StockListExpired           = 86400                        //1天
+	RealtimeStockExpired       = 300                          //5分钟
 )
 
 func SetRecommendTickersCache(list []model.RecommendSymbol) error {

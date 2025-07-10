@@ -50,3 +50,10 @@ type PeriodStockInfoResp struct {
 	Indicators     []StockQuote `json:"indicators"`      //数据指标
 	YesterdayClose float64      `json:"yesterday_close"` //前一天收盘价
 }
+
+type StockList struct {
+	Id     int64  `json:"id" field:"id"`
+	Stock  string `json:"stock" field:"stock"`   //股票代码
+	Period string `json:"period" field:"period"` //时段
+	Info   string `json:"info" field:"info"`     //内容
+}

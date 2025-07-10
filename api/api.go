@@ -7,7 +7,7 @@ import (
 )
 
 func RegisterAPI() {
-	server.RegMod(NewModFinanceApi(&handler.FinanceHandler{}))
+	server.RegMod(NewModFinanceApi(handler.NewFinanceHandler()))
 	server.RegMod(NewModNewsApi(&handler.NewsHandler{}))
 	server.RegMod(NewModAppMkApi(&handler.AppMkHandler{}))
 	server.RegMod(NewModWeatherApi(&handler.WeatherHandler{}))

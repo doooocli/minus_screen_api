@@ -5,13 +5,14 @@ import (
 	"fmt"
 	"go.manyji.com/lib/config"
 	"go.manyji.com/lib/formatStruct"
+	"go.manyji.com/lib/json"
 	"go.manyji.com/lib/log"
-	"go.manyji.com/lib/redis"
 	"minus_screen_api/cache"
 	"minus_screen_api/internal/db"
 	"minus_screen_api/internal/model"
 	"minus_screen_api/internal/server"
 	"minus_screen_api/pkg/errorMsg"
+	"minus_screen_api/pkg/xgoroutine"
 	"minus_screen_api/pkg/yfinance"
 	"sync"
 	"time"
@@ -32,6 +33,16 @@ var (
 )
 
 type FinanceHandler struct {
+	pool *xgoroutine.Pool
+}
+
+func NewFinanceHandler() *FinanceHandler {
+	pool := xgoroutine.NewPool(3, 3)
+	pool.Start()
+
+	return &FinanceHandler{
+		pool: pool,
+	}
 }
 
 // 推荐股票列表
@@ -47,7 +58,7 @@ func (h *FinanceHandler) GetRecommendTickers(ctx *server.Context) (interface{}, 
 	//沪深300指数 000300.SS
 
 	tickersCache, err := cache.GetRecommendTickersCache()
-	if err != nil && !errors.Is(err, redis.ErrNil) {
+	if err != nil && err.Error() != "redigo: nil returned" {
 		log.Err("GetRecommendTickersCacheErr", err)
 	}
 
@@ -106,16 +117,15 @@ func (h *FinanceHandler) GetRecommendTickers(ctx *server.Context) (interface{}, 
 }
 
 // 指定period 获取某股票数据
-func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string]interface{}, error) {
+func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (*model.PeriodStockInfoResp, error) {
 
 	log.Debug("GetFinanceInfoByPeriod")
 
 	var (
-		internal       = yfinance.IntervalOneDay
-		period         string
-		meta           *model.StockMeta
-		quoteMap       []model.StockQuote
-		yesterdayClose float64
+		period string
+		err    error
+
+		dataInfo *model.PeriodStockInfoResp
 	)
 
 	if !ctx.Args.Has("period") || ctx.Args.Get("period") == "" {
@@ -128,24 +138,60 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 
 	period = periodRange[ctx.Args.Get("period")]
 
+	//实时数据
 	if period == yfinance.RangeOneDay {
 		//1d  实时数据
 		return h.GetFinanceLiveInfo(ctx)
 	}
 
 	//从缓存拿
-	stockInfoCache, err := cache.GetPeriodStockInfoCache(ctx.Args.Get("symbol"), period)
-	if err != nil && !errors.Is(err, redis.ErrNil) {
+	dataInfo, err = cache.GetPeriodStockInfoCache(ctx.Args.Get("symbol"), period)
+	if err != nil && err.Error() != "redigo: nil returned" {
 		log.Err("GetPeriodStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
 	}
-
-	if stockInfoCache != nil {
-		return map[string]interface{}{
-			"meta":            stockInfoCache.Meta,           //股票元信息
-			"indicators":      stockInfoCache.Indicators,     //数据指标
-			"yesterday_close": stockInfoCache.YesterdayClose, //前一天收盘价
-		}, nil
+	if dataInfo != nil {
+		return dataInfo, nil
 	}
+
+	dataInfo, err = h.getStockDataFromDB(ctx.Args.Get("symbol"), period)
+	if err != nil {
+		log.Err("GetPeriodStockInfoCache getStockDataFromDB err", err.Error(), ctx.Args.Get("symbol"))
+		dataInfo, err = h.doRequestPeriodData(ctx, period)
+		if err != nil {
+			log.Err("GetPeriodStockInfoCache doRequestPeriodData err", err.Error(), ctx.Args.Get("symbol"))
+		}
+		if dataInfo == nil {
+			dataInfo = &model.PeriodStockInfoResp{
+				Meta: &model.StockMeta{
+					Symbol: ctx.Args.Get("symbol"),
+				},
+				Indicators:     []model.StockQuote{},
+				YesterdayClose: 0,
+			}
+		}
+	}
+
+	h.pool.Submit(func() {
+		time.Sleep(time.Second * 3)
+		_, err = h.doRequestPeriodData(ctx, period)
+		if err != nil {
+			log.Err("GetPeriodStockInfoCache doRequestPeriodData err", err.Error(), ctx.Args.Get("symbol"))
+		}
+	})
+
+	return dataInfo, nil
+}
+
+func (h *FinanceHandler) doRequestPeriodData(ctx *server.Context, period string) (*model.PeriodStockInfoResp, error) {
+
+	log.Debug("doRequestPeriodData")
+
+	var (
+		internal       = yfinance.IntervalOneDay
+		meta           *model.StockMeta
+		quoteMap       []model.StockQuote
+		yesterdayClose float64
+	)
 
 	start, end := getRangeDate(period)
 	ctx.Args.Add("start", start)
@@ -208,31 +254,192 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (map[string
 		}
 	}
 
+	respData := &model.PeriodStockInfoResp{
+		Meta:           meta,
+		Indicators:     quoteMap,
+		YesterdayClose: yesterdayClose,
+	}
+
 	//保存到缓存
-	if len(quoteMap) > 0 {
-		cacheInfo := &model.PeriodStockInfoResp{
-			Meta:           meta,
-			Indicators:     quoteMap,
-			YesterdayClose: yesterdayClose,
-		}
-		if err = cache.SetPeriodStockInfoCache(ctx.Args.Get("symbol"), period, cacheInfo); err != nil {
+	if len(respData.Indicators) > 0 {
+		if err = cache.SetPeriodStockInfoCache(ctx.Args.Get("symbol"), period, respData); err != nil {
 			log.Err("SetPeriodStockInfoCache err", err.Error(), ctx.Args.Get("symbol"), period)
 		}
+		go h.saveStockData(respData, period)
 	}
 
-	resp := map[string]interface{}{
-		"meta":            meta,           //股票元信息
-		"indicators":      quoteMap,       //数据指标
-		"yesterday_close": yesterdayClose, //前一天收盘价
-	}
-
-	return resp, nil
+	return respData, nil
 }
 
 // 某股票当天或上个交易日实时数据
-func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (map[string]interface{}, error) {
+func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodStockInfoResp, error) {
 
 	log.Debug("GetFinanceLiveInfo")
+
+	var (
+		now      = time.Now()
+		dataInfo *model.PeriodStockInfoResp
+		err      error
+	)
+	dateTime := now.Format("2006-01-02")
+	ctx.Args.Add("start", dateTime)
+	ctx.Args.Add("end", dateTime)
+
+	if !ctx.Args.Has("symbol") || ctx.Args.Get("symbol") == "" {
+		return nil, errors.New(errorMsg.ParamError)
+	}
+
+	//缓存
+	dataInfo, err = cache.GetRealtimeStockInfoCache(ctx.Args.Get("symbol"))
+	if err != nil && err.Error() != "redigo: nil returned" {
+		log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
+	}
+
+	if dataInfo != nil {
+		return dataInfo, nil
+	}
+
+	//数据库
+	dataInfo, err = h.getStockDataFromDB(ctx.Args.Get("symbol"), yfinance.RangeOneDay)
+	if err != nil {
+		log.Err("GetRealtimeStockInfoCache getStockDataFromDB err", err.Error(), ctx.Args.Get("symbol"))
+		dataInfo = h.doStockLive(ctx)
+		if dataInfo == nil {
+			dataInfo = &model.PeriodStockInfoResp{
+				Meta: &model.StockMeta{
+					Symbol: ctx.Args.Get("symbol"),
+				},
+				Indicators:     []model.StockQuote{},
+				YesterdayClose: 0,
+			}
+		}
+	}
+
+	h.pool.Submit(func() {
+		time.Sleep(time.Second * 2)
+		//请求yfinance API
+		_ = h.doStockLive(ctx)
+	})
+
+	return dataInfo, nil
+}
+
+func (h *FinanceHandler) doStockLive(ctx *server.Context) *model.PeriodStockInfoResp {
+	//请求yfinance API
+	stockLive, err := h.doRequestStockLive(ctx)
+	if err != nil {
+		log.Err("doStockLiveErr", err.Error())
+		return &model.PeriodStockInfoResp{
+			Meta: &model.StockMeta{
+				Symbol: ctx.Args.Get("symbol"),
+			},
+			Indicators:     []model.StockQuote{},
+			YesterdayClose: 0,
+		}
+	}
+
+	//保存到缓存
+	if stockLive != nil && len(stockLive.Indicators) > 0 {
+		if err = cache.SetRealtimeStockInfoCache(ctx.Args.Get("symbol"), stockLive); err != nil {
+			log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
+		}
+
+		go h.saveStockData(stockLive, yfinance.RangeOneDay)
+	}
+
+	return stockLive
+}
+
+// 前一个交易日实时数据
+func (h *FinanceHandler) getLastFinanceLiveInfo(ctx *server.Context) (*model.PeriodStockInfoResp, error) {
+
+	log.Debug("GetLastFinanceLiveInfo")
+
+	var (
+		meta           *model.StockMeta
+		quoteMap       []model.StockQuote
+		yesterdayClose float64
+	)
+
+	//前一个交易日
+	ctx.Args.Add("period", "1M")
+	lastInfo, err := h.GetFinanceInfoByPeriod(ctx)
+	if err != nil {
+		log.Err("GetLastFinanceLiveInfo err", "1d", err)
+	}
+
+	if lastInfo != nil {
+		if len(lastInfo.Indicators) > 0 {
+			total := len(lastInfo.Indicators)
+			yesterdayClose = lastInfo.Indicators[total-2].Close
+
+			lastDay := time.Unix(lastInfo.Indicators[total-1].Timestamp, 0)
+			dateTime := lastDay.Format("2006-01-02")
+			ctx.Args.Add("start", dateTime)
+			ctx.Args.Add("end", dateTime)
+			//实时
+			stock, open, err := h.getFinanceData(ctx, "1m")
+			if err != nil {
+				log.Err("GetLastFinanceLiveInfo err", err)
+			}
+
+			if stock != nil {
+				meta = &model.StockMeta{
+					Currency:             stock.Meta.Currency,
+					Symbol:               stock.Meta.Symbol,
+					ExchangeName:         stock.Meta.ExchangeName,
+					FullExchangeName:     stock.Meta.FullExchangeName,
+					InstrumentType:       stock.Meta.InstrumentType,
+					FirstTradeDate:       stock.Meta.FirstTradeDate,
+					RegularMarketTime:    stock.Meta.RegularMarketTime,
+					RegularMarketPrice:   stock.Meta.RegularMarketPrice,
+					GmtOffset:            stock.Meta.GmtOffset,
+					Timezone:             stock.Meta.Timezone,
+					ExchangeTimezoneName: stock.Meta.ExchangeTimezoneName,
+					FiftyTwoWeekLow:      stock.Meta.FiftyTwoWeekLow,
+					FiftyTwoWeekHigh:     stock.Meta.FiftyTwoWeekHigh,
+					RegularMarketDayHigh: stock.Meta.RegularMarketDayHigh,
+					RegularMarketDayLow:  stock.Meta.RegularMarketDayLow,
+					RegularMarketDayOpen: open,
+					RegularMarketVolume:  stock.Meta.RegularMarketVolume,
+					LongName:             stock.Meta.LongName,
+					ShortName:            stock.Meta.ShortName,
+					ChartPreviousClose:   stock.Meta.ChartPreviousClose,
+					PreviousClose:        stock.Meta.PreviousClose,
+					Scale:                stock.Meta.Scale,
+					PriceHint:            stock.Meta.PriceHint,
+				}
+
+				quoteMap = make([]model.StockQuote, 0, len(stock.Timestamp))
+				for index, v := range stock.Timestamp {
+					if stock.Indicators.Quote[0].Open[index] <= 0 {
+						continue
+					}
+					quoteMap = append(quoteMap, model.StockQuote{
+						Timestamp: v,
+						Low:       stock.Indicators.Quote[0].Low[index],
+						High:      stock.Indicators.Quote[0].High[index],
+						Open:      stock.Indicators.Quote[0].Open[index],
+						Close:     stock.Indicators.Quote[0].Close[index],
+						Volume:    stock.Indicators.Quote[0].Volume[index],
+					})
+				}
+			}
+		}
+	} else {
+		yesterdayClose = 0
+	}
+
+	return &model.PeriodStockInfoResp{
+		Meta:           meta,
+		Indicators:     quoteMap,
+		YesterdayClose: yesterdayClose,
+	}, nil
+}
+
+func (h *FinanceHandler) doRequestStockLive(ctx *server.Context) (*model.PeriodStockInfoResp, error) {
+
+	log.Debug("doRequestStockLive")
 
 	var (
 		now            = time.Now()
@@ -246,19 +453,6 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (map[string]int
 
 	if !ctx.Args.Has("symbol") || ctx.Args.Get("symbol") == "" {
 		return nil, errors.New(errorMsg.ParamError)
-	}
-
-	infoCache, err := cache.GetRealtimeStockInfoCache(ctx.Args.Get("symbol"))
-	if err != nil {
-		log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
-	}
-
-	if infoCache != nil {
-		return map[string]interface{}{
-			"meta":            infoCache.Meta,           //股票元信息
-			"indicators":      infoCache.Indicators,     //数据指标
-			"yesterday_close": infoCache.YesterdayClose, //前一天收盘价
-		}, nil
 	}
 
 	//实时
@@ -309,7 +503,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (map[string]int
 			})
 		}
 	} else {
-		return h.GetLastFinanceLiveInfo(ctx)
+		return h.getLastFinanceLiveInfo(ctx)
 	}
 
 	//前一个交易日
@@ -320,144 +514,25 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (map[string]int
 	}
 
 	if lastInfo != nil {
-		if item, ok := lastInfo["indicators"]; ok {
-			if list := item.([]model.StockQuote); len(list) > 0 {
-				total := len(list)
+		if len(lastInfo.Indicators) > 0 {
+			total := len(lastInfo.Indicators)
 
-				lastDay := time.Unix(list[total-1].Timestamp, 0).Day()
-				if lastDay != now.Day() {
-					yesterdayClose = list[total-1].Close
-				} else {
-					yesterdayClose = list[total-2].Close
-				}
+			lastDay := time.Unix(lastInfo.Indicators[total-1].Timestamp, 0).Day()
+			if lastDay != now.Day() {
+				yesterdayClose = lastInfo.Indicators[total-1].Close
+			} else {
+				yesterdayClose = lastInfo.Indicators[total-2].Close
 			}
 		}
 	} else {
 		yesterdayClose = 0
 	}
 
-	//保存到缓存
-	if len(quoteMap) > 0 {
-		cacheInfo := &model.PeriodStockInfoResp{
-			Meta:           meta,
-			Indicators:     quoteMap,
-			YesterdayClose: yesterdayClose,
-		}
-		if err = cache.SetRealtimeStockInfoCache(ctx.Args.Get("symbol"), cacheInfo); err != nil {
-			log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
-		}
-	}
-
-	resp := map[string]interface{}{
-		"meta":            meta,           //股票元信息
-		"indicators":      quoteMap,       //当天实时数据指标
-		"yesterday_close": yesterdayClose, //前一天收盘价
-	}
-
-	return resp, nil
-}
-
-// 前一个交易日实时数据
-func (h *FinanceHandler) GetLastFinanceLiveInfo(ctx *server.Context) (map[string]interface{}, error) {
-
-	log.Debug("GetLastFinanceLiveInfo")
-
-	var (
-		meta           *model.StockMeta
-		quoteMap       []model.StockQuote
-		yesterdayClose float64
-	)
-
-	//前一个交易日
-	ctx.Args.Add("period", "1M")
-	lastInfo, err := h.GetFinanceInfoByPeriod(ctx)
-	if err != nil {
-		log.Err("GetLastFinanceLiveInfo err", "1d", err)
-	}
-
-	if lastInfo != nil {
-		if item, ok := lastInfo["indicators"]; ok {
-			if list := item.([]model.StockQuote); len(list) > 0 {
-				total := len(list)
-				yesterdayClose = list[total-2].Close
-
-				lastDay := time.Unix(list[total-1].Timestamp, 0)
-				dateTime := lastDay.Format("2006-01-02")
-				ctx.Args.Add("start", dateTime)
-				ctx.Args.Add("end", dateTime)
-				//实时
-				stock, open, err := h.getFinanceData(ctx, "1m")
-				if err != nil {
-					log.Err("GetLastFinanceLiveInfo err", err)
-				}
-
-				if stock != nil {
-					meta = &model.StockMeta{
-						Currency:             stock.Meta.Currency,
-						Symbol:               stock.Meta.Symbol,
-						ExchangeName:         stock.Meta.ExchangeName,
-						FullExchangeName:     stock.Meta.FullExchangeName,
-						InstrumentType:       stock.Meta.InstrumentType,
-						FirstTradeDate:       stock.Meta.FirstTradeDate,
-						RegularMarketTime:    stock.Meta.RegularMarketTime,
-						RegularMarketPrice:   stock.Meta.RegularMarketPrice,
-						GmtOffset:            stock.Meta.GmtOffset,
-						Timezone:             stock.Meta.Timezone,
-						ExchangeTimezoneName: stock.Meta.ExchangeTimezoneName,
-						FiftyTwoWeekLow:      stock.Meta.FiftyTwoWeekLow,
-						FiftyTwoWeekHigh:     stock.Meta.FiftyTwoWeekHigh,
-						RegularMarketDayHigh: stock.Meta.RegularMarketDayHigh,
-						RegularMarketDayLow:  stock.Meta.RegularMarketDayLow,
-						RegularMarketDayOpen: open,
-						RegularMarketVolume:  stock.Meta.RegularMarketVolume,
-						LongName:             stock.Meta.LongName,
-						ShortName:            stock.Meta.ShortName,
-						ChartPreviousClose:   stock.Meta.ChartPreviousClose,
-						PreviousClose:        stock.Meta.PreviousClose,
-						Scale:                stock.Meta.Scale,
-						PriceHint:            stock.Meta.PriceHint,
-					}
-
-					quoteMap = make([]model.StockQuote, 0, len(stock.Timestamp))
-					for index, v := range stock.Timestamp {
-						if stock.Indicators.Quote[0].Open[index] <= 0 {
-							continue
-						}
-						quoteMap = append(quoteMap, model.StockQuote{
-							Timestamp: v,
-							Low:       stock.Indicators.Quote[0].Low[index],
-							High:      stock.Indicators.Quote[0].High[index],
-							Open:      stock.Indicators.Quote[0].Open[index],
-							Close:     stock.Indicators.Quote[0].Close[index],
-							Volume:    stock.Indicators.Quote[0].Volume[index],
-						})
-					}
-				}
-			}
-		}
-	} else {
-		yesterdayClose = 0
-	}
-
-	//保存到缓存
-	if len(quoteMap) > 0 {
-		cacheInfo := &model.PeriodStockInfoResp{
-			Meta:           meta,
-			Indicators:     quoteMap,
-			YesterdayClose: yesterdayClose,
-		}
-		if err = cache.SetRealtimeStockInfoCache(ctx.Args.Get("symbol"), cacheInfo); err != nil {
-			log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
-		}
-	}
-
-	resp := map[string]interface{}{
-		"meta":            meta,           //股票元信息
-		"indicators":      quoteMap,       //当天实时数据指标
-		"yesterday_close": yesterdayClose, //前一天收盘价
-	}
-
-	return resp, nil
+	return &model.PeriodStockInfoResp{
+		Meta:           meta,
+		Indicators:     quoteMap,
+		YesterdayClose: yesterdayClose,
+	}, nil
 }
 
 // 某股票某段日期内某区间的数据 YYYY-MM-DD
@@ -589,6 +664,32 @@ func (h *FinanceHandler) getFinanceData(ctx *server.Context, internal string) (*
 
 	await.Wait()
 	return stock, open, nil
+}
+
+func (h *FinanceHandler) getStockDataFromDB(symbol string, period string) (*model.PeriodStockInfoResp, error) {
+
+	var (
+		info string
+	)
+
+	if err := db.DB().QueryRow("SELECT st.`info` FROM `stock_list` st WHERE st.`stock`=? AND st.`period`=?",
+		symbol, period).Scan(&info); err != nil {
+		return nil, err
+	}
+
+	data := &model.PeriodStockInfoResp{}
+	if err := json.Unmarshal([]byte(info), data); err != nil {
+		return nil, err
+	}
+	return data, nil
+}
+
+func (h *FinanceHandler) saveStockData(data *model.PeriodStockInfoResp, period string) {
+	info, _ := json.Marshal(data)
+	insertSql := "INSERT INTO `stock_list`(`stock`,`period`,`info`)VALUES(?,?,?)"
+	if _, err := db.DB().Exec(insertSql, data.Meta.Symbol, period, string(info)); err != nil {
+		log.Err("saveStockDataErr", err.Error(), period, string(info))
+	}
 }
 
 func reqYfinance(symbol string, start, end int64, internal, proxyUrl string) (*yfinance.Stock, error) {
