@@ -156,10 +156,10 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (*model.Per
 	dataInfo, err = h.getStockDataFromDB(ctx.Args.Get("symbol"), period)
 	if err != nil {
 		log.Err("GetPeriodStockInfoCache getStockDataFromDB err", err.Error(), ctx.Args.Get("symbol"))
-		//dataInfo, err = h.doRequestPeriodData(ctx, period)
-		//if err != nil {
-		//	log.Err("GetPeriodStockInfoCache doRequestPeriodData err", err.Error(), ctx.Args.Get("symbol"))
-		//}
+		dataInfo, err = h.doRequestPeriodData(ctx, period)
+		if err != nil {
+			log.Err("GetPeriodStockInfoCache doRequestPeriodData err", err.Error(), ctx.Args.Get("symbol"))
+		}
 		if dataInfo == nil {
 			dataInfo = &model.PeriodStockInfoResp{
 				Meta: &model.StockMeta{
@@ -171,13 +171,15 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (*model.Per
 		}
 	}
 
-	h.pool.Submit(func() {
-		time.Sleep(time.Second * 3)
-		_, err = h.doRequestPeriodData(ctx, period)
-		if err != nil {
-			log.Err("GetPeriodStockInfoCache doRequestPeriodData err", err.Error(), ctx.Args.Get("symbol"))
-		}
-	})
+	go func() {
+		h.pool.Submit(func() {
+			time.Sleep(time.Second * 3)
+			_, err = h.doRequestPeriodData(ctx, period)
+			if err != nil {
+				log.Err("GetPeriodStockInfoCache doRequestPeriodData err", err.Error(), ctx.Args.Get("symbol"))
+			}
+		})
+	}()
 
 	return dataInfo, nil
 }
@@ -303,7 +305,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodS
 	dataInfo, err = h.getStockDataFromDB(ctx.Args.Get("symbol"), yfinance.RangeOneDay)
 	if err != nil {
 		log.Err("GetRealtimeStockInfoCache getStockDataFromDB err", err.Error(), ctx.Args.Get("symbol"))
-		//dataInfo = h.doStockLive(ctx)
+		dataInfo = h.doStockLive(ctx)
 		if dataInfo == nil {
 			dataInfo = &model.PeriodStockInfoResp{
 				Meta: &model.StockMeta{
@@ -315,11 +317,13 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodS
 		}
 	}
 
-	h.pool.Submit(func() {
-		time.Sleep(time.Second * 2)
-		//请求yfinance API
-		_ = h.doStockLive(ctx)
-	})
+	go func() {
+		h.pool.Submit(func() {
+			time.Sleep(time.Second * 2)
+			//请求yfinance API
+			_ = h.doStockLive(ctx)
+		})
+	}()
 
 	return dataInfo, nil
 }
