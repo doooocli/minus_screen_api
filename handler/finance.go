@@ -686,7 +686,7 @@ func (h *FinanceHandler) getStockDataFromDB(symbol string, period string) (*mode
 
 func (h *FinanceHandler) saveStockData(data *model.PeriodStockInfoResp, period string) {
 	info, _ := json.Marshal(data)
-	insertSql := "INSERT INTO `stock_indicators_list`(`stock`,`period`,`info`)VALUES(?,?,?)"
+	insertSql := "INSERT INTO `stock_indicators_list`(`stock`,`period`,`info`)VALUES(?,?,?) ON DUPLICATE KEY UPDATE `info`=VALUES(`info`)"
 	if _, err := db.DB().Exec(insertSql, data.Meta.Symbol, period, string(info)); err != nil {
 		log.Err("saveStockDataErr", err.Error(), period, string(info))
 	}
