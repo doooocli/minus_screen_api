@@ -672,7 +672,7 @@ func (h *FinanceHandler) getStockDataFromDB(symbol string, period string) (*mode
 		info string
 	)
 
-	if err := db.DB().QueryRow("SELECT st.`info` FROM `stock_list` st WHERE st.`stock`=? AND st.`period`=?",
+	if err := db.DB().QueryRow("SELECT st.`info` FROM `stock_indicators_list` st WHERE st.`stock`=? AND st.`period`=?",
 		symbol, period).Scan(&info); err != nil {
 		return nil, err
 	}
@@ -686,7 +686,7 @@ func (h *FinanceHandler) getStockDataFromDB(symbol string, period string) (*mode
 
 func (h *FinanceHandler) saveStockData(data *model.PeriodStockInfoResp, period string) {
 	info, _ := json.Marshal(data)
-	insertSql := "INSERT INTO `stock_list`(`stock`,`period`,`info`)VALUES(?,?,?)"
+	insertSql := "INSERT INTO `stock_indicators_list`(`stock`,`period`,`info`)VALUES(?,?,?)"
 	if _, err := db.DB().Exec(insertSql, data.Meta.Symbol, period, string(info)); err != nil {
 		log.Err("saveStockDataErr", err.Error(), period, string(info))
 	}
