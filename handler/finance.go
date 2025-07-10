@@ -37,7 +37,7 @@ type FinanceHandler struct {
 }
 
 func NewFinanceHandler() *FinanceHandler {
-	pool := xgoroutine.NewPool(3, 3)
+	pool := xgoroutine.NewPool(3, 16)
 	pool.Start()
 
 	return &FinanceHandler{
@@ -172,13 +172,15 @@ func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (*model.Per
 	}
 
 	go func() {
-		h.pool.Submit(func() {
-			time.Sleep(time.Second * 3)
-			_, err = h.doRequestPeriodData(ctx, period)
-			if err != nil {
-				log.Err("GetPeriodStockInfoCache doRequestPeriodData err", err.Error(), ctx.Args.Get("symbol"))
-			}
-		})
+		if h.pool != nil {
+			h.pool.Submit(func() {
+				time.Sleep(time.Second * 3)
+				_, err = h.doRequestPeriodData(ctx, period)
+				if err != nil {
+					log.Err("GetPeriodStockInfoCache doRequestPeriodData err", err.Error(), ctx.Args.Get("symbol"))
+				}
+			})
+		}
 	}()
 
 	return dataInfo, nil
@@ -292,13 +294,13 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodS
 	}
 
 	//缓存
-	dataInfo, err = cache.GetRealtimeStockInfoCache(ctx.Args.Get("symbol"))
+	cacheData, err := cache.GetRealtimeStockInfoCache(ctx.Args.Get("symbol"))
 	if err != nil && err.Error() != "redigo: nil returned" {
 		log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
 	}
 
-	if dataInfo != nil {
-		return dataInfo, nil
+	if cacheData != nil {
+		return cacheData[ctx.Args.Get("symbol")], nil
 	}
 
 	//数据库
@@ -317,15 +319,40 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodS
 		}
 	}
 
-	go func() {
-		h.pool.Submit(func() {
-			time.Sleep(time.Second * 2)
-			//请求yfinance API
-			_ = h.doStockLive(ctx)
-		})
-	}()
-
 	return dataInfo, nil
+}
+
+func (h *FinanceHandler) LoopRequestStockLive() {
+	log.Debug("do loop request stock live data ========= start ===========")
+	querySql := "SELECT distinct(stock)`stock` from stock_indicators_list where period='1d'"
+
+	rows, err := db.DB().Query(querySql)
+	if err != nil {
+		log.Err("LoopRequestStockLiveErr", err.Error(), querySql)
+		return
+	}
+	defer rows.Close()
+
+	list := []string{}
+	for rows.Next() {
+		var stock string
+		if err = rows.Scan(&stock); err != nil {
+			log.Err("LoopRequestStockLiveErr", err.Error(), querySql)
+			continue
+		}
+		list = append(list, stock)
+	}
+
+	ctx := &server.Context{
+		Args: make(map[string]string),
+	}
+	for _, v := range list {
+		ctx.Args.Set("symbol", v)
+		time.Sleep(time.Second)
+		h.doStockLive(ctx)
+	}
+
+	log.Debug("do loop request stock live data ========= end ===========")
 }
 
 func (h *FinanceHandler) doStockLive(ctx *server.Context) *model.PeriodStockInfoResp {
