@@ -26,7 +26,7 @@ func init() {
 			h := &handler.FinanceHandler{}
 			for {
 				h.LoopRequestStockLive()
-				time.Sleep(time.Second * 300)
+				time.Sleep(time.Second * 600)
 			}
 			log.Err("loopRefreshStockLive stop......")
 		})

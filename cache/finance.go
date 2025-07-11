@@ -15,6 +15,10 @@ const (
 	LiveStockInfoCachePrefix   = "liveStockInfoCachePrefix"   //股票分时数据
 	StockListExpired           = 86400                        //1天
 	RealtimeStockExpired       = 300                          //5分钟
+
+	// 股票搜索
+	StockSearchCachePrefix = "stockSearch"
+	StockSearchExpired     = 3600
 )
 
 func SetRecommendTickersCache(list []model.RecommendSymbol) error {
@@ -123,4 +127,32 @@ func GetRealtimeStockInfoCache(stock ...string) (map[string]*model.PeriodStockIn
 func GetRealtimeStockKeys() ([]string, error) {
 	key := db.SysRedis().K(LiveStockInfoCachePrefix, yfinance.RangeOneDay)
 	return db.SysRedis().Hash(key).HKeys().Strings()
+}
+
+func SetSearchCache(keyword string, list []*model.PeriodStockInfoResp) error {
+	if len(list) > 0 {
+		key := db.SysRedis().K(StockSearchCachePrefix, keyword)
+		data, _ := json.Marshal(list)
+
+		if err := db.SysRedis().String(key).Set(string(data)).Error(); err != nil {
+			return err
+		}
+		return db.SysRedis().Key(key).Expire(StockSearchExpired).Error()
+	}
+	return nil
+}
+
+func GetSearchCache(keyword string) ([]*model.PeriodStockInfoResp, error) {
+	key := db.SysRedis().K(StockSearchCachePrefix, keyword)
+
+	list := []*model.PeriodStockInfoResp{}
+
+	result, err := db.SysRedis().String(key).Get().String()
+	if err != nil {
+		return nil, err
+	}
+
+	err = json.Unmarshal([]byte(result), &list)
+
+	return list, err
 }
