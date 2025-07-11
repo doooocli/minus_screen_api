@@ -292,7 +292,10 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodS
 	}
 
 	if cacheData != nil {
-		return cacheData[ctx.Args.Get("symbol")], nil
+		if resp, ok := cacheData[ctx.Args.Get("symbol")]; ok {
+			return resp, nil
+		}
+		//return cacheData[ctx.Args.Get("symbol")], nil
 	}
 
 	//数据库
