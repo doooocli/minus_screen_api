@@ -307,7 +307,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodS
 	dataInfo, err = h.getStockDataFromDB(ctx.Args.Get("symbol"), yfinance.RangeOneDay)
 	if err != nil {
 		log.Err("GetRealtimeStockInfoCache getStockDataFromDB err", err.Error(), ctx.Args.Get("symbol"))
-		dataInfo = h.doStockLive(ctx)
+		dataInfo, _ = h.doStockLive(ctx)
 		if dataInfo == nil {
 			dataInfo = &model.PeriodStockInfoResp{
 				Meta: &model.StockMeta{
@@ -348,14 +348,18 @@ func (h *FinanceHandler) LoopRequestStockLive() {
 	}
 	for _, v := range list {
 		ctx.Args.Set("symbol", v)
-		time.Sleep(time.Second)
-		h.doStockLive(ctx)
+		time.Sleep(time.Second * 3)
+		if _, err = h.doStockLive(ctx); err != nil {
+			if err.Error() == "429" {
+				break
+			}
+		}
 	}
 
 	log.Debug("do loop request stock live data ========= end ===========")
 }
 
-func (h *FinanceHandler) doStockLive(ctx *server.Context) *model.PeriodStockInfoResp {
+func (h *FinanceHandler) doStockLive(ctx *server.Context) (*model.PeriodStockInfoResp, error) {
 	//请求yfinance API
 	stockLive, err := h.doRequestStockLive(ctx)
 	if err != nil {
@@ -366,7 +370,7 @@ func (h *FinanceHandler) doStockLive(ctx *server.Context) *model.PeriodStockInfo
 			},
 			Indicators:     []model.StockQuote{},
 			YesterdayClose: 0,
-		}
+		}, err
 	}
 
 	//保存到缓存
@@ -378,7 +382,7 @@ func (h *FinanceHandler) doStockLive(ctx *server.Context) *model.PeriodStockInfo
 		go h.saveStockData(stockLive, yfinance.RangeOneDay)
 	}
 
-	return stockLive
+	return stockLive, nil
 }
 
 // 前一个交易日实时数据
@@ -683,6 +687,7 @@ func (h *FinanceHandler) getFinanceData(ctx *server.Context, internal string) (*
 
 	go func() {
 		defer await.Done()
+		time.Sleep(time.Second)
 		openInfo, err := reqYfinance(symbol, 0, 0, "1d", proxyUrl)
 		if err != nil {
 			log.Err("getFinanceData reqYfinance err", 0, 0, symbol, "1d", err)
