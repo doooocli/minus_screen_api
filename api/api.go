@@ -2,11 +2,17 @@ package api
 
 import (
 	"go.manyji.com/lib/app"
+	"go.manyji.com/lib/config"
 	"go.manyji.com/lib/log"
 	"minus_screen_api/handler"
 	"minus_screen_api/internal/db"
 	"minus_screen_api/internal/server"
 	"time"
+)
+
+var (
+	loopRefresh     = *config.Bool("refresh.stock.enable", true, "是否定时 Refresh Stock Live")
+	refreshInterval = *config.Int64("refresh.stock.interval", 600, "Refresh Stock Live 频率（秒）")
 )
 
 func RegisterAPI() {
@@ -22,13 +28,15 @@ func RegisterAPI() {
 func init() {
 	db.AfterDbOpen(func() {
 		app.AsyncSafe(func() {
-			log.Debug("loopRefreshStockLive start......")
-			h := &handler.FinanceHandler{}
-			for {
-				h.LoopRequestStockLive()
-				time.Sleep(time.Second * 600)
+			if loopRefresh {
+				log.Debug("loopRefreshStockLive start......")
+				h := &handler.FinanceHandler{}
+				for {
+					h.LoopRequestStockLive()
+					time.Sleep(time.Duration(refreshInterval) * time.Second)
+				}
+				log.Err("loopRefreshStockLive stop......")
 			}
-			log.Err("loopRefreshStockLive stop......")
 		})
 	})
 }
