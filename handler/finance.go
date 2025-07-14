@@ -7,6 +7,7 @@ import (
 	"go.manyji.com/lib/formatStruct"
 	"go.manyji.com/lib/json"
 	"go.manyji.com/lib/log"
+	"math/rand"
 	"minus_screen_api/cache"
 	"minus_screen_api/internal/db"
 	"minus_screen_api/internal/model"
@@ -338,12 +339,14 @@ func (h *FinanceHandler) LoopRequestStockLive() {
 		list = append(list, stock)
 	}
 
+	// 必须初始化随机种子（否则每次运行生成相同的序列）
+	rand.Seed(time.Now().UnixNano())
 	ctx := &server.Context{
 		Args: make(map[string]string),
 	}
 	for _, v := range list {
 		ctx.Args.Set("symbol", v)
-		time.Sleep(time.Second * 3)
+		time.Sleep(time.Second * (time.Duration(rand.Intn(5) + 1)))
 		if _, err = h.doStockLive(ctx); err != nil {
 			if err.Error() == "429" {
 				break
@@ -479,6 +482,7 @@ func (h *FinanceHandler) doRequestStockLive(ctx *server.Context) (*model.PeriodS
 	stock, err := h.getFinanceData(ctx, "1m")
 	if err != nil {
 		log.Err("GetFinanceLiveInfo err", err, ctx.Args.String())
+		return nil, err
 	}
 
 	if stock != nil && len(stock.Timestamp) > 0 {
@@ -654,6 +658,9 @@ func (h *FinanceHandler) getFinanceData(ctx *server.Context, internal string) (*
 		internal, proxyUrl)
 	if err != nil {
 		log.Err("getFinanceData reqYfinance err", start, end, symbol, internal, err)
+		if err.Error() == "unexpected StatusCode: 429 Edge: Too Many Requests" {
+			return nil, errors.New("429")
+		}
 	}
 
 	return stock, nil
