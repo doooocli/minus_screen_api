@@ -110,13 +110,11 @@ func GetRealtimeStockInfoCache(stock ...string) (map[string]*model.PeriodStockIn
 	}
 
 	var resp = make(map[string]*model.PeriodStockInfoResp)
-	for index, v := range list {
+	for _, v := range list {
 		data := &model.PeriodStockInfoResp{}
 		if err = json.Unmarshal([]byte(v), data); err != nil {
 			log.Err(err.Error(), v)
-			data.Meta = &model.StockMeta{
-				Symbol: stock[index],
-			}
+			continue
 		}
 		resp[data.Meta.Symbol] = data
 	}
