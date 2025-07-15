@@ -11,6 +11,7 @@ import (
 var (
 	//mq队列key
 	ScreenReportApiMq = "screenReportApi"
+	RetentionMq       = "retention"
 
 	// 上报事件 action
 	ModuleAction      = "ModuleReport"      //模块

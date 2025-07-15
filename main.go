@@ -22,10 +22,12 @@ var (
 
 func init() {
 	mq.Init(handler.ScreenReportApiMq)
+	mq.Init(handler.RetentionMq)
 	db.AfterDbOpen(func() {
 		app.Async(cron.CheckTable)
 		app.Async(cron.Statistics)
 		app.Async(loopReportApiData)
+		app.Async(loopRetentionData)
 	})
 }
 
@@ -55,6 +57,34 @@ func receiveReportApiData() {
 		json.Unmarshal([]byte(rawData), baseData)
 		//baseData.RawData = rawData
 		screenReportApiWorker.Handle(baseData.DeviceId, baseData)
+	}
+}
+
+func loopRetentionData() {
+ForEnd:
+	for {
+		select {
+		case <-app.CTX.Done():
+			break ForEnd
+		default:
+			retentionData()
+		}
+		time.Sleep(time.Second)
+	}
+}
+
+func retentionData() {
+	for {
+		rawData, err := mq.RecvMsg(handler.RetentionMq, 0)
+		if err != nil {
+			if err != redis.ErrNil {
+				log.Err("task mq err:", err)
+			}
+			break
+		}
+		data := map[string]interface{}{}
+		json.Unmarshal([]byte(rawData), &data)
+		handler.Retention(data)
 	}
 }
 

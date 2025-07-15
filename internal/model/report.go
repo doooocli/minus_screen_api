@@ -29,6 +29,12 @@ type ModuleStatistics struct {
 	ReqNum   int    `json:"req_num"`   //请求次数
 }
 
+type RetentionStatistics struct {
+	DeviceId string `json:"device_id"`
+	Start    int64  `json:"start"`
+	Num      int    `json:"num"`
+}
+
 type AppBehaviorReport struct {
 	Id          int64  `json:"id"`
 	DataTime    int64  `json:"data_time"`    //日期时间  yyyy-mm-dd 00:00:00 时间戳
