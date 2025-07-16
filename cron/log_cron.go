@@ -12,6 +12,8 @@ import (
 	"time"
 )
 
+// 日志处理，分发
+
 var (
 	interval = *config.Int64("statistics.interval", 3600, "时间间隔（秒）")
 )

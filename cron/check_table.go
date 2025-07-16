@@ -32,6 +32,7 @@ func CheckTable() {
 			log.Debug(fmt.Printf("执行任务，当前时间: %v", time.Now()))
 			// 执行任务代码
 			createTable(time.Now().Format("20060102"))
+			deleteTable(time.Now().AddDate(0, 0, -7).Format("20060102"))
 
 			// 重新设置定时器为下一个凌晨
 			now = time.Now()
@@ -54,6 +55,12 @@ func tableExists(tableName string) (bool, error) {
 		return false, err
 	}
 	return exists, nil
+}
+
+// 删除七天前的表
+func deleteTable(tableName string) {
+	//time.Now().AddDate(0, 0, -7).Format("20060102")
+	_, _ = db.DB().Exec(fmt.Sprintf("DROP TABLE `report_log_%v`", tableName))
 }
 
 // 建表

@@ -28,6 +28,8 @@ func init() {
 		app.Async(cron.Statistics)
 		app.Async(loopReportApiData)
 		app.Async(loopRetentionData)
+
+		app.Async(cron.UserBehaviorCron)
 	})
 }
 
