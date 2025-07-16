@@ -30,7 +30,7 @@ DROP TABLE IF EXISTS `user_module_report`;
 CREATE TABLE `user_module_report`
 (
     `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增ID',
-    `data_time`  bigint(20) NOT NULL,
+    `data_time`  date         NOT NULL COMMENT '日期',
     `device_id`  varchar(128) NOT NULL comment '设备ID',
     `module_id`  int(11) NOT NULL COMMENT '模块ID',
     `app_id`     varchar(64)  NOT NULL COMMENT '应用ID，点击哪个应用、小程序的id',
