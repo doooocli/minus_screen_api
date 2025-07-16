@@ -74,22 +74,19 @@ func Retention(redata map[string]interface{}) {
 	if err != nil {
 		log.Err(fmt.Printf("更新用户打开次数失败: %s", err.Error()))
 	}
+
+	t := time.Unix(reMod.Start, 0)
+	dateSrt := t.Format("2006-01-02")
+	cacheKey := fmt.Sprintf("%s_%s", UserReportLogCache, dateSrt)
 	//查询是否已计算过
-	isset, _ := db.SysRedis().Set(UserReportLogCache).SIsMember(reMod.DeviceId).Bool()
+	isset, _ := db.SysRedis().Set(cacheKey).SIsMember(reMod.DeviceId).Bool()
 	//已经有记录了
 	if isset {
 		return
 	}
 	//加入已有记录
-	db.SysRedis().Set(UserReportLogCache).SAdd(reMod.DeviceId).Error()
-	loc := time.Now().Location()
-	// 计算明天凌晨的时间
-	year, month, day := time.Now().Date()
-	midnight := time.Date(
-		year, month, day, 0, 0, 0, 0, loc,
-	).AddDate(0, 0, 1)
-	timestamp := midnight.Unix()
-	err = db.SysRedis().Key(UserReportLogCache).ExpireAt(int(timestamp)).Error()
+	db.SysRedis().Set(cacheKey).SAdd(reMod.DeviceId).Error()
+	err = db.SysRedis().Key(cacheKey).Expire(24 * 3600).Error()
 
 	//计算新增每日留存
 	//now := time.Now().Unix()
@@ -110,7 +107,7 @@ func Retention(redata map[string]interface{}) {
 
 // 处理新增日留存
 func handRegisterDay(repTime int64, diffDay int) {
-	if diffDay == 0 {
+	if diffDay < 1 {
 		return
 	}
 	column := "d"
@@ -136,7 +133,7 @@ func handRegisterDay(repTime int64, diffDay int) {
 
 // 处理新增周留存
 func handRegisterWeek(repTime int64, diffWeek int) {
-	if diffWeek == 0 {
+	if diffWeek < 1 {
 		return
 	}
 	column := "w"
@@ -159,7 +156,7 @@ func handRegisterWeek(repTime int64, diffWeek int) {
 
 // 处理新增月留存
 func handRegisterMonth(repTime int64, diffMonth int) {
-	if diffMonth == 0 {
+	if diffMonth < 1 {
 		return
 	}
 	column := "m"
