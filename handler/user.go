@@ -92,7 +92,8 @@ func Retention(redata map[string]interface{}) {
 	err = db.SysRedis().Key(UserReportLogCache).ExpireAt(int(timestamp)).Error()
 
 	//计算新增每日留存
-	now := time.Now().Unix()
+	//now := time.Now().Unix()
+	now := reMod.Start
 
 	//查询用户注册日期
 	repTime := int64(0)
