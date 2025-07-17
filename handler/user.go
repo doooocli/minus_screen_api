@@ -8,6 +8,7 @@ import (
 	"minus_screen_report/internal/model"
 	"minus_screen_report/internal/mq"
 	"minus_screen_report/pkg/lib/formatStruct"
+	"minus_screen_report/pkg/lib/hash"
 	"minus_screen_report/pkg/lib/log"
 	"minus_screen_report/pkg/lib/util/convert"
 	"time"
@@ -78,7 +79,7 @@ func Retention(redata map[string]interface{}) {
 	t := time.Unix(reMod.Start, 0)
 	dateSrt := t.Format("2006-01-02")
 	cacheKey := fmt.Sprintf("%s_%s", UserReportLogCache, dateSrt)
-	//查询是否已计算过
+	//查询今天是否已计算过
 	isset, _ := db.SysRedis().Set(cacheKey).SIsMember(reMod.DeviceId).Bool()
 	//已经有记录了
 	if isset {
@@ -88,25 +89,23 @@ func Retention(redata map[string]interface{}) {
 	db.SysRedis().Set(cacheKey).SAdd(reMod.DeviceId).Error()
 	err = db.SysRedis().Key(cacheKey).Expire(24 * 3600).Error()
 
-	//计算新增每日留存
-	//now := time.Now().Unix()
-	now := reMod.Start
+	querySql := "SELECT " + formatStruct.ParseStructFields(&model.RetentionUser{}).ColsToString() + " FROM `report_devices`  WHERE dev_id = ?"
+	user := &model.RetentionUser{}
+	db.DB().QueryRow(querySql, reMod.DeviceId).Scan(formatStruct.ParseStructFields(user).GetPtrs()...)
+	user.ReportTime = reMod.Start
 
-	//查询用户注册日期
-	repTime := int64(0)
-	querySql := "SELECT rep_time FROM `report_devices`  WHERE dev_id = ?"
-	db.DB().QueryRow(querySql, reMod.DeviceId).Scan(&repTime)
-	diffDay := common.DaysDiff(repTime, now)
-	diffWeek := common.WeeksDiff(repTime, now)
-	diffMonth := common.MonthsDiff(repTime, now)
-	handRegisterDay(repTime, diffDay)
-	handRegisterWeek(repTime, diffWeek)
-	handRegisterMonth(repTime, diffMonth)
+	//新增日留存
+	handRegisterDay(user)
+	////新增周留存
+	handRegisterWeek(user)
+	////新增月留存
+	handRegisterMonth(user)
 
 }
 
 // 处理新增日留存
-func handRegisterDay(repTime int64, diffDay int) {
+func handRegisterDay(user *model.RetentionUser) {
+	diffDay := common.DaysDiff(user.RepTime, user.ReportTime)
 	if diffDay < 1 {
 		return
 	}
@@ -122,17 +121,18 @@ func handRegisterDay(repTime int64, diffDay int) {
 		column = "30d"
 	default:
 	}
-	t := time.Unix(repTime, 0).Local()
+	t := time.Unix(user.RepTime, 0).Local()
 	dateStr := t.Format("2006-01-02")
-	sql := "UPDATE retention_register_day  SET " + column + "  =  " + column + " + 1  WHERE date = ?"
-	_, err := db.DB().Exec(sql, dateStr)
+	sql := "UPDATE retention_register_day  SET " + column + "  =  " + column + " + 1  WHERE date = ? and version = ? and channel = ?"
+	_, err := db.DB().Exec(sql, dateStr, user.Version, user.Channel)
 	if err != nil {
 		log.Err(fmt.Printf("更新新增用户日留存失败: %s", err.Error()))
 	}
 }
 
 // 处理新增周留存
-func handRegisterWeek(repTime int64, diffWeek int) {
+func handRegisterWeek(user *model.RetentionUser) {
+	diffWeek := common.WeeksDiff(user.RepTime, user.ReportTime)
 	if diffWeek < 1 {
 		return
 	}
@@ -144,10 +144,10 @@ func handRegisterWeek(repTime int64, diffWeek int) {
 		column = "9w"
 	default:
 	}
-	start, _ := common.GetWeekRange(repTime)
+	start, _ := common.GetWeekRange(user.RepTime)
 	startDate := start.Format("2006-01-02")
-	sql := "UPDATE retention_register_week  SET " + column + "  =  " + column + " + 1  WHERE start = ?"
-	_, err := db.DB().Exec(sql, startDate)
+	sql := "UPDATE retention_register_week  SET " + column + "  =  " + column + " + 1  WHERE start = ? and version = ? and channel = ?"
+	_, err := db.DB().Exec(sql, startDate, user.Version, user.Channel)
 	if err != nil {
 		log.Err(fmt.Printf("更新新增用户周留存失败: %s", err.Error()))
 	}
@@ -155,7 +155,8 @@ func handRegisterWeek(repTime int64, diffWeek int) {
 }
 
 // 处理新增月留存
-func handRegisterMonth(repTime int64, diffMonth int) {
+func handRegisterMonth(user *model.RetentionUser) {
+	diffMonth := common.MonthsDiff(user.RepTime, user.ReportTime)
 	if diffMonth < 1 {
 		return
 	}
@@ -167,12 +168,18 @@ func handRegisterMonth(repTime int64, diffMonth int) {
 		column = "9m"
 	default:
 	}
-	start, _ := common.GetMonthRange(repTime)
+	start, _ := common.GetMonthRange(user.RepTime)
 	startDate := start.Format("2006-01-02")
-	sql := "UPDATE retention_register_month  SET " + column + "  =  " + column + " + 1  WHERE start = ?"
-	_, err := db.DB().Exec(sql, startDate)
+	sql := "UPDATE retention_register_month  SET " + column + "  =  " + column + " + 1  WHERE start = ? and version = ? and channel = ?"
+	_, err := db.DB().Exec(sql, startDate, user.Version, user.Channel)
 	if err != nil {
 		log.Err(fmt.Printf("更新新增用户月留存失败: %s", err.Error()))
 	}
 
+}
+
+// 创建标识
+func createSign(date string, version string, channel string) string {
+	str := fmt.Sprintf("%s/%s/%s", date, version, channel)
+	return hash.MD5([]byte(str))
 }

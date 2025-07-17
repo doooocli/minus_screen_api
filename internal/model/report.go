@@ -43,3 +43,10 @@ type AppBehaviorReport struct {
 	Behavior    int    `json:"behavior"`     //行为类型：1-安装 ， 0-卸载
 	CreatedAt   int64  `json:"created_at" field:"created_at"`
 }
+
+type RetentionUser struct {
+	RepTime    int64  `json:"rep_time" field:"rep_time"`
+	Version    string `json:"version" field:"app_version_name"`
+	Channel    string `json:"channel" field:"ch"`
+	ReportTime int64  `json:"report_time" field:"-"`
+}
