@@ -28,6 +28,7 @@ type DeviceInfo struct {
 	DeviceBrand       string `json:"dev_brand" field:"dev_brand"`                     //品牌
 	DeviceModel       string `json:"dev_model" field:"dev_model"`                     //设备型号
 	SysVersion        string `json:"sys_version" field:"sys_version"`                 //系统版本
+	SysLanguage       string `json:"sys_language" field:"sys_lang"`                   //系统语言
 	AndroidSysVersion string `json:"android_sys_version" field:"android_sys_version"` //Android系统版本
 	SDKVersion        string `json:"sdk_version" field:"sdk_version"`                 //SDK版本
 	DevScreenSize     string `json:"dev_screen_size" field:"dev_screen_size"`         //屏幕尺寸
