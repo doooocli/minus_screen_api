@@ -8,7 +8,6 @@ import (
 	"minus_screen_report/internal/model"
 	"minus_screen_report/internal/mq"
 	"minus_screen_report/pkg/lib/formatStruct"
-	"minus_screen_report/pkg/lib/hash"
 	"minus_screen_report/pkg/lib/log"
 	"minus_screen_report/pkg/lib/util/convert"
 	"time"
@@ -176,10 +175,4 @@ func handRegisterMonth(user *model.RetentionUser) {
 		log.Err(fmt.Printf("更新新增用户月留存失败: %s", err.Error()))
 	}
 
-}
-
-// 创建标识
-func createSign(date string, version string, channel string) string {
-	str := fmt.Sprintf("%s/%s/%s", date, version, channel)
-	return hash.MD5([]byte(str))
 }
