@@ -1,5 +1,7 @@
 package model
 
+import "time"
+
 type UserStatistics struct {
 	DeviceId string `json:"device_id" field:"device_id"`
 	Duration int    `json:"duration" field:"duration"` //使用时长，单位秒
@@ -42,6 +44,29 @@ type AppBehaviorReport struct {
 	AppType     int    `json:"app_type"`     //应用类型：0-原生  1-小程序
 	Behavior    int    `json:"behavior"`     //行为类型：1-安装 ， 0-卸载
 	CreatedAt   int64  `json:"created_at" field:"created_at"`
+}
+
+// 用户每日应用启动记录
+type UserStartupsLog struct {
+	Id           int64     `json:"id"`
+	DeviceId     string    `json:"device_id"`     //用户设备ID
+	Channel      string    `json:"channel"`       //渠道
+	AppVersion   string    `json:"app_version"`   //应用版本
+	StartupCount int       `json:"startup_count"` //用户启动次数
+	UseDuration  int       `json:"use_duration"`  //用户使用时长(秒)
+	RecordDate   time.Time `json:"record_date"`   //记录日期
+}
+
+// 负一屏使用时长统计分析
+type UseDurationAnalysis struct {
+	Id           int64  `json:"id"`
+	DataTime     int64  `json:"data_time"`     //日期时间  yyyy-mm-dd 00:00:00 时间戳
+	Month        int    `json:"month"`         //月份
+	Week         int    `json:"week"`          //第几周
+	Channel      string `json:"channel"`       //渠道
+	AppVersion   string `json:"app_version"`   //应用版本
+	DurationType int    `json:"duration_type"` //时长类型（秒） <3  <10  <30  <60  <180  <600  <1800  >1800
+	ActiveNum    int    `json:"active_num"`    //启动次数
 }
 
 type RetentionUser struct {
