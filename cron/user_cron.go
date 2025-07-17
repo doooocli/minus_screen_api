@@ -1,11 +1,13 @@
 package cron
 
 import (
+	"fmt"
 	"minus_screen_report/internal/db"
 	"minus_screen_report/internal/model"
 	"minus_screen_report/pkg/lib/config"
 	"minus_screen_report/pkg/lib/formatStruct"
 	"minus_screen_report/pkg/lib/log"
+	"minus_screen_report/pkg/lib/util/convert"
 	"time"
 )
 
@@ -18,26 +20,60 @@ var (
 func UserBehaviorCron() {
 	log.Debug("user behavior cron start......")
 
-	go yesterdayActivateLogData()
+	//昨天
+	go yesterdayLogData()
 
+	//当天
 	for {
 		now := time.Now()
-		doAction(now, now)
+		doActivateLog(now, now)
+
+		durationAndActive(now, now)
+
 		time.Sleep(time.Second * time.Duration(userCronInterval))
 	}
 
 	log.Err("user behavior cron stop......")
 }
 
-func doAction(start, end time.Time) {
+// activate_log 数据整理到 user_startups_log
+func doActivateLog(start, end time.Time) {
 	logList := loadActivateLog(start, end)
 	if len(logList) > 0 {
 		saveStartupsLog(logList)
 	}
 }
 
+// 1. 使用时长分布
+func durationAndActive(start, end time.Time) {
+	sqlStr := "INSERT INTO `use_duration_analysis` (" +
+		" `data_time`,`channel`,`app_version`,`user_num`,`active_num`,`duration_3`,`duration_10`,`duration_30`,`duration_60`,`duration_180`,`duration_600`,`duration_1800`,`duration_1800_plus`" +
+		")(SELECT t.`date` AS `dat_time`,IFNULL(t.`ch`,'') AS `channel`,IFNULL(t.`app_version`,'1.0')`app_version`,COUNT(DISTINCT t.device_id)`user_num`,COUNT(t.device_id)`active_num`," +
+		"COUNT(CASE WHEN t.`duration`<3 THEN t.device_id END) AS `duration_3`," +
+		"COUNT(CASE WHEN t.`duration`>=3 AND t.`duration`<11 THEN t.device_id END) AS `duration_10`," +
+		"COUNT(CASE WHEN t.`duration`>=11 AND  t.`duration`<31 THEN t.device_id END) AS `duration_30`," +
+		"COUNT(CASE WHEN t.`duration`>=31 AND t.`duration`<61 THEN t.device_id END) AS `duration_60`," +
+		"COUNT(CASE WHEN t.`duration`>=61 AND t.`duration`<180 THEN t.device_id END) AS `duration_180`," +
+		"COUNT(CASE WHEN t.`duration`>=181 AND t.`duration`<600 THEN t.device_id END) AS `duration_600`," +
+		"COUNT(CASE WHEN t.`duration`>=601 AND t.`duration`<1800 THEN t.device_id END) AS `duration_1800`," +
+		"COUNT(CASE WHEN t.`duration`>=1801  THEN t.device_id END) AS `duration_1800_plus`" +
+		" FROM (" +
+		"SELECT DATE(al.`date`)`date`,al.`device_id`,al.`duration`,rd.`ch`,rd.`app_version_name`AS `app_version` " +
+		"FROM `activate_log` al LEFT JOIN `report_devices` rd ON rd.`dev_id`=al.`device_id` WHERE al.`date`>=? AND al.`date`<=?) " +
+		"t GROUP BY t.`date`,t.`ch`,t.`app_version`) " +
+		"ON DUPLICATE KEY UPDATE `user_num`=VALUES(`user_num`),`active_num`=VALUES(`active_num`),`duration_3`=VALUES(`duration_3`),`duration_10`=VALUES(`duration_10`),`duration_30`=VALUES(`duration_30`)," +
+		"`duration_60`=VALUES(`duration_60`),`duration_180`=VALUES(`duration_180`),`duration_600`=VALUES(`duration_600`),`duration_1800`=VALUES(`duration_1800`),`duration_1800_plus`=VALUES(`duration_1800_plus`)"
+
+	_, err := db.DB().Exec(sqlStr, start.Format("20060102"), end.Format("20060102"))
+	if err != nil {
+		log.Err("durationAndActiveErr", err.Error())
+	}
+}
+
+// 使用时长，启动次数原始数据
+
 // 更新昨天的数据
-func yesterdayActivateLogData() {
+func yesterdayLogData() {
 
 	var (
 		now = time.Now()
@@ -58,7 +94,9 @@ func yesterdayActivateLogData() {
 			now = time.Now()
 
 			yesterday := now.AddDate(0, 0, -1)
-			doAction(yesterday, yesterday)
+			doActivateLog(yesterday, yesterday)
+
+			durationAndActive(yesterday, yesterday)
 
 			// 重新设置定时器为下一个凌晨
 			nextMidnight = time.Date(now.Year(), now.Month(), now.Day()+1, 2, 0, 0, 0, now.Location())
@@ -93,6 +131,9 @@ func loadActivateLog(start, end time.Time) []model.UserStartupsLog {
 			log.Err("loadActivateLogErr", err.Error(), querySql, startTime, endTime)
 			return list
 		}
+		year, week := item.RecordDate.ISOWeek()
+		item.StatYearMonth = convert.Atoi(fmt.Sprintf("%v%v", year, int(item.RecordDate.Month())))
+		item.StatYearWeek = convert.Atoi(fmt.Sprintf("%v%v", year, week))
 		list = append(list, item)
 	}
 

@@ -48,23 +48,31 @@ type AppBehaviorReport struct {
 
 // 用户每日应用启动记录
 type UserStartupsLog struct {
-	Id           int64     `json:"id"`
-	DeviceId     string    `json:"device_id"`     //用户设备ID
-	Channel      string    `json:"channel"`       //渠道
-	AppVersion   string    `json:"app_version"`   //应用版本
-	StartupCount int       `json:"startup_count"` //用户启动次数
-	UseDuration  int       `json:"use_duration"`  //用户使用时长(秒)
-	RecordDate   time.Time `json:"record_date"`   //记录日期
+	Id            int64     `json:"id" field:"id"`
+	DeviceId      string    `json:"device_id" field:"device_id"`             //用户设备ID
+	Channel       string    `json:"channel" field:"channel"`                 //渠道
+	AppVersion    string    `json:"app_version" field:"app_version"`         //应用版本
+	StartupCount  int       `json:"startup_count" field:"startup_count"`     //用户启动次数
+	UseDuration   int       `json:"use_duration" field:"use_duration"`       //用户总使用时长(秒)
+	RecordDate    time.Time `json:"record_date" field:"record_date"`         //记录日期
+	StatYearMonth int       `json:"stat_year_month" field:"stat_year_month"` //统计年份，月份(1-12)例如： 202501：2025年01月
+	StatYearWeek  int       `json:"stat_year_week" field:"stat_year_week"`   //统计年份,周数(1-53) 例如： 202501：2025年第01周
 }
 
 // 负一屏使用时长统计分析
 type UseDurationAnalysis struct {
-	Id           int64  `json:"id"`
-	DataTime     int64  `json:"data_time"`     //日期时间  yyyy-mm-dd 00:00:00 时间戳
-	Month        int    `json:"month"`         //月份
-	Week         int    `json:"week"`          //第几周
-	Channel      string `json:"channel"`       //渠道
-	AppVersion   string `json:"app_version"`   //应用版本
-	DurationType int    `json:"duration_type"` //时长类型（秒） <3  <10  <30  <60  <180  <600  <1800  >1800
-	ActiveNum    int    `json:"active_num"`    //启动次数
+	Id               int64     `json:"id"`
+	DataTime         time.Time `json:"data_time"`          //日期时间  yyyy-mm-dd 00:00:00 时间戳
+	Channel          string    `json:"channel"`            //渠道
+	AppVersion       string    `json:"app_version"`        //应用版本
+	UserNum          int       `json:"user_num"`           //用户数
+	ActiveNum        int       `json:"active_num"`         //总启动次数
+	Duration3        int       `json:"duration_3"`         //时长类型（秒） <3 的启动次数
+	Duration10       int       `json:"duration_10"`        //时长类型（秒） <10 的启动次数
+	Duration30       int       `json:"duration_30"`        //时长类型（秒） <30 的启动次数
+	Duration60       int       `json:"duration_60"`        //时长类型（秒） <60 的启动次数
+	Duration180      int       `json:"duration_180"`       //时长类型（秒） <180 的启动次数
+	Duration600      int       `json:"duration_600"`       //时长类型（秒） <600 的启动次数
+	Duration1800     int       `json:"duration_1800"`      //时长类型（秒） <1800 的启动次数
+	Duration1800Plus int       `json:"duration_1800_plus"` //时长类型（秒） >1800 的启动次数
 }
