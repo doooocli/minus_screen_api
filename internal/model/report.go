@@ -76,3 +76,10 @@ type UseDurationAnalysis struct {
 	Duration1800     int       `json:"duration_1800"`      //时长类型（秒） <1800 的启动次数
 	Duration1800Plus int       `json:"duration_1800_plus"` //时长类型（秒） >1800 的启动次数
 }
+
+type RetentionUser struct {
+	RepTime    int64  `json:"rep_time" field:"rep_time"`
+	Version    string `json:"version" field:"app_version_name"`
+	Channel    string `json:"channel" field:"ch"`
+	ReportTime int64  `json:"report_time" field:"-"`
+}
