@@ -134,8 +134,8 @@ func loadActivateLog(start, end time.Time) []*model.UserStartupsLog {
 		}
 		date, _ := time.Parse("2006-01-02", string(item.RecordDate))
 		year, week := date.ISOWeek()
-		item.StatYearMonth = convert.Atoi(fmt.Sprintf("%v%v", year, int(date.Month())))
-		item.StatYearWeek = convert.Atoi(fmt.Sprintf("%v%v", year, week))
+		item.StatYearMonth = convert.Atoi(fmt.Sprintf("%v%v", year, fmt.Sprintf("%02d", int(date.Month()))))
+		item.StatYearWeek = convert.Atoi(fmt.Sprintf("%v%v", year, fmt.Sprintf("%02d", week)))
 		list = append(list, item)
 	}
 
