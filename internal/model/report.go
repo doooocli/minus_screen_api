@@ -48,15 +48,15 @@ type AppBehaviorReport struct {
 
 // 用户每日应用启动记录
 type UserStartupsLog struct {
-	Id            int64     `json:"id" field:"id"`
-	DeviceId      string    `json:"device_id" field:"device_id"`             //用户设备ID
-	Channel       string    `json:"channel" field:"channel"`                 //渠道
-	AppVersion    string    `json:"app_version" field:"app_version"`         //应用版本
-	StartupCount  int       `json:"startup_count" field:"startup_count"`     //用户启动次数
-	UseDuration   int       `json:"use_duration" field:"use_duration"`       //用户总使用时长(秒)
-	RecordDate    time.Time `json:"record_date" field:"record_date"`         //记录日期
-	StatYearMonth int       `json:"stat_year_month" field:"stat_year_month"` //统计年份，月份(1-12)例如： 202501：2025年01月
-	StatYearWeek  int       `json:"stat_year_week" field:"stat_year_week"`   //统计年份,周数(1-53) 例如： 202501：2025年第01周
+	Id            int64     `json:"id" field:"-"`
+	DeviceId      string    `json:"device_id" field:"device_id"`         //用户设备ID
+	Channel       string    `json:"channel" field:"channel"`             //渠道
+	AppVersion    string    `json:"app_version" field:"app_version"`     //应用版本
+	StartupCount  int       `json:"startup_count" field:"startup_count"` //用户启动次数
+	UseDuration   int       `json:"use_duration" field:"use_duration"`   //用户总使用时长(秒)
+	RecordDate    time.Time `json:"record_date" field:"record_date"`     //记录日期
+	StatYearMonth int       `json:"stat_year_month" field:"-"`           //统计年份，月份(1-12)例如： 202501：2025年01月
+	StatYearWeek  int       `json:"stat_year_week" field:"-"`            //统计年份,周数(1-53) 例如： 202501：2025年第01周
 }
 
 // 负一屏使用时长统计分析
