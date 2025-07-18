@@ -105,15 +105,16 @@ func yesterdayLogData() {
 	}
 }
 
-func loadActivateLog(start, end time.Time) []model.UserStartupsLog {
+func loadActivateLog(start, end time.Time) []*model.UserStartupsLog {
 	var (
-		list []model.UserStartupsLog
+		list []*model.UserStartupsLog
 	)
 
 	startTime := start.Format("20060102")
 	endTime := end.Format("20060102")
 
-	querySql := "SELECT al.`device_id`,IFNULL(rd.`ch`,'') `channel`,IFNULL(rd.`app_version_name`,'') `app_version`,COUNT(al.`device_id`)`startup_count` ,SUM(al.`duration`)`use_duration`,DATE(al.`date`)`record_date` " +
+	querySql := "SELECT al.`device_id`,IFNULL(rd.`ch`,'') `channel`,IFNULL(rd.`app_version_name`,'') `app_version`,COUNT(al.`device_id`)`startup_count` ," +
+		"SUM(al.`duration`)`use_duration`,DATE(al.`date`)`record_date` " +
 		"FROM `activate_log` al LEFT JOIN `report_devices` rd ON rd.`dev_id`=al.`device_id` " +
 		"WHERE al.`date`>=? AND al.`date`<=? " +
 		"GROUP BY al.`date`,al.`device_id`"
@@ -126,13 +127,14 @@ func loadActivateLog(start, end time.Time) []model.UserStartupsLog {
 	defer rows.Close()
 
 	for rows.Next() {
-		item := model.UserStartupsLog{}
-		if err = rows.Scan(formatStruct.ParseStructFields(&item).GetPtrs()...); err != nil {
+		item := &model.UserStartupsLog{}
+		if err = rows.Scan(&item.DeviceId, &item.Channel, &item.AppVersion, &item.StartupCount, &item.UseDuration, &item.RecordDate); err != nil {
 			log.Err("loadActivateLogErr", err.Error(), querySql, startTime, endTime)
 			return list
 		}
-		year, week := item.RecordDate.ISOWeek()
-		item.StatYearMonth = convert.Atoi(fmt.Sprintf("%v%v", year, int(item.RecordDate.Month())))
+		date, _ := time.Parse("2006-01-02", string(item.RecordDate))
+		year, week := date.ISOWeek()
+		item.StatYearMonth = convert.Atoi(fmt.Sprintf("%v%v", year, int(date.Month())))
 		item.StatYearWeek = convert.Atoi(fmt.Sprintf("%v%v", year, week))
 		list = append(list, item)
 	}
@@ -141,7 +143,7 @@ func loadActivateLog(start, end time.Time) []model.UserStartupsLog {
 }
 
 // 启动和时长日志
-func saveStartupsLog(list []model.UserStartupsLog) {
+func saveStartupsLog(list []*model.UserStartupsLog) {
 	sql, batchVals, err := formatStruct.BatchFormatAddSql(list, "user_startups_log", "id")
 	if err != nil {
 		log.Err("saveStartupsLogErr", err.Error())
