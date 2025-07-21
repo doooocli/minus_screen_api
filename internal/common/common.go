@@ -1,14 +1,16 @@
 package common
 
-import "time"
+import (
+	"time"
+)
 
 func DaysDiff(timestamp1, timestamp2 int64) int {
 	t1 := time.Unix(timestamp1, 0).Local()
 	t2 := time.Unix(timestamp2, 0).Local()
 
 	// 忽略具体时间，只保留日期部分
-	date1 := time.Date(t1.Year(), t1.Month(), t1.Day(), 0, 0, 0, 0, time.UTC)
-	date2 := time.Date(t2.Year(), t2.Month(), t2.Day(), 0, 0, 0, 0, time.UTC)
+	date1 := time.Date(t1.Year(), t1.Month(), t1.Day(), 0, 0, 0, 0, time.Local)
+	date2 := time.Date(t2.Year(), t2.Month(), t2.Day(), 0, 0, 0, 0, time.Local)
 
 	// 计算日期差（天数）
 	days := int(date2.Sub(date1).Hours() / 24)
@@ -18,43 +20,37 @@ func DaysDiff(timestamp1, timestamp2 int64) int {
 
 // 计算两个日期相差自然周
 func WeeksDiff(timestamp1, timestamp2 int64) int {
-	t1 := time.Unix(timestamp1, 0).Local()
-	t2 := time.Unix(timestamp2, 0).Local()
-	// 计算各自距离最近一个周日的天数（Weekday.Sunday = 0）
-	daysToSunday1 := int(t1.Weekday()) // 周日距离自己 0 天，周一距离自己 1 天，依此类推
-	daysToSunday2 := int(t2.Weekday())
-
-	// 调整到各自最近的周日
-	sunday1 := t1.AddDate(0, 0, -daysToSunday1) // 向前调整到周日
-	sunday2 := t2.AddDate(0, 0, -daysToSunday2)
-
-	// 计算两个周日之间的天数差
+	time1 := time.Unix(timestamp1, 0).Local()
+	time2 := time.Unix(timestamp2, 0).Local()
+	// 计算各自所在周的周日
+	sunday1 := time1.AddDate(0, 0, -int(time1.Weekday()))
+	sunday2 := time2.AddDate(0, 0, -int(time2.Weekday()))
+	// 计算周数差（向上取整）
 	daysDiff := int(sunday2.Sub(sunday1).Hours() / 24)
-
-	// 转换为周数（整数除法自动向下取整）
-	return daysDiff / 7
+	weeksDiff := daysDiff / 7
+	if daysDiff%7 != 0 {
+		weeksDiff++ // 只要跨周即算1周
+	}
+	if weeksDiff < 0 {
+		return -weeksDiff
+	}
+	return weeksDiff
 }
 
 // 比较两个时间戳相差自然月
 func MonthsDiff(timestamp1, timestamp2 int64) int {
 	t1 := time.Unix(timestamp1, 0).Local()
 	t2 := time.Unix(timestamp2, 0).Local()
-
-	// 提取年和月
-	y1, m1 := t1.Year(), int(t1.Month())
-	y2, m2 := t2.Year(), int(t2.Month())
-
-	// 计算月份差
-	months1 := y1*12 + m1
-	months2 := y2*12 + m2
-	diff := months2 - months1
-
-	// 如果日期部分不满足“完整月”条件，则减去 1
-	if t2.Day() < t1.Day() {
-		diff--
+	// 确保t1是较早的时间
+	if t1.After(t2) {
+		t1, t2 = t2, t1
 	}
-
-	return diff
+	// 提取年和月
+	y1, m1 := t1.Year(), t1.Month()
+	y2, m2 := t2.Year(), t2.Month()
+	// 计算总月数差（+1表示包含起始和结束月份）
+	months := (y2-y1)*12 + (int(m2) - int(m1))
+	return months
 }
 
 // 获取日期的开始结束
