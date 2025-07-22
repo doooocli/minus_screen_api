@@ -46,6 +46,7 @@ func DeviceReport(t *ReportApiBaseData) {
 	data.Set("dev_cpu", item.DeviceCpuInfo)
 	data.Set("dev_mem", item.DeviceMemInfo)
 	data.Set("sys_lang", item.SysLanguage)
+	data.Set("last_start_time", strconv.FormatInt(t.Time, 10))
 
 	parseData := formatStruct.ParseStructFields(&model.DeviceInfo{}, "id")
 	sql, values := parseData.FormatAddSql("report_devices", data)
