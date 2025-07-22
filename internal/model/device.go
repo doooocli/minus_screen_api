@@ -24,6 +24,9 @@ type DeviceInfo struct {
 	DeviceId          string `json:"-" field:"dev_id"`
 	RepTime           int64  `json:"-" field:"rep_time"` //上报时间
 	Uuid              string `json:"uuid" field:"uuid"`
+	Oaid              string `json:"oaid" field:"oaid"`
+	Imei              string `json:"imei" field:"imei"`
+	Imsi              string `json:"imsi" field:"imsi"`
 	GoogleAdid        string `json:"google_adid" field:"google_adid"`
 	DeviceBrand       string `json:"dev_brand" field:"dev_brand"`                     //品牌
 	DeviceModel       string `json:"dev_model" field:"dev_model"`                     //设备型号

@@ -119,6 +119,9 @@ msg: "APINotFound": "API方法有误",
 |------------------| ---- | ---- |-----|------------------------------------------------------------------------|
 | uuid             | body | string | 是   | uuid                                                                   |
 | google_adid      | body | string | 是   | GoogleAdId                                                             |
+| oaid     | body | string | 否   | oaid                                                                     |
+| imei     | body | string | 否   | imei                                                                     |
+| imsi     | body | string | 否   | imsi                                                                     |
 | ch               | body | string | 否   | 渠道                                                                     |
 | zch              | body | string | 否   | 子渠道                                                                    |
 | package_name     | body | string | 否   | 包名                                                                     |
@@ -127,6 +130,7 @@ msg: "APINotFound": "API方法有误",
 | dev_brand        | body | string | 否   | 设备品牌                                                                   |
 | dev_model        | body | string | 否   | 设备型号                                                                   |
 | sys_version      | body | string | 否   | 设备系统版本，例如：EMUI，HarmonyOS，MIUI                                            |
+| sys_language      | body | string | 否   | 设备系统语言                                            |
 | android_sys_version | body | string | 否   | 设备android系统版本，例如：android10                                                    |
 | sdk_version      | body | string | 否   | SDK版本                                         |
 | dev_screen_size  | body | string | 否   | 屏幕尺寸                                                                   |
