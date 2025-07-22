@@ -42,8 +42,10 @@ type DeviceInfo struct {
 	PackageName       string `json:"package_name" field:"package_name"`
 	Ch                string `json:"ch" field:"ch"`
 	ZCh               string `json:"zch" field:"zch"`
-	DeviceCpuInfo     string `json:"device_cpu_info" field:"dev_cpu"` // 设备CPU信息
-	DeviceMemInfo     string `json:"device_mem_info" field:"dev_mem"` // 设备内存信息
+	DeviceCpuInfo     string `json:"device_cpu_info" field:"dev_cpu"`         // 设备CPU信息
+	DeviceMemInfo     string `json:"device_mem_info" field:"dev_mem"`         // 设备内存信息
+	LastStartTime     int64  `json:"last_start_time" field:"last_start_time"` //上次打开时间
+	StartNum          int64  `json:"start_num" field:"start_num"`             //打开次数
 }
 
 type ErrData struct {
