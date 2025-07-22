@@ -37,10 +37,14 @@ CREATE TABLE `user_module_report`
     `click_num`  int(11) NOT NULL DEFAULT 0 COMMENT '点击数',
     `req_num`    int(11) NOT NULL DEFAULT 0 COMMENT '请求数',
     `created_at` int(11) NOT NULL DEFAULT '0',
+    `updated_at` datetime     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`),
     UNIQUE KEY `module_device_idx`(`data_time`,`device_id`,`module_id`,`app_id`),
     KEY          `device_module_idx`(`device_id`,`module_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户使用模块统计';
+
+alter table `user_module_report`
+    add column `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间' after `created_at`;
 
 DROP TABLE IF EXISTS `app_behavior_report`;
 CREATE TABLE `app_behavior_report`
