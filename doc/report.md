@@ -134,6 +134,7 @@ msg: "APINotFound": "API方法有误",
 | android_sys_version | body | string | 否   | 设备android系统版本，例如：android10                                                    |
 | sdk_version      | body | string | 否   | SDK版本                                         |
 | dev_screen_size  | body | string | 否   | 屏幕尺寸                                                                   |
+| network_type  | body | string | 否   | 用户网络类型                                                                   |
 | user_region      | body | string | 否   | 用户地区json，例如：{"country":"中国","province":"广东省","city":"深圳市","area":"宝安区"} |
 | dev_cpu  | body | string | 否   | 设备CPU信息                                                                |
 | dev_mem  | body | string | 否   | 设备内存信息                                                                 |
