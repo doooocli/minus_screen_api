@@ -36,19 +36,22 @@ type DeviceInfo struct {
 	SDKVersion        string `json:"sdk_version" field:"sdk_version"`                 //SDK版本
 	DevScreenSize     string `json:"dev_screen_size" field:"dev_screen_size"`         //屏幕尺寸
 	UserRegion        string `json:"user_region" field:"-"`                           //用户地址
+	CountryRegion     string `json:"-" field:"country_region"`                        //用户国家或地区
 	UserCountry       string `json:"country" field:"user_country"`                    //用户国家
 	UserProvince      string `json:"province" field:"user_province"`                  //用户省份
 	UserCity          string `json:"city" field:"user_city"`                          //用户城市
 	UserArea          string `json:"area" field:"user_area"`                          //用户地区
-	AppVersionCode    string `json:"app_version_code" field:"app_version_code"`
-	AppVersionName    string `json:"app_version_name" field:"app_version_name"`
-	PackageName       string `json:"package_name" field:"package_name"`
-	Ch                string `json:"ch" field:"ch"`
-	ZCh               string `json:"zch" field:"zch"`
-	DeviceCpuInfo     string `json:"device_cpu_info" field:"dev_cpu"`         // 设备CPU信息
-	DeviceMemInfo     string `json:"device_mem_info" field:"dev_mem"`         // 设备内存信息
-	LastStartTime     int64  `json:"last_start_time" field:"last_start_time"` //上次打开时间
-	StartNum          int64  `json:"start_num" field:"start_num"`             //打开次数
+	AppVersionCode    string `json:"app_version_code" field:"app_version_code"`       //app版本代码
+	AppVersionName    string `json:"app_version_name" field:"app_version_name"`       //app版本名称
+	PackageName       string `json:"package_name" field:"package_name"`               //app包名
+	Ch                string `json:"ch" field:"ch"`                                   //渠道
+	ZCh               string `json:"zch" field:"zch"`                                 //子渠道
+	IP                string `json:"_ip" field:"ip"`                                  // 客户端ip
+	NetworkType       string `json:"network_type" field:"net_type"`                   // 设备网络类型
+	DeviceCpuInfo     string `json:"device_cpu_info" field:"dev_cpu"`                 // 设备CPU信息
+	DeviceMemInfo     string `json:"device_mem_info" field:"dev_mem"`                 // 设备内存信息
+	LastStartTime     int64  `json:"last_start_time" field:"last_start_time"`         //上次打开时间
+	StartNum          int64  `json:"start_num" field:"start_num"`                     //打开次数
 }
 
 type ErrData struct {

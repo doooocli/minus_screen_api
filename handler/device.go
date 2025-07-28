@@ -46,10 +46,19 @@ func DeviceReport(t *ReportApiBaseData) {
 	data.Set("dev_cpu", item.DeviceCpuInfo)
 	data.Set("dev_mem", item.DeviceMemInfo)
 	data.Set("sys_lang", item.SysLanguage)
+	data.Set("net_type", item.NetworkType)
+	data.Set("ip", item.IP)
 	data.Set("oaid", item.Oaid)
 	data.Set("imei", item.Imei)
 	data.Set("imsi", item.Imsi)
 	data.Set("last_start_time", strconv.FormatInt(t.Time, 10))
+
+	//港澳台地区特殊处理
+	if item.UserProvince == "台湾省" || item.UserProvince == "香港特别行政区" || item.UserProvince == "澳门特别行政区" {
+		data.Set("country_region", item.UserProvince)
+	} else {
+		data.Set("country_region", item.UserCountry)
+	}
 
 	parseData := formatStruct.ParseStructFields(&model.DeviceInfo{}, "id")
 	sql, values := parseData.FormatAddSql("report_devices", data)
