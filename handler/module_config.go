@@ -10,6 +10,7 @@ import (
 	"minus_screen_api/internal/db"
 	"minus_screen_api/internal/model"
 	"minus_screen_api/internal/server"
+	libcom "minus_screen_api/internal/server/com"
 	"strings"
 )
 
@@ -124,4 +125,24 @@ func (c *ConfigHandler) getLanguageList() map[int64]map[int64]string {
 	}
 
 	return resp
+}
+
+// 获取配置项
+func (c *ConfigHandler) GetConfigOption(ctx *server.Context) (interface{}, error) {
+	option, err := cache.GetModuleConfigOptionCache()
+	if err != nil {
+		log.Err("GetConfigOption", err.Error())
+	}
+	if option == "" {
+		sql := "select config from `module_form_config` where id = 1"
+		err = db.DB().QueryRow(sql).Scan(&option)
+		if err != nil {
+			log.Err(fmt.Sprintf("GetConfigOption %s %+v", sql, err))
+			return nil, err
+		}
+		cache.SetModuleConfigOptionCache(option)
+	}
+	res := map[string]interface{}{}
+	libcom.JsonDecode(option, &res)
+	return res, nil
 }

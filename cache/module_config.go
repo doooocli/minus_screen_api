@@ -7,9 +7,10 @@ import (
 )
 
 const (
-	ModuleConfigCachePrefix   = "moduleConfigCache"
-	ModuleLanguageCachePrefix = "moduleLanguageCache"
-	ModuleConfigExpired       = 3600 //1小时
+	ModuleConfigCachePrefix       = "moduleConfigCache"
+	ModuleLanguageCachePrefix     = "moduleLanguageCache"
+	ModuleConfigOptionCachePrefix = "moduleConfigOptionCache"
+	ModuleConfigExpired           = 3600 //1小时
 )
 
 func SetModuleConfigListCache(list []model.ModuleConfig) error {
@@ -76,4 +77,15 @@ func GetModuleLanguageCache() (map[int64]map[int64]string, error) {
 	}
 
 	return resp, nil
+}
+
+func SetModuleConfigOptionCache(option string) error {
+	if err := db.SysRedis().String(ModuleConfigOptionCachePrefix).Set(option).Error(); err != nil {
+		return err
+	}
+	return db.SysRedis().Key(ModuleConfigOptionCachePrefix).Expire(ModuleConfigExpired).Error()
+}
+
+func GetModuleConfigOptionCache() (string, error) {
+	return db.SysRedis().String(ModuleConfigOptionCachePrefix).Get().String()
 }
