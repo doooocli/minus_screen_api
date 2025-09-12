@@ -4,11 +4,12 @@ ____
 
 >### 修改日志
 
-| 日期         | 功能                         | 接口                          | 模块类型 | 修改类型 | 说明           |
-|------------|----------------------------|-----------------------------|------|------|--------------|
-| 2025-09-21 | [模块配置列表V1](#72-获取模块配置V1)   | /V1/module/ModuleConfigList | 模块列表 | 新增   | 新增V1获取模块列表   |
+| 日期         | 功能                     | 接口                          | 模块类型 | 修改类型 | 说明           |
+|------------|------------------------|-----------------------------|------|------|--------------|
+| 2025-09-21 | [模块配置列表V1](#72-获取模块配置V1) | /V1/module/ModuleConfigList | 模块列表 | 新增   | 新增V1获取模块列表   |
 | 2025-09-21 | [精选资讯列表V1](#35-获取精选资讯列表V1) | /V1/news/GetChoiceNews      | 新闻资讯 | 新增   | 新增V1获取精选资讯列表 |
 | 2025-09-21 | [热门应用列表V1](#52-获取热门应用列表V1) | /V1/apps/GetHotAppList      | 应用市场 | 新增   | 新增V1获取热门应用列表 |
+| 2025-09-21 | [轮播图列表V1](#9轮播图列表)     | /V1/viewpager/GetViewpagerList      | 轮播图  | 新增   | 新增V1获取轮播图列表 |
 
 - 服务器信息
 
@@ -1408,7 +1409,10 @@ curl --location 'http://192.168.1.122:10860/GetHotAppList' \
 ```shell
 curl --location 'http://192.168.1.122:10860/V1/apps/GetHotAppList' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
---data-urlencode 'module=8'
+--data-urlencode 'module=4' \
+--data-urlencode 'channel=0BHLRNZ0' \
+--data-urlencode 'region=SG' \
+--data-urlencode 'lang=en'
 ```
 
 ```json
@@ -1909,6 +1913,97 @@ curl --location 'http://192.168.1.122:10860/V1/apps/GetHotAppList' \
 }
 ```
 
+### 9.轮播图列表
+
+#### 9.1 获取轮播图列表(V1)
+
+- POST {host}/V1/viewpager/GetViewpagerList
+
+##### 9.1.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明   |
+|---------|------|--------|-----------|------|
+| channel | body | string | 否         | 渠道号  |
+| region  | body | string | 否 （默认 CN） | 国家或  |
+| lang    | body | string | 否 （默认 zh） | 语言   |
+| module  | body | int    | 否         | 模块id |
+| num     | body | int    | 否 （默认5条）  | 数量   |
+
+##### 9.1.2 响应参数
+
+| 名称        | 说明     |
+|-----------|--------|
+| name      | 轮播图名称  |
+| weight    | 排名权重   |
+| link      | 图片链接   |
+| jump_link | 图片跳转链接 |
+
+##### 9.1.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.89:10860/V1/viewpager/GetViewpagerList' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'module=12' \
+--data-urlencode 'channel=0BHLRNZ0' \
+--data-urlencode 'region=SG' \
+--data-urlencode 'lang=en'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "appid": "test",
+      "rank": 1,
+      "name": "xxxxxx",
+      "icon": "http://192.168.113.129:10085/policy/apps/1750238469801453135.png",
+      "downloads": 1000000000,
+      "score": 0,
+      "app_source": 1,
+      "link": "http://192.168.113.129:10085/policy/apk/pingtoolspro4.66.apk",
+      "size": 8708140,
+      "md5": "e6fa4e8e3204d201dc726a2a5d16e7b5"
+    },
+    {
+      "appid": "com.tdr3.hs.android",
+      "rank": 2,
+      "name": "HotSchedules",
+      "icon": "https://play-lh.googleusercontent.com/cudBRDzsvi50wundWmjnvvaotvejOERDJP4XDur6VtmeiI3aBdGEYmqNVc3Knev5BA=s64-rw",
+      "downloads": 0,
+      "score": 0,
+      "app_source": 0,
+      "link": "https://play.google.com/store/apps/details?id=com.tdr3.hs.android",
+      "size": 0,
+      "md5": ""
+    },
+    {
+      "appid": "com.openai.chatgpt",
+      "rank": 3,
+      "name": "ChatGPT",
+      "icon": "https://play-lh.googleusercontent.com/lmG9HlI0awHie0cyBieWXeNjpyXvHPwDBb8MNOVIyp0P8VEh95AiBHtUZSDVR3HLe3A=s64-rw",
+      "downloads": 0,
+      "score": 4.8,
+      "app_source": 0,
+      "link": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+      "size": 0,
+      "md5": ""
+    },
+    {
+      "appid": "com.google.android.apps.subscriptions.red",
+      "rank": 4,
+      "name": "Google One",
+      "icon": "https://play-lh.googleusercontent.com/B5AENJqFOd91t5cWZLTQbVUm7iDWzYVM1n0Pe2RI_46dhlWMtVAUBioUvy4YMXWdwA=s64-rw",
+      "downloads": 0,
+      "score": 4.2,
+      "app_source": 0,
+      "link": "https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red",
+      "size": 0,
+      "md5": ""
+    }
+  ]
+}
+```
 
 
 
