@@ -1,5 +1,15 @@
 # 负一屏 App 接口文档
 
+____
+
+>### 修改日志
+
+| 日期         | 功能                         | 接口                          | 模块类型 | 修改类型 | 说明           |
+|------------|----------------------------|-----------------------------|------|------|--------------|
+| 2025-09-21 | [模块配置列表V1](#72-获取模块配置V1)   | /V1/module/ModuleConfigList | 模块列表 | 新增   | 新增V1获取模块列表   |
+| 2025-09-21 | [精选资讯列表V1](#35-获取精选资讯列表V1) | /V1/news/GetChoiceNews      | 新闻资讯 | 新增   | 新增V1获取精选资讯列表 |
+| 2025-09-21 | [热门应用列表V1](#52-获取热门应用列表V1) | /V1/apps/GetHotAppList      | 应用市场 | 新增   | 新增V1获取热门应用列表 |
+
 - 服务器信息
 
 ```json
@@ -586,6 +596,54 @@ msg: "APINotFound": "API方法有误",
       {
         "source_id": 6,
         "name": "科技"
+      }
+    ]
+  }
+}
+```
+
+#### 3.5 获取精选资讯列表(V1)
+
+- POST {host}/V1/news/GetChoiceNews
+
+##### 3.5.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明   |
+|---------|------|--------|-----------|------|
+| channel | body | string | 否         | 渠道号  |
+| region  | body | string | 否 （默认 CN） | 国家或  |
+| lang    | body | string | 否 （默认 zh） | 语言   |
+| module  | body | int    | 否         | 模块id |
+| num     | body | int    | 否 （默认5条）  | 数量   |
+
+##### 3.5.2 返回示例
+
+- 描述内容过长时,注意隐藏
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "list": [
+      {
+        "id": 77,
+        "cover": "https://nettools1.oxyry.com/image?url=https%3A%2F%2Fimage.gcores.com%2Fb82554303d5d61284ce4863c3005cd00-1270-498.jpg",
+        "title": "《木偶往事》将于6月25日登陆 Nintendo Switch",
+        "description": "由 Flatter Than Earth 打造、Daedalic Entertainment 发行的手绘解谜冒险游戏《木偶往事》将于 6 月 25 日正式登陆 Nintendo Switch 平台。即日起至 6 月 24 日期间，玩家可通过 Nintendo eShop 预购本作并享受 8 折优惠！\n&lt;内嵌内容，请前往机核查看&gt;这款画风精致的 2.5D 解谜平台游戏是对“讲故事”这项艺术的致敬。游戏将经典的平台跳跃玩法与剧院灵感交织的奇幻世界相结合，为玩家带来别具一格的舞台冒险。《木偶往事》Switch 版也将加入此前已在 PC、PlayStation 5、Xbox Series X|S 和 Steam Deck 上推出的版本阵容。\n在这场穿梭木偶王国的旅途中，玩家将扮演舞台工人 Nieve 与与她命运相连的木偶 Drev，共同探索一个充满危机与奇遇的魔幻剧场世界。游戏结合了创新的“线索”机制、双主角解谜设计以及精心绘制的手工舞台，讲述了一段温暖而诡异的童话旅程。游戏特色包括：\n双主角操作：同时操控 Drev 与 Nieve，发挥他们各自的独特能力，解决充满变化的谜题。\n线索机制：利用神奇的“线”操控机关、互动道具、解锁隐藏区域。\n手绘剧院舞台：沉浸在灵感源自古典舞台剧的精美布景与可收集服饰中。\n剧情驱动冒险：重建被遗忘的剧场布景，揭开幽暗“后台世界”背后的秘密。\n\n《木偶往事》以其独特的艺术风格和情感叙事，为玩家呈现一个充满失落故事、变换舞台与戏剧谜题的世界。踏上归途，在一幕幕被遗忘的布景之间，与命运之线紧密相连的伙伴一同揭开谜团，重返地上的华丽舞台！",
+        "content": "",
+        "link": "https://www.gcores.com/articles/199614",
+        "views": 0,
+        "published": 1748503929
+      },
+      {
+        "id": 67,
+        "cover": "",
+        "title": "US trade court blocks Trump's sweeping tariffs",
+        "description": "Watch: Trump slams \"Taco\" acronym given to tariff flip-flopsA US federal court has ruled that President Donald Trump overstepped his authority by imposing global tariffs, in a major blow to a key part of his economic policies.The Court of International Trade ruled that an emergency law invoked by the White House does not provide unilateral authority to impose tariffs on nearly every country.The Manhattan-based court said the US Constitution gives Congress exclusive powers to regulate commerce with other nations and this is not superseded by the president's remit to safeguard the economy.The Trump administration can appeal against the ruling in federal court.The lawsuit, filed by the nonpartisan Liberty Justice Center on behalf of five small businesses that import goods from countries targeted by the duties, was the first major legal challenge to Trump's so-called \"Liberation Day\" tariffs.The case is one of seven legal challenges to the administration's trade policies, along with challenges from 13 US states and other groups of small businesses.Global financial markets have been on a rollercoaster ride since Trump announced the sweeping tariffs on 2 April as some measures were reversed or reduced as the White House negotiated with foreign governments.",
+        "content": "",
+        "link": "https://www.bbc.com/news/articles/c8xgdj9kyero",
+        "views": 0,
+        "published": 1748484354
       }
     ]
   }
@@ -1317,6 +1375,98 @@ curl --location 'http://192.168.1.122:10860/GetHotAppList' \
 
 ```
 
+#### 5.2 获取热门应用列表(V1)
+
+- POST {host}/V1/apps/GetHotAppList
+
+##### 5.2.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明   |
+|---------|------|--------|-----------|------|
+| channel | body | string | 否         | 渠道号  |
+| region  | body | string | 否 （默认 CN） | 国家或  |
+| lang    | body | string | 否 （默认 zh） | 语言   |
+| module  | body | int    | 否         | 模块id |
+| num     | body | int    | 否 （默认5条）  | 数量   |
+
+##### 5.2.2 响应参数
+
+| 名称     | 说明                                                         |
+| -------- | ------------------------------------------------------------ |
+| appid | APP ID |
+| rank | app榜单排名 |
+| name | app名称 |
+| icon | app图标 |
+| downloads | app下载次数 |
+| score | app评分 |
+| link | app主页链接或下载链接 |
+| size | app大小，单位字节 |
+| md5 | app下载文件md5 |
+
+##### 5.2.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.122:10860/V1/apps/GetHotAppList' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'module=8'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "appid": "test",
+      "rank": 1,
+      "name": "xxxxxx",
+      "icon": "http://192.168.113.129:10085/policy/apps/1750238469801453135.png",
+      "downloads": 1000000000,
+      "score": 0,
+      "app_source": 1,
+      "link": "http://192.168.113.129:10085/policy/apk/pingtoolspro4.66.apk",
+      "size": 8708140,
+      "md5": "e6fa4e8e3204d201dc726a2a5d16e7b5"
+    },
+    {
+      "appid": "com.tdr3.hs.android",
+      "rank": 2,
+      "name": "HotSchedules",
+      "icon": "https://play-lh.googleusercontent.com/cudBRDzsvi50wundWmjnvvaotvejOERDJP4XDur6VtmeiI3aBdGEYmqNVc3Knev5BA=s64-rw",
+      "downloads": 0,
+      "score": 0,
+      "app_source": 0,
+      "link": "https://play.google.com/store/apps/details?id=com.tdr3.hs.android",
+      "size": 0,
+      "md5": ""
+    },
+    {
+      "appid": "com.openai.chatgpt",
+      "rank": 3,
+      "name": "ChatGPT",
+      "icon": "https://play-lh.googleusercontent.com/lmG9HlI0awHie0cyBieWXeNjpyXvHPwDBb8MNOVIyp0P8VEh95AiBHtUZSDVR3HLe3A=s64-rw",
+      "downloads": 0,
+      "score": 4.8,
+      "app_source": 0,
+      "link": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+      "size": 0,
+      "md5": ""
+    },
+    {
+      "appid": "com.google.android.apps.subscriptions.red",
+      "rank": 4,
+      "name": "Google One",
+      "icon": "https://play-lh.googleusercontent.com/B5AENJqFOd91t5cWZLTQbVUm7iDWzYVM1n0Pe2RI_46dhlWMtVAUBioUvy4YMXWdwA=s64-rw",
+      "downloads": 0,
+      "score": 4.2,
+      "app_source": 0,
+      "link": "https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red",
+      "size": 0,
+      "md5": ""
+    }
+  ]
+}
+```
+
 ### 6.H5游戏相关
 
 #### 6.1 获取推荐游戏
@@ -1542,24 +1692,162 @@ curl --location 'http://192.168.1.122:10860/GetHotAppList' \
 }
 ```
 
+#### 7.2 获取模块配置(V1)
+
+- POST {host}/V1/module/ModuleConfigList
+
+##### 7.2.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明   |
+|---------|------|--------|-----------|------|
+| channel | body | string | 否         | 渠道号  |
+| region  | body | string | 否 （默认 CN） | 国家或  |
+| lang    | body | string | 否 （默认 zh） | 语言   |
+
+##### 7.2.2 返回参数
+
+| 字段          | 类型     | 说明                                                                                |
+|-------------|--------|-----------------------------------------------------------------------------------|
+| id          | int    | 模块ID                                                                              |
+| category_id | int    | 模块分类唯一标识                                                                          |
+| name        | string | 模块名称                                                                              |
+| download_url        | string | 下载链接                                                                              |
+| html_url        | string | 网页链接                                                                              |
+| redirect_type        | int    | 跳转类型，可选值  <br/>1-APP   <br/>2-浏览器   <br/>3-内嵌网页   <br/>4-小程序   <br/>5-google play |
+| width        | double | 内嵌网页大小限制，宽                                                                        |
+| height        | double    | 内嵌网页大小限制，高                                                                        |
+| weight        | int    | 排序                                                                                |
+
+| category_id | 说明   |
+|-------------|------|
+| 1           | 新闻资讯 |
+| 2           | 股票   |
+| 3           | 天气   |
+| 4           | 应用市场 |
+| 5           | 星座   |
+| 6           | H5游戏 |
+| 7           | 小程序  |
+| 8           | 内嵌网页 |
+
+##### 7.2.3 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      //模块ID
+      "id": 1,
+      "name": "新闻资讯",
+      //模块分类唯一标识
+      "category_id": 1,
+      //下载链接
+      "download_url": "",
+      //网页链接
+      "html_url": "https://h5news.adcsnx.com",
+      //跳转类型 1-APP  2-网页  3-内嵌网页  4-小程序
+      "redirect_type": 2,
+      //内嵌网页大小限制，宽
+      "width": 100.6,
+      //内嵌网页大小限制，高
+      "height": 50.9,
+      //排序
+      "weight": 100
+    },
+    {
+      "id": 2,
+      "name": "股票",
+      //分类唯一标识
+      "category_id": 2,
+      "download_url": "http://www.abc.com",
+      "html_url": "http://www.abc.com",
+      "redirect_type": 1,
+      "width": 0,
+      "height": 0,
+      "weight": 10
+    },
+    {
+      "id": 3,
+      "name": "天气",
+      //分类唯一标识
+      "category_id": 3,
+      "download_url": "http://www.abc.com",
+      "html_url": "http://www.abc.com",
+      "redirect_type": 1,
+      "width": 0,
+      "height": 0,
+      "weight": 10
+    },
+    {
+      "id": 4,
+      "name": "应用市场",
+      //分类唯一标识
+      "category_id": 4,
+      "download_url": "http://www.abc.com",
+      "html_url": "http://www.abc.com",
+      "redirect_type": 1,
+      "width": 0,
+      "height": 0,
+      "weight": 10
+    },
+    {
+      "id": 5,
+      "name": "星座",
+      //分类唯一标识
+      "category_id": 5,
+      "download_url": "http://www.abc.com",
+      "html_url": "http://www.abc.com",
+      "redirect_type": 1,
+      "width": 0,
+      "height": 0,
+      "weight": 10
+    },
+    {
+      "id": 6,
+      "name": "H5游戏",
+      //分类唯一标识
+      "category_id": 6,
+      "download_url": "",
+      "html_url": "https://h5games.adcsnx.com",
+      "redirect_type": 2,
+      "width": 0,
+      "height": 0,
+      "weight": 10
+    },
+    {
+      "id": 8,
+      "name": "小程序",
+      //分类唯一标识
+      "category_id": 7,
+      "download_url": "",
+      "html_url": "",
+      "redirect_type": 4,
+      "width": 0,
+      "height": 0,
+      "weight": 10
+    }
+  ]
+}
+```
 
 
-#### 7.2 获取配置项
+
+#### 7.3 获取配置项
 
 - POST {host}/ModuleConfigOption
 
-##### 7.2.1 请求参数
+##### 7.3.1 请求参数
 
 | 名称 | 位置 | 类型 | 必选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 
-##### 7.2.2 返回参数
+##### 7.3.2 返回参数
 
 | 字段       | 类型   | 说明     |
 | ---------- | ------ | -------- |
 | search_url | string | 搜索地址 |
 
-##### 7.2.3 返回示例
+##### 7.3.3 返回示例
 
 ```json
 {
@@ -1569,10 +1857,6 @@ curl --location 'http://192.168.1.122:10860/GetHotAppList' \
     }
 }
 ```
-
-
-
-
 
 ### 8.小程序列表
 
