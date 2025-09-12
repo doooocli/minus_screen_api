@@ -17,7 +17,7 @@ var (
 
 func RegisterAPI() {
 	server.RegMod(NewModFinanceApi(handler.NewFinanceHandler()))
-	server.RegMod(NewModNewsApi(&handler.NewsHandler{}))
+	server.RegMod(NewModNewsApi(&handler.NewsHandlerOld{}))
 	server.RegMod(NewModAppMkApi(&handler.AppMkHandler{}))
 	server.RegMod(NewModWeatherApi(&handler.WeatherHandler{}))
 	server.RegMod(NewH5GameAPI(&handler.H5GameHandler{}))
@@ -39,6 +39,22 @@ func init() {
 			}
 		})
 	})
+	// API版本管理
+	initVersion()
+}
+
+func initVersion() {
+	server.BatchRegModTree(
+		&server.BatchModTree{
+			Name: "V1",
+			Children: []*server.BatchModTree{
+				{Obj: &ModAppsApi{}, Name: "apps"},
+				{Obj: &ModNewsApi{}, Name: "news"},
+				{Obj: &ModModuleApi{}, Name: "module"},
+				{Obj: &ModViewpagerApi{}, Name: "viewpager"},
+			},
+		},
+	)
 }
 
 type Mod_API struct{}

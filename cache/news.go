@@ -23,7 +23,7 @@ var (
 )
 
 // 获取缓存数据
-func GetChoiceNewsCache(module int, lang int) ([]*model.NewsData, error) {
+func GetChoiceNewsCacheOld(module int, lang int) ([]*model.NewsData, error) {
 	var (
 		cacheNum = 50
 		conds    = []string{
@@ -144,4 +144,32 @@ func GetLangCache() map[string]int {
 		libcom.JsonDecode(list, &result)
 	}
 	return result
+}
+
+/******* 新接口缓存 *******/
+// 获取精选资讯缓存
+func GetChoiceNewsCache(key string) []*model.NewsTData {
+	list := []*model.NewsTData{}
+	k := NewsChoiceDataCacheDataPrefix
+	isset, _ := db.SysRedis().Hash(k).HExists(key).Bool()
+	if isset {
+		cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
+		err := libcom.JsonDecode(cacheData, &list)
+		if err != nil {
+			log.Err(fmt.Sprintf("%v ", err))
+		}
+
+	}
+	return list
+}
+
+// 写入精选资讯缓存
+func SetChoiceNewsCache(key string, list []*model.NewsTData) {
+	k := NewsChoiceDataCacheDataPrefix
+	_Json, err := libcom.JsonEncode(list)
+	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
+	db.SysRedis().Key(k).Expire(1800).Error()
+	if err != nil {
+		log.Err(fmt.Sprintf("GetChoiceNews 缓存数据失败 %v", err))
+	}
 }

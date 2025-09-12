@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"go.manyji.com/lib/config"
@@ -9,15 +10,17 @@ import (
 	"go.manyji.com/lib/util/convert"
 	"math/rand"
 	"minus_screen_api/cache"
+	"minus_screen_api/internal/common"
 	"minus_screen_api/internal/db"
 	"minus_screen_api/internal/model"
 	"minus_screen_api/internal/server"
 	"minus_screen_api/pkg/errorMsg"
+	"strconv"
 	"strings"
 	"time"
 )
 
-type NewsHandler struct {
+type NewsHandlerOld struct {
 }
 
 var (
@@ -25,7 +28,7 @@ var (
 )
 
 // 获取精选资讯
-func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
+func (h *NewsHandlerOld) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 	var (
 		num    = 5
 		module = 1
@@ -41,7 +44,7 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 		lang = ctx.Args.Get("lang")
 	}
 	langId, _ := cache.GetLang(lang)
-	list, err := cache.GetChoiceNewsCache(module, langId)
+	list, err := cache.GetChoiceNewsCacheOld(module, langId)
 	if err != nil {
 		return nil, errors.New(errorMsg.DataError)
 	}
@@ -82,7 +85,7 @@ func randomNumbers(min, max, n int) []int {
 }
 
 // 获取资讯列表
-func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
+func (h *NewsHandlerOld) GetNews(ctx *server.Context) (interface{}, error) {
 	var (
 		pageIndex = 1
 		pageSize  = 30
@@ -138,7 +141,7 @@ func (h *NewsHandler) GetNews(ctx *server.Context) (interface{}, error) {
 }
 
 // 获取资讯详情
-func (h *NewsHandler) GetNewsInfo(ctx *server.Context) (interface{}, error) {
+func (h *NewsHandlerOld) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 	if !ctx.Args.Has("id") || ctx.Args.Get("id") == "" {
 		return nil, errors.New(errorMsg.ParamError)
 	}
@@ -163,7 +166,7 @@ func (h *NewsHandler) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 }
 
 // 获取资讯分类
-func (h *NewsHandler) GetNewsCate(ctx *server.Context) (interface{}, error) {
+func (h *NewsHandlerOld) GetNewsCate(ctx *server.Context) (interface{}, error) {
 	var (
 		lang  = "en"
 		conds = []string{
@@ -198,5 +201,129 @@ func (h *NewsHandler) GetNewsCate(ctx *server.Context) (interface{}, error) {
 	}
 	return map[string]interface{}{
 		"list": list,
+	}, nil
+}
+
+type NewsHandler struct {
+}
+
+// 获取精选资讯
+func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
+	var (
+		limit           int
+		querySQL        string
+		queryfiledValue []interface{}
+		ret             []interface{}
+	)
+	req := []common.CheckArgMap{
+		{Key: "channel", Msg: "缺少渠道参数"},
+		{Key: "region", Msg: "缺少国家地区参数"},
+		{Key: "lang", Msg: "缺少语言参数"},
+		{Key: "module", Msg: "缺少模块ID"},
+	}
+	err := common.CheckArgRequired(ctx.Args, req...)
+	if err != nil {
+		return nil, err
+	}
+	if n := ctx.Args.Get("num"); n == "" {
+		limit = 5
+	} else {
+		limit, err = strconv.Atoi(n)
+		if err != nil {
+			return err.Error(), nil
+		}
+	}
+	// 传入参数
+	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "region", "lang"},
+		[]string{"mtd.module_id", "cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
+
+	// 查看缓存
+	key := fmt.Sprintf("%v-%v-%v-%v", filedValue...)
+	list := cache.GetChoiceNewsCache(key)
+
+	// 默认参数
+	filedKeys = append(filedKeys, "mt.status", "mt.deleted", "cl.status", "cla.deleted")
+	filedValue = append(filedValue, 1, 0, 1, 0)
+
+	// 缓存没有记录
+	if len(list) == 0 {
+		// 拼接 where
+		var buffer bytes.Buffer
+		if len(filedKeys) > 0 {
+			for index, filed := range filedKeys {
+				if index == 0 {
+					buffer.WriteString(" Where ")
+				} else {
+					buffer.WriteString(" And ")
+				}
+
+				buffer.WriteString(filed)
+				buffer.WriteString(" = ?")
+			}
+		}
+		where := buffer.String()
+
+		count := 0
+		var queryCountSQL = "SELECT count(*) AS count FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id " +
+			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " + where
+		db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
+
+		if count == 0 {
+			// 通用模板
+			queryfiledValue = append(queryfiledValue, filedValue[0])
+			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsTData{}, "n.content").ColsToString() +
+				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
+				"JOIN news_source ns ON ns.id = mtd.record_id AND ns.status = 1 JOIN news n ON n.source_id=ns.id " +
+				"WHERE mt.status=1 AND mt.deleted=0 AND mtd.module_id=? AND mt.is_default=1 ORDER BY n.published DESC,mtd.weight DESC LIMIT 50;"
+		} else {
+			queryfiledValue = append(queryfiledValue, filedValue...)
+			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsTData{}, "n.content").ColsToString() +
+				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
+				"JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
+				"JOIN news_source ns ON ns.id = mtd.record_id AND ns.status = 1 JOIN news n ON n.source_id=ns.id " +
+				where + " ORDER BY mtd.weight DESC LIMIT 50;"
+		}
+
+		rows, err := db.DB().Query(querySQL, queryfiledValue...)
+		if err != nil {
+			log.Err(fmt.Sprintf("%v %+v", ctx.Args.Get("_ip"), err))
+			return nil, err
+		}
+		defer rows.Close()
+		for rows.Next() {
+			info := &model.NewsTData{}
+			if err := rows.Scan(formatStruct.ParseStructFields(info, "n.content").GetPtrs()...); err != nil {
+				log.Err(err)
+				continue
+			}
+			info.Link = fmt.Sprintf("%s%s%d", newsDomain, "/detail?id=", info.Id)
+			// 截取简介
+			desLen := 300
+			runes := []rune(info.Description)
+			info.Description = string(runes)
+			if len(runes) > desLen {
+				info.Description = string(runes[:desLen])
+			}
+			list = append(list, info)
+		}
+		if len(list) == 0 {
+			return list, nil
+		}
+		// 写入缓存
+		cache.SetChoiceNewsCache(key, list)
+	}
+	if limit >= len(list) {
+		return map[string]interface{}{
+			"list": list,
+		}, nil
+	}
+	randArr := randomNumbers(0, len(list)-1, limit)
+	for _, i := range randArr {
+		item := list[i]
+		item.Views, _ = cache.GetNewsViewsCache(item.Id)
+		ret = append(ret, item)
+	}
+	return map[string]interface{}{
+		"list": ret,
 	}, nil
 }

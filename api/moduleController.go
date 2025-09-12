@@ -37,3 +37,19 @@ func (h *ModConfigApi) API_ModuleConfigOption(ctx *server.Context) string {
 
 	return ctx.MakeResult(result)
 }
+
+/******* 新版接口 ********/
+type ModModuleApi struct {
+	handler *handler.ModuleHandler
+}
+
+// 模块配置
+func (h *ModModuleApi) API_ModuleConfigList(ctx *server.Context) interface{} {
+
+	result, err := h.handler.GetConfigList(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}

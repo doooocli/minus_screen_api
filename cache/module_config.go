@@ -1,9 +1,12 @@
 package cache
 
 import (
+	"fmt"
 	"go.manyji.com/lib/json"
+	"go.manyji.com/lib/log"
 	"minus_screen_api/internal/db"
 	"minus_screen_api/internal/model"
+	libcom "minus_screen_api/internal/server/com"
 )
 
 const (
@@ -13,7 +16,7 @@ const (
 	ModuleConfigExpired           = 3600 //1小时
 )
 
-func SetModuleConfigListCache(list []model.ModuleConfig) error {
+func SetModuleConfigListCacheOld(list []model.ModuleConfig) error {
 	if len(list) > 0 {
 		data, _ := json.Marshal(list)
 
@@ -25,7 +28,7 @@ func SetModuleConfigListCache(list []model.ModuleConfig) error {
 	return nil
 }
 
-func GetModuleConfigListCache() ([]model.ModuleConfig, error) {
+func GetModuleConfigListCacheOld() ([]model.ModuleConfig, error) {
 
 	list := []model.ModuleConfig{}
 
@@ -88,4 +91,33 @@ func SetModuleConfigOptionCache(option string) error {
 
 func GetModuleConfigOptionCache() (string, error) {
 	return db.SysRedis().String(ModuleConfigOptionCachePrefix).Get().String()
+}
+
+/****** 新版本接口缓存 ******/
+// 获取缓存
+func GetModuleConfigListCache(key string) []*model.ModuleConfigData {
+
+	list := []*model.ModuleConfigData{}
+	k := ModuleConfigCachePrefix
+	exist, _ := db.SysRedis().Hash(k).HExists(key).Bool()
+	if exist {
+		cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
+		err := libcom.JsonDecode(cacheData, &list)
+		if err != nil {
+			log.Err(err)
+		}
+
+	}
+	return list
+}
+
+// 写入缓存
+func SetModuleConfigListCache(key string, list []*model.ModuleConfigData) {
+	k := ModuleConfigCachePrefix
+	_Json, err := libcom.JsonEncode(list)
+	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
+	db.SysRedis().Key(k).Expire(1800).Error()
+	if err != nil {
+		log.Err(fmt.Sprintf("GetChoiceNews 缓存数据失败 %v", err))
+	}
 }
