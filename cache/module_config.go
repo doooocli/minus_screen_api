@@ -13,7 +13,8 @@ const (
 	ModuleConfigCachePrefix       = "moduleConfigCache"
 	ModuleLanguageCachePrefix     = "moduleLanguageCache"
 	ModuleConfigOptionCachePrefix = "moduleConfigOptionCache"
-	ModuleConfigExpired           = 3600 //1小时
+	ModuleConfigExpired           = 3600                      //1小时
+	ModuleTemplateCachePrefix     = "moduleTemplateCacheData" // 模块模板缓存
 )
 
 func SetModuleConfigListCacheOld(list []model.ModuleConfig) error {
@@ -98,7 +99,7 @@ func GetModuleConfigOptionCache() (string, error) {
 func GetModuleConfigListCache(key string) []*model.ModuleConfigData {
 
 	list := []*model.ModuleConfigData{}
-	k := ModuleConfigCachePrefix
+	k := ModuleTemplateCachePrefix
 	exist, _ := db.SysRedis().Hash(k).HExists(key).Bool()
 	if exist {
 		cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
@@ -113,7 +114,7 @@ func GetModuleConfigListCache(key string) []*model.ModuleConfigData {
 
 // 写入缓存
 func SetModuleConfigListCache(key string, list []*model.ModuleConfigData) {
-	k := ModuleConfigCachePrefix
+	k := ModuleTemplateCachePrefix
 	_Json, err := libcom.JsonEncode(list)
 	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
 	db.SysRedis().Key(k).Expire(1800).Error()

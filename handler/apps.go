@@ -468,6 +468,17 @@ func (h *AppsHandler) GetHotAppList(ctx *server.Context) (interface{}, error) {
 	// 默认参数
 	filedKeys = append(filedKeys, "mt.status", "mt.deleted", "cl.status", "cla.deleted")
 	filedValue = append(filedValue, 1, 0, 1, 0)
+
+	// 处理num
+	if n := ctx.Args.Get("num"); n == "" {
+		limit = 4
+	} else {
+		limit, err = strconv.Atoi(n)
+		if err != nil {
+			return nil, err
+		}
+	}
+
 	// 缓存没有记录
 	if len(list) == 0 {
 		// 拼接 where
@@ -485,14 +496,6 @@ func (h *AppsHandler) GetHotAppList(ctx *server.Context) (interface{}, error) {
 			}
 		}
 		where := buffer.String()
-		if n := ctx.Args.Get("num"); n == "" {
-			limit = 4
-		} else {
-			limit, err = strconv.Atoi(n)
-			if err != nil {
-				return nil, err
-			}
-		}
 
 		count := 0
 		var queryCountSQL = "SELECT count(*) AS count FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id " +
@@ -536,6 +539,10 @@ func (h *AppsHandler) GetHotAppList(ctx *server.Context) (interface{}, error) {
 		}
 		// 写入缓存
 		cache.SetHotAppsListCache(key, list)
+	} else {
+		if len(list) > limit {
+			return list[0:limit], nil
+		}
 	}
 	return list, nil
 }

@@ -20,6 +20,7 @@ var (
 	newsDomain                    = *config.String("news.domain", "http://192.168.1.30:10920", "新闻详情页")
 	defaultLang                   = 3
 	defaultLangName               = "en"
+	NewsChoiceTemplatePrefix      = "newsChoiceTemplateCacheData" // 精选资讯模板缓存
 )
 
 // 获取缓存数据
@@ -150,7 +151,7 @@ func GetLangCache() map[string]int {
 // 获取精选资讯缓存
 func GetChoiceNewsCache(key string) []*model.NewsTData {
 	list := []*model.NewsTData{}
-	k := NewsChoiceDataCacheDataPrefix
+	k := NewsChoiceTemplatePrefix
 	isset, _ := db.SysRedis().Hash(k).HExists(key).Bool()
 	if isset {
 		cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
@@ -165,7 +166,7 @@ func GetChoiceNewsCache(key string) []*model.NewsTData {
 
 // 写入精选资讯缓存
 func SetChoiceNewsCache(key string, list []*model.NewsTData) {
-	k := NewsChoiceDataCacheDataPrefix
+	k := NewsChoiceTemplatePrefix
 	_Json, err := libcom.JsonEncode(list)
 	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
 	db.SysRedis().Key(k).Expire(1800).Error()

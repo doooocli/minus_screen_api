@@ -26,3 +26,16 @@ func (h *ModH5GameAPI) API_GetRecommendGames(ctx *server.Context) string {
 
 	return ctx.MakeResult(result)
 }
+
+type ModGameAPI struct {
+	handler *handler.GameHandler
+}
+
+func (h *ModGameAPI) API_GetRecommendGames(ctx *server.Context) interface{} {
+	result, err := h.handler.GetRecommendGames(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}

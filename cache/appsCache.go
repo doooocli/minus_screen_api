@@ -16,7 +16,7 @@ import (
 var (
 	GameHotListCacheDataPrefix        = "gameHotListCacheData"
 	ApplicationHotListCacheDataPrefix = "applicationHotListCacheData"
-	HotAppsListCacheDataPrefix        = "hotAppsListCacheData"
+	HotAppsTemplateCacheDataPrefix    = "hotAppsTemplateCacheData" // 热门应用模板缓存
 )
 
 // 获取app缓存数据
@@ -73,7 +73,7 @@ func SetAppInfoCache(apps ...*model.AppInfo) error {
 // 获取热门应用缓存
 func GetHotAppsListCache(key string) []*model.HotAppInfoTData {
 	var list []*model.HotAppInfoTData
-	k := HotAppsListCacheDataPrefix
+	k := HotAppsTemplateCacheDataPrefix
 	isset, _ := db.SysRedis().Hash(k).HExists(key).Bool()
 	if isset {
 		cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
@@ -88,7 +88,7 @@ func GetHotAppsListCache(key string) []*model.HotAppInfoTData {
 
 // 写入获取热门应用缓存
 func SetHotAppsListCache(key string, list []*model.HotAppInfoTData) {
-	k := HotAppsListCacheDataPrefix
+	k := HotAppsTemplateCacheDataPrefix
 	_Json, err := libcom.JsonEncode(list)
 	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
 	db.SysRedis().Key(k).Expire(1800).Error()

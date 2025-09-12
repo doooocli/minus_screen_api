@@ -10,6 +10,7 @@ ____
 | 2025-09-21 | [精选资讯列表V1](#35-获取精选资讯列表) | /V1/news/GetChoiceNews         | 新闻资讯 | 新增   | 新增V1获取精选资讯列表 |
 | 2025-09-21 | [热门应用列表V1](#52-获取热门应用列表) | /V1/apps/GetHotAppList         | 应用市场 | 新增   | 新增V1获取热门应用列表 |
 | 2025-09-21 | [轮播图列表V1](#9轮播图列表)       | /V1/viewpager/GetViewpagerList | 轮播图  | 新增   | 新增V1获取轮播图列表  |
+| 2025-09-21 | [H5游戏列表V1](#62-获取推荐游戏)   | /V1/game/GetRecommendGames     | H5游戏 | 新增   | 新增V1获取H5游戏列表 |
 
 - 服务器信息
 
@@ -575,8 +576,8 @@ msg: "APINotFound": "API方法有误",
 
 ##### 3.4.1 请求参数
 
-| 名称 | 位置 | 类型   | 必选           | 说明 |
-| ---- | ---- | ------ | -------------- | ---- |
+| 名称   | 位置   | 类型     | 必选        | 说明 |
+|------|------|--------|-----------|----|
 | lang | body | string | 否 （默认 en） | 语言 |
 
 ##### 3.4.2 返回示例
@@ -609,13 +610,13 @@ msg: "APINotFound": "API方法有误",
 
 ##### 3.5.1 请求参数
 
-| 名称      | 位置   | 类型     | 必选        | 说明   |
-|---------|------|--------|-----------|------|
-| channel | body | string | 否         | 渠道号  |
-| region  | body | string | 否 （默认 CN） | 国家或  |
-| lang    | body | string | 否 （默认 zh） | 语言   |
-| module  | body | int    | 否         | 模块id |
-| num     | body | int    | 否 （默认5条）  | 数量   |
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| module  | body | int    | 是         | 模块id  |
+| channel | body | string | 否         | 渠道号   |
+| region  | body | string | 否 （默认 CN） | 国家或地区 |
+| lang    | body | string | 否 （默认 zh） | 语言    |
+| num     | body | int    | 否 （默认5条）  | 数量    |
 
 ##### 3.5.2 返回示例
 
@@ -880,12 +881,12 @@ msg: "APINotFound": "API方法有误",
 
 ##### 4.4.1 请求参数
 
-| 名称     | 位置 | 类型   | 必选           | 说明                                                         |
-| -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
-| location | body | string | 是             | `location`**(必选)**需要查询地区的[LocationID](https://dev.qweather.com/docs/resource/glossary/#locationid)例如 `location=101010100` |
-| lang     | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言 |
-| unit     | body | string | 否（默认 m）   | 数据单位设置，可选值包括`unit=m`（公制单位，默认）和`unit=i`（英制单位）。更多选项和说明参考[度量衡单位](https://dev.qweather.com/docs/resource/unit)。 |
-| hours    | body | int    | 否（默认24）   | 预报小时数，支持最多168小时预报 可选值24，72，168            |
+| 名称       | 位置   | 类型     | 必选        | 说明                                                                                                                        |
+|----------|------|--------|-----------|---------------------------------------------------------------------------------------------------------------------------|
+| location | body | string | 是         | `location`**(必选)**需要查询地区的[LocationID](https://dev.qweather.com/docs/resource/glossary/#locationid)例如 `location=101010100` |
+| lang     | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言                          |
+| unit     | body | string | 否（默认 m）   | 数据单位设置，可选值包括`unit=m`（公制单位，默认）和`unit=i`（英制单位）。更多选项和说明参考[度量衡单位](https://dev.qweather.com/docs/resource/unit)。               |
+| hours    | body | int    | 否（默认24）   | 预报小时数，支持最多168小时预报 可选值24，72，168                                                                                            |
 
 ##### 4.4.2 返回示例
 
@@ -1291,25 +1292,25 @@ msg: "APINotFound": "API方法有误",
 
 ##### 5.1.1 请求参数
 
-| 名称     | 位置 | 类型   | 必选           | 说明                                                         |
-| -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
-| module | body | int | 是 | 应用模块ID |
-| topType | body | int | 否 | default:0，0：免费榜单，1：收费榜单，2：收入榜单 |
-| num | body | int | 否 | default:4，查询榜单排名前个数 |
+| 名称      | 位置   | 类型  | 必选 | 说明                             |
+|---------|------|-----|----|--------------------------------|
+| module  | body | int | 是  | 应用模块ID                         |
+| topType | body | int | 否  | default:0，0：免费榜单，1：收费榜单，2：收入榜单 |
+| num     | body | int | 否  | default:4，查询榜单排名前个数            |
 
 ##### 5.1.2 响应参数
 
-| 名称     | 说明                                                         |
-| -------- | ------------------------------------------------------------ |
-| appid | APP ID |
-| rank | app榜单排名 |
-| name | app名称 |
-| icon | app图标 |
-| downloads | app下载次数 |
-| score | app评分 |
-| link | app主页链接或下载链接 |
-| size | app大小，单位字节 |
-| md5 | app下载文件md5 |
+| 名称        | 说明           |
+|-----------|--------------|
+| appid     | APP ID       |
+| rank      | app榜单排名      |
+| name      | app名称        |
+| icon      | app图标        |
+| downloads | app下载次数      |
+| score     | app评分        |
+| link      | app主页链接或下载链接 |
+| size      | app大小，单位字节   |
+| md5       | app下载文件md5   |
 
 ##### 5.1.3 返回示例
 
@@ -1382,27 +1383,27 @@ curl --location 'http://192.168.1.122:10860/GetHotAppList' \
 
 ##### 5.2.1 请求参数
 
-| 名称      | 位置   | 类型     | 必选        | 说明   |
-|---------|------|--------|-----------|------|
-| channel | body | string | 否         | 渠道号  |
-| region  | body | string | 否 （默认 CN） | 国家或  |
-| lang    | body | string | 否 （默认 zh） | 语言   |
-| module  | body | int    | 否         | 模块id |
-| num     | body | int    | 否 （默认5条）  | 数量   |
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| module  | body | int    | 是         | 模块id  |
+| channel | body | string | 否         | 渠道号   |
+| region  | body | string | 否 （默认 CN） | 国家或地区 |
+| lang    | body | string | 否 （默认 zh） | 语言    |
+| num     | body | int    | 否 （默认4条）  | 数量    |
 
 ##### 5.2.2 响应参数
 
-| 名称     | 说明                                                         |
-| -------- | ------------------------------------------------------------ |
-| appid | APP ID |
-| rank | app榜单排名 |
-| name | app名称 |
-| icon | app图标 |
-| downloads | app下载次数 |
-| score | app评分 |
-| link | app主页链接或下载链接 |
-| size | app大小，单位字节 |
-| md5 | app下载文件md5 |
+| 名称        | 说明           |
+|-----------|--------------|
+| appid     | APP ID       |
+| rank      | app榜单排名      |
+| name      | app名称        |
+| icon      | app图标        |
+| downloads | app下载次数      |
+| score     | app评分        |
+| link      | app主页链接或下载链接 |
+| size      | app大小，单位字节   |
+| md5       | app下载文件md5   |
 
 ##### 5.2.3 返回示例
 
@@ -1558,6 +1559,60 @@ curl --location 'http://192.168.1.122:10860/V1/apps/GetHotAppList' \
 }
 ```
 
+#### 6.2 获取推荐游戏
+
+- POST {host}/V1/game/GetRecommendGames
+
+##### 6.2.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| module  | body | int    | 是         | 模块id  |
+| channel | body | string | 否         | 渠道号   |
+| region  | body | string | 否 （默认 CN） | 国家或地区 |
+| lang    | body | string | 否 （默认 zh） | 语言    |
+| num     | body | int    | 否 （默认5条）  | 数量    |
+
+##### 6.2.2 返回示例
+
+```shell
+curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'module=6' \
+--data-urlencode 'channel=0BHLRNZ0' \
+--data-urlencode 'region=SG' \
+--data-urlencode 'lang=en' \
+--data-urlencode 'num='
+```
+```json
+{
+    "Code": 0,
+    "Data": [
+        {
+            "id": 447,
+            "name": "Watermelon Match",
+            "icon": "https://www.gameboxcn.xyz/Watermelon-Match/miniplay_resource/icon_152x152.png",
+            "url": "https://www.gameboxcn.xyz/Watermelon-Match/index.html",
+            "weight": 33
+        },
+        {
+            "id": 507,
+            "name": "Bottle_Flip_3D",
+            "icon": "https://www.gameboxcn.xyz/upload/logo/1.png",
+            "url": "https://www.gameboxcn.xyz/Bottle_Flip_3D/",
+            "weight": 22
+        },
+        {
+            "id": 506,
+            "name": "Smiley-Glass",
+            "icon": "https://www.gameboxcn.xyz/upload/20240729/1722218131609289174.png",
+            "url": "https://www.gameboxcn.xyz/Smiley-Glass/",
+            "weight": 11
+        }
+    ]
+}
+```
+
 ### 7.模块配置
 
 #### 7.1 获取模块配置
@@ -1702,24 +1757,24 @@ curl --location 'http://192.168.1.122:10860/V1/apps/GetHotAppList' \
 
 ##### 7.2.1 请求参数
 
-| 名称      | 位置   | 类型     | 必选        | 说明   |
-|---------|------|--------|-----------|------|
-| channel | body | string | 否         | 渠道号  |
-| region  | body | string | 否 （默认 CN） | 国家或  |
-| lang    | body | string | 否 （默认 zh） | 语言   |
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| channel | body | string | 否         | 渠道号   |
+| region  | body | string | 否 （默认 CN） | 国家或地区 |
+| lang    | body | string | 否 （默认 zh） | 语言    |
 
 ##### 7.2.2 返回参数
 
-| 字段          | 类型     | 说明                                                                                |
-|-------------|--------|-----------------------------------------------------------------------------------|
-| id          | int    | 模块ID                                                                              |
-| category_id | int    | 模块分类唯一标识                                                                          |
-| name        | string | 模块名称                                                                              |
-| download_url        | string | 下载链接                                                                              |
-| html_url        | string | 网页链接                                                                              |
-| redirect_type        | int    | 跳转类型，可选值  <br/>1-APP   <br/>2-浏览器   <br/>3-内嵌网页   <br/>4-小程序   <br/>5-google play |
-| width        | double | 内嵌网页大小限制，宽                                                                        |
-| height        | double    | 内嵌网页大小限制，高                                                                        |
+| 字段            | 类型     | 说明                                                                                |
+|---------------|--------|-----------------------------------------------------------------------------------|
+| id            | int    | 模块ID                                                                              |
+| category_id   | int    | 模块分类唯一标识                                                                          |
+| name          | string | 模块名称                                                                              |
+| download_url  | string | 下载链接                                                                              |
+| html_url      | string | 网页链接                                                                              |
+| redirect_type | int    | 跳转类型，可选值  <br/>1-APP   <br/>2-浏览器   <br/>3-内嵌网页   <br/>4-小程序   <br/>5-google play |
+| width         | double | 内嵌网页大小限制，宽                                                                        |
+| height        | double | 内嵌网页大小限制，高                                                                        |
 | weight        | int    | 排序                                                                                |
 
 | category_id | 说明   |
@@ -1874,14 +1929,14 @@ curl --location 'http://192.168.1.122:10860/V1/apps/GetHotAppList' \
 
 ##### 8.1.2 返回参数
 
-| 字段 |类型| 说明     |
-|--------|---|--------|
-| name | string | 名称     |
-| app_id | string | appid  |
-| icon | string | 图标     |
-| download | string | 下载地址   |
-| pack_size | int | 包大小（B） |
-| pack_md5 | string | 包文件md5 |
+| 字段        | 类型     | 说明     |
+|-----------|--------|--------|
+| name      | string | 名称     |
+| app_id    | string | appid  |
+| icon      | string | 图标     |
+| download  | string | 下载地址   |
+| pack_size | int    | 包大小（B） |
+| pack_md5  | string | 包文件md5 |
 
 ##### 8.1.3 返回示例
 
@@ -1921,13 +1976,13 @@ curl --location 'http://192.168.1.122:10860/V1/apps/GetHotAppList' \
 
 ##### 9.1.1 请求参数
 
-| 名称      | 位置   | 类型     | 必选        | 说明   |
-|---------|------|--------|-----------|------|
-| channel | body | string | 否         | 渠道号  |
-| region  | body | string | 否 （默认 CN） | 国家或  |
-| lang    | body | string | 否 （默认 zh） | 语言   |
-| module  | body | int    | 否         | 模块id |
-| num     | body | int    | 否 （默认5条）  | 数量   |
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| module  | body | int    | 是         | 模块id  |
+| channel | body | string | 否         | 渠道号   |
+| region  | body | string | 否 （默认 CN） | 国家或地区 |
+| lang    | body | string | 否 （默认 zh） | 语言    |
+| num     | body | int    | 否 （默认5条）  | 数量    |
 
 ##### 9.1.2 响应参数
 
