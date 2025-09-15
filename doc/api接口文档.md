@@ -1930,7 +1930,7 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 | channel | body | string | 否         | 渠道号   |
 | region  | body | string | 否 （默认 CN） | 国家或地区 |
 | lang    | body | string | 否 （默认 zh） | 语言    |
-| num     | body | int    | 否 （默认5条）  | 数量    |
+| num     | body | int    | 否 （默认2条）  | 数量    |
 
 ##### 7.4.2 响应参数
 
