@@ -11,7 +11,8 @@ ____
 | 2025-09-11 | [热门应用列表V1](#52-获取热门应用列表) | /V1/apps/GetHotAppList         | 应用市场 | 新增   | 新增V1获取热门应用列表 |
 | 2025-09-11 | [轮播图列表V1](#9轮播图列表)       | /V1/viewpager/GetViewpagerList | 轮播图  | 新增   | 新增V1获取轮播图列表  |
 | 2025-09-11 | [H5游戏列表V1](#62-获取推荐游戏)   | /V1/game/GetRecommendGames     | H5游戏 | 新增   | 新增V1获取H5游戏列表 |
-| 2025-09-15 | [发现模块列表](#74-获取发现模块列表)   | /V1/discover/DiscoverList      | 发现   | 新增   | 新增V1获取发现模块列表 |
+| 2025-09-15 | [发现模块V1列表](#74-获取发现模块列表) | /V1/discover/DiscoverList      | 发现   | 新增   | 新增V1获取发现模块列表 |
+| 2025-09-15 | [资讯分类V1列表](#36-资讯分类)     | /V1/news/GetNewsCate           | 新闻资讯 | 新增   | 新增V1获取资讯分类列表 |
 
 - 服务器信息
 
@@ -650,6 +651,41 @@ msg: "APINotFound": "API方法有误",
       }
     ]
   }
+}
+```
+
+#### 3.6 资讯分类
+
+- POST {host}/V1/news/GetNewsCate
+
+##### 3.6.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| module  | body | int    | 是         | 模块id  |
+| channel | body | string | 否         | 渠道号   |
+| region  | body | string | 否 （默认 CN） | 国家或地区 |
+| lang    | body | string | 否 （默认 zh） | 语言    |
+
+##### 3.6.2 返回示例
+
+```json
+{
+    "Code": 0,
+    "Data": {
+        "list": [
+            {
+                "source_id": 12,
+                "name": "汽车",
+                "weight": 21
+            },
+            {
+                "source_id": 10,
+                "name": "科技",
+                "weight": 20
+            }
+        ]
+    }
 }
 ```
 

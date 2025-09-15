@@ -21,6 +21,7 @@ var (
 	defaultLang                   = 3
 	defaultLangName               = "en"
 	NewsChoiceTemplatePrefix      = "newsChoiceTemplateCacheData" // 精选资讯模板缓存
+	NewsCateTemplatePrefix        = "newsCateTemplateCacheData"   // 精选资讯模板缓存
 )
 
 // 获取缓存数据
@@ -171,6 +172,33 @@ func SetChoiceNewsCache(key string, list []*model.NewsTData) {
 	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
 	db.SysRedis().Key(k).Expire(1800).Error()
 	if err != nil {
-		log.Err(fmt.Sprintf("GetChoiceNews 缓存数据失败 %v", err))
+		log.Err(fmt.Sprintf("SetChoiceNewsCache 缓存数据失败 %v", err))
+	}
+}
+
+// 获取资讯分类缓存
+func GetNewsCateCache(key string) []*model.NewsSourceTData {
+	list := []*model.NewsSourceTData{}
+	k := NewsCateTemplatePrefix
+	isset, _ := db.SysRedis().Hash(k).HExists(key).Bool()
+	if isset {
+		cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
+		err := libcom.JsonDecode(cacheData, &list)
+		if err != nil {
+			log.Err(fmt.Sprintf("%v ", err))
+		}
+
+	}
+	return list
+}
+
+// 写入资讯分类缓存
+func SetNewsCateCache(key string, list []*model.NewsSourceTData) {
+	k := NewsCateTemplatePrefix
+	_Json, err := libcom.JsonEncode(list)
+	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
+	db.SysRedis().Key(k).Expire(1800).Error()
+	if err != nil {
+		log.Err(fmt.Sprintf("SetNewsCateCache 缓存数据失败 %v", err))
 	}
 }
