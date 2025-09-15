@@ -36,3 +36,10 @@ type ModuleConfigData struct {
 	Status       int     `json:"-" field:"-"`               //状态，1-正常 2-禁用
 	CreatedAt    int64   `json:"-" field:"-"`
 }
+
+// 发现模块
+type Discover struct {
+	ModuleId int64  `json:"module_id" field:"mc.id AS module_id"` //模块ID
+	Name     string `json:"name" field:"mc.name"`                 //模块名称
+	Weight   int    `json:"weight" field:"mtd.weight"`            //排序
+}

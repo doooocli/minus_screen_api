@@ -6,11 +6,12 @@ ____
 
 | 日期         | 功能                       | 接口                             | 模块类型 | 修改类型 | 说明           |
 |------------|--------------------------|--------------------------------|------|------|--------------|
-| 2025-09-21 | [模块配置列表V1](#72-获取模块配置)   | /V1/module/ModuleConfigList    | 模块列表 | 新增   | 新增V1获取模块列表   |
-| 2025-09-21 | [精选资讯列表V1](#35-获取精选资讯列表) | /V1/news/GetChoiceNews         | 新闻资讯 | 新增   | 新增V1获取精选资讯列表 |
-| 2025-09-21 | [热门应用列表V1](#52-获取热门应用列表) | /V1/apps/GetHotAppList         | 应用市场 | 新增   | 新增V1获取热门应用列表 |
-| 2025-09-21 | [轮播图列表V1](#9轮播图列表)       | /V1/viewpager/GetViewpagerList | 轮播图  | 新增   | 新增V1获取轮播图列表  |
-| 2025-09-21 | [H5游戏列表V1](#62-获取推荐游戏)   | /V1/game/GetRecommendGames     | H5游戏 | 新增   | 新增V1获取H5游戏列表 |
+| 2025-09-11 | [模块配置列表V1](#72-获取模块配置)   | /V1/module/ModuleConfigList    | 模块列表 | 新增   | 新增V1获取模块列表   |
+| 2025-09-11 | [精选资讯列表V1](#35-获取精选资讯列表) | /V1/news/GetChoiceNews         | 新闻资讯 | 新增   | 新增V1获取精选资讯列表 |
+| 2025-09-11 | [热门应用列表V1](#52-获取热门应用列表) | /V1/apps/GetHotAppList         | 应用市场 | 新增   | 新增V1获取热门应用列表 |
+| 2025-09-11 | [轮播图列表V1](#9轮播图列表)       | /V1/viewpager/GetViewpagerList | 轮播图  | 新增   | 新增V1获取轮播图列表  |
+| 2025-09-11 | [H5游戏列表V1](#62-获取推荐游戏)   | /V1/game/GetRecommendGames     | H5游戏 | 新增   | 新增V1获取H5游戏列表 |
+| 2025-09-15 | [发现模块列表](#74-获取发现模块列表)   | /V1/discover/DiscoverList      | 发现   | 新增   | 新增V1获取发现模块列表 |
 
 - 服务器信息
 
@@ -1917,6 +1918,57 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 }
 ```
 
+#### 7.4 获取发现模块列表
+
+- POST {host}/V1/discover/DiscoverList
+
+##### 7.4.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| module  | body | int    | 是         | 模块id  |
+| channel | body | string | 否         | 渠道号   |
+| region  | body | string | 否 （默认 CN） | 国家或地区 |
+| lang    | body | string | 否 （默认 zh） | 语言    |
+| num     | body | int    | 否 （默认5条）  | 数量    |
+
+##### 7.4.2 响应参数
+
+| 名称        | 说明     |
+|-----------|--------|
+| module_id | 子模块id  |
+| name      | 模块名称   |
+| weight    | 排名权重   |
+
+##### 7.4.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.89:10860/V1/discover/DiscoverList' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'module=13' \
+--data-urlencode 'channel=0BHLRNZ0' \
+--data-urlencode 'region=SG' \
+--data-urlencode 'lang=en'
+```
+
+```json
+{
+    "Code": 0,
+    "Data": [
+        {
+            "module_id": 5,
+            "name": "星座",
+            "weight": 99
+        },
+        {
+            "module_id": 3,
+            "name": "天气",
+            "weight": 88
+        }
+    ]
+}
+```
+
 ### 8.小程序列表
 
 #### 8.1 获取小程序列表
@@ -1970,7 +2022,7 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 
 ### 9.轮播图列表
 
-#### 9.1 获取轮播图列表(V1)
+#### 9.1 获取轮播图列表
 
 - POST {host}/V1/viewpager/GetViewpagerList
 

@@ -13,8 +13,9 @@ const (
 	ModuleConfigCachePrefix       = "moduleConfigCache"
 	ModuleLanguageCachePrefix     = "moduleLanguageCache"
 	ModuleConfigOptionCachePrefix = "moduleConfigOptionCache"
-	ModuleConfigExpired           = 3600                      //1小时
-	ModuleTemplateCachePrefix     = "moduleTemplateCacheData" // 模块模板缓存
+	ModuleConfigExpired           = 3600                        //1小时
+	ModuleTemplateCachePrefix     = "moduleTemplateCacheData"   // 模块模板缓存
+	DiscoverTemplateCachePrefix   = "discoverTemplateCacheData" // 发现模块模板缓存
 )
 
 func SetModuleConfigListCacheOld(list []model.ModuleConfig) error {
@@ -95,7 +96,7 @@ func GetModuleConfigOptionCache() (string, error) {
 }
 
 /****** 新版本接口缓存 ******/
-// 获取缓存
+// 获取模块列表缓存
 func GetModuleConfigListCache(key string) []*model.ModuleConfigData {
 
 	list := []*model.ModuleConfigData{}
@@ -112,13 +113,41 @@ func GetModuleConfigListCache(key string) []*model.ModuleConfigData {
 	return list
 }
 
-// 写入缓存
+// 写入模块列表缓存
 func SetModuleConfigListCache(key string, list []*model.ModuleConfigData) {
 	k := ModuleTemplateCachePrefix
 	_Json, err := libcom.JsonEncode(list)
 	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
 	db.SysRedis().Key(k).Expire(1800).Error()
 	if err != nil {
-		log.Err(fmt.Sprintf("GetChoiceNews 缓存数据失败 %v", err))
+		log.Err(fmt.Sprintf("SetModuleConfigListCache 缓存数据失败 %v", err))
+	}
+}
+
+// 获取发现模块列表缓存
+func GetDiscoverListCache(key string) []*model.Discover {
+
+	list := []*model.Discover{}
+	k := DiscoverTemplateCachePrefix
+	exist, _ := db.SysRedis().Hash(k).HExists(key).Bool()
+	if exist {
+		cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
+		err := libcom.JsonDecode(cacheData, &list)
+		if err != nil {
+			log.Err(err)
+		}
+
+	}
+	return list
+}
+
+// 写入发现模块列表缓存
+func SetDiscoverListCache(key string, list []*model.Discover) {
+	k := DiscoverTemplateCachePrefix
+	_Json, err := libcom.JsonEncode(list)
+	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
+	db.SysRedis().Key(k).Expire(1800).Error()
+	if err != nil {
+		log.Err(fmt.Sprintf("SetDiscoverListCache 缓存数据失败 %v", err))
 	}
 }

@@ -53,3 +53,18 @@ func (h *ModModuleApi) API_ModuleConfigList(ctx *server.Context) interface{} {
 
 	return ctx.MakeResult(result)
 }
+
+type ModDiscoverAPI struct {
+	handler *handler.DiscoverHandler
+}
+
+// 发现模块
+func (h *ModDiscoverAPI) API_DiscoverList(ctx *server.Context) interface{} {
+
+	result, err := h.handler.GetDiscoverList(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}
