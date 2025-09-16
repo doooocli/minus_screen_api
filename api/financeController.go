@@ -72,3 +72,17 @@ func (h *ModFinanceApi) API_GetFinanceHistory(ctx *server.Context) string {
 
 	return ctx.MakeResult(result)
 }*/
+
+type ModStockApi struct {
+	handler *handler.StockHandler
+}
+
+// 推荐股票列表
+func (h *ModStockApi) API_GetRecommendSymbol(ctx *server.Context) interface{} {
+	result, err := h.handler.GetRecommendTickers(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}

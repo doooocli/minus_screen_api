@@ -270,6 +270,7 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 
 		if count == 0 {
 			// 通用模板
+			log.Info(fmt.Sprintf("查询不到对应模板[%v]，正在使用通用模板", key))
 			queryfiledValue = append(queryfiledValue, filedValue[0])
 			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsTData{}, "n.content").ColsToString() +
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
@@ -381,6 +382,7 @@ func (h *NewsHandler) GetNewsCate(ctx *server.Context) (interface{}, error) {
 
 		if count == 0 {
 			// 通用模板
+			log.Info(fmt.Sprintf("查询不到对应模板[%v]，正在使用通用模板", key))
 			queryfiledValue = append(queryfiledValue, filedValue[0])
 			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsSourceTData{}, "n.content").ColsToString() +
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +

@@ -13,6 +13,7 @@ ____
 | 2025-09-11 | [H5游戏列表V1](#62-获取推荐游戏)   | /V1/game/GetRecommendGames     | H5游戏 | 新增   | 新增V1获取H5游戏列表 |
 | 2025-09-15 | [发现模块V1列表](#74-获取发现模块列表) | /V1/discover/DiscoverList      | 发现   | 新增   | 新增V1获取发现模块列表 |
 | 2025-09-15 | [资讯分类V1列表](#36-资讯分类)     | /V1/news/GetNewsCate           | 新闻资讯 | 新增   | 新增V1获取资讯分类列表 |
+| 2025-09-16 | [推荐股票V1列表](#25-获取推荐股票)   | /V1/stock/GetRecommendSymbol   | 股票   | 新增   | 新增V1获取推荐股票列表 |
 
 - 服务器信息
 
@@ -444,6 +445,70 @@ msg: "APINotFound": "API方法有误",
       }
     }
   ]
+}
+```
+
+#### 2.5 获取推荐股票
+
+- POST {host}/V1/stock/GetRecommendSymbol
+
+##### 2.5.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| module  | body | int    | 是         | 模块id  |
+| channel | body | string | 否         | 渠道号   |
+| region  | body | string | 否 （默认 CN） | 国家或地区 |
+| lang    | body | string | 否 （默认 zh） | 语言    |
+| num     | body | int    | 否 （默认5条）  | 数量    |
+
+##### 2.5.2 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "list": [
+      {
+        //名称
+        "company_name": "道琼斯工业平均指数",
+        //股票代码
+        "symbol": "DJIA"
+      },
+      {
+        "company_name": "标普500指数",
+        "symbol": "ES=F"
+      },
+      {
+        "company_name": "纳斯达克综合指数",
+        "symbol": "NQ=F"
+      },
+      {
+        "company_name": "英国富时100指数",
+        "symbol": "^FTSE"
+      },
+      {
+        "company_name": "德国DAX指数",
+        "symbol": "^GDAXI"
+      },
+      {
+        "company_name": "法国CAC40指数",
+        "symbol": "^FCHI"
+      },
+      {
+        "company_name": "日经225指数",
+        "symbol": "^N225"
+      },
+      {
+        "company_name": "香港恒生指数",
+        "symbol": "^HSI"
+      },
+      {
+        "company_name": "沪深300指数",
+        "symbol": "000300.SS"
+      }
+    ]
+  }
 }
 ```
 

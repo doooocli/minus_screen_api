@@ -9,6 +9,12 @@ type RecommendSymbol struct {
 	CreatedAt   int64  `json:"created_at" field:"created_at"`
 }
 
+type RecommendStockTData struct {
+	CompanyName string `json:"company_name" field:"sl.company_name"` //股票名称
+	Symbol      string `json:"symbol" field:"sl.symbol"`             //股票代码
+	Weight      int64  `json:"weight" field:"mtd.weight"`
+}
+
 type StockMeta struct {
 	Currency             string  `json:"currency"`
 	Symbol               string  `json:"symbol"`

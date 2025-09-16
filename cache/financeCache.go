@@ -1,10 +1,12 @@
 package cache
 
 import (
+	"fmt"
 	"go.manyji.com/lib/json"
 	"go.manyji.com/lib/log"
 	"minus_screen_api/internal/db"
 	"minus_screen_api/internal/model"
+	libcom "minus_screen_api/internal/server/com"
 	"minus_screen_api/pkg/yfinance"
 	"time"
 )
@@ -15,6 +17,7 @@ const (
 	LiveStockInfoCachePrefix   = "liveStockInfoCachePrefix"   //股票分时数据
 	StockListExpired           = 86400                        //1天
 	RealtimeStockExpired       = 300                          //5分钟
+	StockTemplateCachePrefix   = "StockTemplateCache"         //推荐股票列表缓存
 
 	// 股票搜索
 	StockSearchCachePrefix = "stockSearch"
@@ -153,4 +156,32 @@ func GetSearchCache(keyword string) ([]*model.PeriodStockInfoResp, error) {
 	err = json.Unmarshal([]byte(result), &list)
 
 	return list, err
+}
+
+/******* 新接口缓存 *******/
+// 获取推荐股票缓存
+func GetRecommendStockListCache(key string) []*model.RecommendStockTData {
+	list := []*model.RecommendStockTData{}
+	k := StockTemplateCachePrefix
+	isset, _ := db.SysRedis().Hash(k).HExists(key).Bool()
+	if isset {
+		cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
+		err := libcom.JsonDecode(cacheData, &list)
+		if err != nil {
+			log.Err(fmt.Sprintf("%v ", err))
+		}
+
+	}
+	return list
+}
+
+// 写入推荐股票缓存
+func SetRecommendStockListCache(key string, list []*model.RecommendStockTData) {
+	k := StockTemplateCachePrefix
+	_Json, err := libcom.JsonEncode(list)
+	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
+	db.SysRedis().Key(k).Expire(1800).Error()
+	if err != nil {
+		log.Err(fmt.Sprintf("SetRecommendStockListCache 缓存数据失败 %v", err))
+	}
 }

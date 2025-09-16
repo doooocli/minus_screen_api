@@ -204,6 +204,7 @@ func (c *ModuleHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 
 		if count == 0 {
 			// 通用模板
+			log.Info(fmt.Sprintf("查询不到对应模板[%v]，正在使用通用模板", key))
 			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.ModuleConfigData{}, "n.content").ColsToString() +
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id=-1 JOIN module_config mc " +
 				"ON mc.id = mtd.module_id AND mc.status = 1 WHERE mt.status=1 AND mt.deleted=0 AND mt.is_default=1 ORDER BY mtd.weight DESC;"
@@ -249,6 +250,7 @@ func (c *DiscoverHandler) GetDiscoverList(ctx *server.Context) (interface{}, err
 		queryfiledValue []interface{}
 	)
 	req := []common.CheckArgMap{
+		{Key: "module", Msg: "缺少模块ID"},
 		{Key: "channel", Msg: "缺少渠道参数"},
 		{Key: "region", Msg: "缺少国家地区参数"},
 		{Key: "lang", Msg: "缺少语言参数"},
@@ -262,7 +264,7 @@ func (c *DiscoverHandler) GetDiscoverList(ctx *server.Context) (interface{}, err
 		[]string{"mtd.module_id", "cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
 
 	// 查看缓存
-	key := fmt.Sprintf("%v-%v-%v", filedValue...)
+	key := fmt.Sprintf("%v-%v-%v-%v", filedValue...)
 	list := cache.GetDiscoverListCache(key)
 
 	// 默认参数
@@ -303,6 +305,7 @@ func (c *DiscoverHandler) GetDiscoverList(ctx *server.Context) (interface{}, err
 
 		if count == 0 {
 			// 通用模板
+			log.Info(fmt.Sprintf("查询不到对应模板[%v]，正在使用通用模板", key))
 			queryfiledValue = append(queryfiledValue, filedValue[0])
 			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.Discover{}).ColsToString() +
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +

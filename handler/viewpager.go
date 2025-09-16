@@ -79,17 +79,19 @@ func (h *ViewpagerHandler) GetViewpagerList(ctx *server.Context) (interface{}, e
 
 		if count == 0 {
 			// 通用模板
+			log.Info(fmt.Sprintf("查询不到对应模板[%v]，正在使用通用模板", key))
 			queryfiledValue = append(queryfiledValue, filedValue[0])
 			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.ViewpagerTData{}).ColsToString() +
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
-				"mtd.record_id<>-1 JOIN viewpager v ON mtd.record_id=v.id WHERE mt.status=1 AND mt.deleted=0 AND " +
+				"mtd.record_id<>-1 JOIN viewpager v ON mtd.record_id=v.id AND v.status=1 AND v.deleted=0 WHERE mt.status=1 AND mt.deleted=0 AND " +
 				"mtd.module_id=? AND mt.is_default=1 ORDER BY mtd.weight DESC LIMIT ?;"
 		} else {
 			queryfiledValue = append(queryfiledValue, filedValue...)
 			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.ViewpagerTData{}).ColsToString() +
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
 				"mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON " +
-				"mt.country_lang_id=cla.id JOIN viewpager v ON mtd.record_id=v.id " + where + " ORDER BY mtd.weight DESC LIMIT ?;"
+				"mt.country_lang_id=cla.id JOIN viewpager v ON mtd.record_id=v.id AND v.status=1 AND v.deleted=0" +
+				where + " ORDER BY mtd.weight DESC LIMIT ?;"
 		}
 
 		rows, err := db.DB().Query(querySQL, append(queryfiledValue, limit)...)
