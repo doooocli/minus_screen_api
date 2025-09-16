@@ -4,16 +4,17 @@ ____
 
 >### 修改日志
 
-| 日期         | 功能                       | 接口                             | 模块类型 | 修改类型 | 说明           |
-|------------|--------------------------|--------------------------------|------|------|--------------|
-| 2025-09-11 | [模块配置列表V1](#72-获取模块配置)   | /V1/module/ModuleConfigList    | 模块列表 | 新增   | 新增V1获取模块列表   |
-| 2025-09-11 | [精选资讯列表V1](#35-获取精选资讯列表) | /V1/news/GetChoiceNews         | 新闻资讯 | 新增   | 新增V1获取精选资讯列表 |
-| 2025-09-11 | [热门应用列表V1](#52-获取热门应用列表) | /V1/apps/GetHotAppList         | 应用市场 | 新增   | 新增V1获取热门应用列表 |
-| 2025-09-11 | [轮播图列表V1](#9轮播图列表)       | /V1/viewpager/GetViewpagerList | 轮播图  | 新增   | 新增V1获取轮播图列表  |
-| 2025-09-11 | [H5游戏列表V1](#62-获取推荐游戏)   | /V1/game/GetRecommendGames     | H5游戏 | 新增   | 新增V1获取H5游戏列表 |
-| 2025-09-15 | [发现模块V1列表](#74-获取发现模块列表) | /V1/discover/DiscoverList      | 发现   | 新增   | 新增V1获取发现模块列表 |
-| 2025-09-15 | [资讯分类V1列表](#36-资讯分类)     | /V1/news/GetNewsCate           | 新闻资讯 | 新增   | 新增V1获取资讯分类列表 |
-| 2025-09-16 | [推荐股票V1列表](#25-获取推荐股票)   | /V1/stock/GetRecommendSymbol   | 股票   | 新增   | 新增V1获取推荐股票列表 |
+| 日期         | 功能                       | 接口                               | 模块类型 | 修改类型 | 说明            |
+|------------|--------------------------|----------------------------------|------|------|---------------|
+| 2025-09-11 | [模块配置列表V1](#72-获取模块配置)   | /V1/module/ModuleConfigList      | 模块列表 | 新增   | 新增V1获取模块列表    |
+| 2025-09-11 | [精选资讯列表V1](#35-获取精选资讯列表) | /V1/news/GetChoiceNews           | 新闻资讯 | 新增   | 新增V1获取精选资讯列表  |
+| 2025-09-11 | [热门应用列表V1](#52-获取热门应用列表) | /V1/apps/GetHotAppList           | 应用市场 | 新增   | 新增V1获取热门应用列表  |
+| 2025-09-11 | [轮播图列表V1](#9轮播图列表)       | /V1/viewpager/GetViewpagerList   | 轮播图  | 新增   | 新增V1获取轮播图列表   |
+| 2025-09-11 | [H5游戏列表V1](#62-获取推荐游戏)   | /V1/game/GetRecommendGames       | H5游戏 | 新增   | 新增V1获取H5游戏列表  |
+| 2025-09-15 | [发现模块V1列表](#74-获取发现模块列表) | /V1/discover/DiscoverList        | 发现   | 新增   | 新增V1获取发现模块列表  |
+| 2025-09-15 | [资讯分类V1列表](#36-资讯分类)     | /V1/news/GetNewsCate             | 新闻资讯 | 新增   | 新增V1获取资讯分类列表  |
+| 2025-09-16 | [推荐股票V1列表](#25-获取推荐股票)   | /V1/stock/GetRecommendSymbol     | 股票   | 新增   | 新增V1获取推荐股票列表  |
+| 2025-09-16 | [推荐小程序V1列表](#82-获取小程序列表) | /V1/mini_program/GetMiniPrograms | 小程序  | 新增   | 新增V1获取推荐小程序列表 |
 
 - 服务器信息
 
@@ -466,49 +467,29 @@ msg: "APINotFound": "API方法有误",
 
 ```json
 {
-  "Code": 0,
-  "Data": {
-    "list": [
-      {
-        //名称
-        "company_name": "道琼斯工业平均指数",
-        //股票代码
-        "symbol": "DJIA"
-      },
-      {
-        "company_name": "标普500指数",
-        "symbol": "ES=F"
-      },
-      {
-        "company_name": "纳斯达克综合指数",
-        "symbol": "NQ=F"
-      },
-      {
-        "company_name": "英国富时100指数",
-        "symbol": "^FTSE"
-      },
-      {
-        "company_name": "德国DAX指数",
-        "symbol": "^GDAXI"
-      },
-      {
-        "company_name": "法国CAC40指数",
-        "symbol": "^FCHI"
-      },
-      {
-        "company_name": "日经225指数",
-        "symbol": "^N225"
-      },
-      {
-        "company_name": "香港恒生指数",
-        "symbol": "^HSI"
-      },
-      {
-        "company_name": "沪深300指数",
-        "symbol": "000300.SS"
-      }
+    "Code": 0,
+    "Data": [
+        {
+            "company_name": "沪深300指数",
+            "symbol": "000300.SS",
+            "weight": 77
+        },
+        {
+            "company_name": "法国CAC40指数",
+            "symbol": "^FCHI",
+            "weight": 66
+        },
+        {
+            "company_name": "香港恒生指数",
+            "symbol": "^HSI",
+            "weight": 33
+        },
+        {
+            "company_name": "日经225指数",
+            "symbol": "^N225",
+            "weight": 11
+        }
     ]
-  }
 }
 ```
 
@@ -2118,6 +2099,62 @@ curl --location 'http://192.168.1.89:10860/V1/discover/DiscoverList' \
       "weight": 99
     }
   ]
+}
+```
+
+#### 8.2 获取小程序列表
+
+- POST {host}/V1/mini_program/GetMiniPrograms
+
+##### 8.2.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| module  | body | int    | 是         | 模块id  |
+| channel | body | string | 否         | 渠道号   |
+| region  | body | string | 否 （默认 CN） | 国家或地区 |
+| lang    | body | string | 否 （默认 zh） | 语言    |
+| num     | body | int    | 否 （默认5条）  | 数量    |
+
+
+##### 8.2.2 返回参数
+
+| 字段        | 类型     | 说明     |
+|-----------|--------|--------|
+| name      | string | 名称     |
+| app_id    | string | appid  |
+| icon      | string | 图标     |
+| download  | string | 下载地址   |
+| pack_size | int    | 包大小（B） |
+| pack_md5  | string | 包文件md5 |
+
+##### 8.2.3 返回示例
+
+```json
+{
+    "Code": 0,
+    "Data": [
+        {
+            "id": 2,
+            "name": "ThorUI",
+            "app_id": "__UNI__A7EC97A",
+            "icon": "https://www.adcsnx.com/policy/logo/1750320460657270597.png",
+            "download": "https://www.adcsnx.com/policy/program/1750320470719289513.wgt",
+            "pack_size": 2794340,
+            "pack_md5": "6d5198a146400d422dd4671303ec16b7",
+            "weight": 5
+        },
+        {
+            "id": 1,
+            "name": "Uni UI",
+            "app_id": "__UNI__004632F",
+            "icon": "https://www.adcsnx.com/policy/logo/1750320191000638366.png",
+            "download": "https://www.adcsnx.com/policy/program/1750320405341109729.wgt",
+            "pack_size": 1060760,
+            "pack_md5": "c6c7d557b211c6eb4865b3a225213239",
+            "weight": 3
+        }
+    ]
 }
 ```
 
