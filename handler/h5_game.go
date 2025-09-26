@@ -87,11 +87,12 @@ func (h *GameHandler) GetRecommendGames(ctx *server.Context) (interface{}, error
 		return nil, err
 	}
 	// 传入参数
-	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "region", "lang"},
-		[]string{"mtd.module_id", "cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
+	region := ctx.Args.Get("region")
+	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "lang"},
+		[]string{"mtd.module_id", "cl.channel_id", "cla.lang_code"}, ctx.Args)
 
 	// 查看缓存
-	key := fmt.Sprintf("%v-%v-%v-%v", filedValue...)
+	key := fmt.Sprintf("%v-%v-%v-%v", filedValue[0], filedValue[1], region, filedValue[2])
 	list := cache.GetH5GameListCache(key)
 
 	// 默认参数
@@ -127,26 +128,27 @@ func (h *GameHandler) GetRecommendGames(ctx *server.Context) (interface{}, error
 
 		count := 0
 		var queryCountSQL = "SELECT count(*) AS count FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id " +
-			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " + where
-		db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
+			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
+			where + " AND cla.country_code=? "
+		db.DB().QueryRow(queryCountSQL, append(filedValue, region)...).Scan(&count)
 
 		if count == 0 {
 			// 通用模板
-			log.Info(fmt.Sprintf("查询不到对应模板[%v]，正在使用通用模板", key))
-			queryfiledValue = append(queryfiledValue, filedValue[0])
-			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.GameTData{}).ColsToString() +
-				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
-				"mtd.record_id<>-1 JOIN h5game_list hl ON mtd.record_id=hl.id WHERE mt.status=1 AND mt.deleted=0 AND " +
-				"mtd.module_id=? AND mt.is_default=1 ORDER BY mtd.weight DESC LIMIT ?;"
-		} else {
-			queryfiledValue = append(queryfiledValue, filedValue...)
-			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.GameTData{}).ColsToString() +
-				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
-				"mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON " +
-				"mt.country_lang_id=cla.id JOIN h5game_list hl ON mtd.record_id=hl.id " + where + " ORDER BY mtd.weight DESC LIMIT ?;"
+			region = "TY"
+			//queryfiledValue = append(queryfiledValue, filedValue[0])
+			//querySQL = "SELECT " + formatStruct.ParseStructFields(&model.GameTData{}).ColsToString() +
+			//	" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
+			//	"mtd.record_id<>-1 JOIN h5game_list hl ON mtd.record_id=hl.id WHERE mt.status=1 AND mt.deleted=0 AND " +
+			//	"mtd.module_id=? AND mt.is_default=1 ORDER BY mtd.weight DESC LIMIT ?;"
 		}
+		queryfiledValue = append(queryfiledValue, filedValue...)
+		querySQL = "SELECT " + formatStruct.ParseStructFields(&model.GameTData{}).ColsToString() +
+			" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
+			"mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON " +
+			"mt.country_lang_id=cla.id JOIN h5game_list hl ON mtd.record_id=hl.id " + where +
+			" AND cla.country_code=? ORDER BY mtd.weight DESC LIMIT ?;"
 
-		rows, err := db.DB().Query(querySQL, append(queryfiledValue, limit)...)
+		rows, err := db.DB().Query(querySQL, append(queryfiledValue, region, limit)...)
 		if err != nil {
 			log.Err(fmt.Sprintf("%v %+v", ctx.Args.Get("_ip"), err))
 			return nil, err

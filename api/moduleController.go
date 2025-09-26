@@ -27,6 +27,17 @@ func (h *ModConfigApi) API_ModuleConfigList(ctx *server.Context) string {
 	return ctx.MakeResult(result)
 }
 
+// 模块信息
+func (h *ModConfigApi) API_ModuleConfigInfo(ctx *server.Context) string {
+
+	result, err := h.handler.GetModuleInfo(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}
+
 // 配置项
 func (h *ModConfigApi) API_ModuleConfigOption(ctx *server.Context) string {
 

@@ -37,9 +37,16 @@ type ModuleConfigData struct {
 	CreatedAt    int64   `json:"-" field:"-"`
 }
 
+// 模块信息
+type ModuleConfigInfo struct {
+	HtmlUrl      string `json:"html_url" field:"html_url"`           //网页地址
+	RedirectType int    `json:"redirect_type" field:"redirect_type"` //跳转类型 1-app  2-网页  3-内嵌网页  4-小程序
+}
+
 // 发现模块
 type Discover struct {
 	ModuleId int64  `json:"module_id" field:"mc.id AS module_id"` //模块ID
 	Name     string `json:"name" field:"mc.name"`                 //模块名称
+	HtmlUrl  string `json:"html_url" field:"mc.html_url"`         //内嵌网页URL
 	Weight   int    `json:"weight" field:"mtd.weight"`            //排序
 }

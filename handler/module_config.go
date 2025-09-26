@@ -57,6 +57,9 @@ func (c *ConfigHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 				log.Err(fmt.Sprintf("%v %+v", querySql, err))
 				return nil, err
 			}
+			if item.Name == "发现" {
+				continue
+			}
 			list = append(list, item)
 		}
 
@@ -67,7 +70,7 @@ func (c *ConfigHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 		}
 	}
 
-	allLanguageList := c.getLanguageList()
+	allLanguageList := getLanguageList()
 	if langlist, ok := allLanguageList[int64(langId)]; ok {
 		for index := range list {
 			if translate, exist := langlist[list[index].Id]; exist {
@@ -79,8 +82,31 @@ func (c *ConfigHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 	return list, nil
 }
 
-func (c *ConfigHandler) getLanguageList() map[int64]map[int64]string {
+func (c *ConfigHandler) GetModuleInfo(ctx *server.Context) (interface{}, error) {
+	var (
+		querySQL string
+	)
+	req := []common.CheckArgMap{
+		{Key: "module_id", Msg: "缺少模块ID参数"},
+	}
+	err := common.CheckArgRequired(ctx.Args, req...)
+	if err != nil {
+		return nil, err
+	}
+	moduleId := ctx.Args.Get("module_id")
+	info := cache.GetModuleConfigInfoCache(moduleId)
+	if info != (model.ModuleConfigInfo{}) {
+		return info, nil
+	}
+	querySQL = `SELECT html_url,redirect_type FROM module_config WHERE id=?;`
+	_ = db.DB().QueryRow(querySQL, moduleId).Scan(&info.HtmlUrl, &info.RedirectType)
 
+	// 写入缓存
+	cache.SetModuleConfigInfoCache(moduleId, info)
+	return info, nil
+}
+
+func getLanguageList() map[int64]map[int64]string {
 	languageCache, err := cache.GetModuleLanguageCache()
 	if err != nil && errors.Is(err, redis.ErrNil) {
 		log.Err("getLanguageListErr", err.Error())
@@ -150,6 +176,7 @@ func (c *ConfigHandler) GetConfigOption(ctx *server.Context) (interface{}, error
 	return res, nil
 }
 
+/************* V1接口 ****************/
 type ModuleHandler struct {
 }
 
@@ -168,11 +195,14 @@ func (c *ModuleHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 		return nil, err
 	}
 	// 传入参数
-	filedKeys, filedValue := parseUrlData([]string{"channel", "region", "lang"},
-		[]string{"cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
+	channel := ctx.Args.Get("channel")
+	lang := ctx.Args.Get("lang")
+	region := ctx.Args.Get("region")
+	filedKeys, filedValue := parseUrlData([]string{"channel", "lang"},
+		[]string{"cl.channel_id", "cla.lang_code"}, ctx.Args)
 
 	// 查看缓存
-	key := fmt.Sprintf("%v-%v-%v", filedValue...)
+	key := fmt.Sprintf("%v-%v-%v", channel, region, lang)
 	list := cache.GetModuleConfigListCache(key)
 
 	// 默认参数
@@ -199,24 +229,24 @@ func (c *ModuleHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 
 		count := 0
 		var queryCountSQL = "SELECT count(*) AS count FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id " +
-			"AND mtd.record_id=-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " + where
-		db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
+			"AND mtd.record_id=-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
+			where + " AND cla.country_code=? "
+		db.DB().QueryRow(queryCountSQL, append(filedValue, region)...).Scan(&count)
 
 		if count == 0 {
 			// 通用模板
-			log.Info(fmt.Sprintf("查询不到对应模板[%v]，正在使用通用模板", key))
-			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.ModuleConfigData{}, "n.content").ColsToString() +
-				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id=-1 JOIN module_config mc " +
-				"ON mc.id = mtd.module_id AND mc.status = 1 WHERE mt.status=1 AND mt.deleted=0 AND mt.is_default=1 ORDER BY mtd.weight DESC;"
-		} else {
-			queryfiledValue = append(queryfiledValue, filedValue...)
-			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.ModuleConfigData{}, "n.content").ColsToString() +
-				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id=-1 " +
-				"JOIN module_config mc ON mc.id = mtd.module_id AND mc.status = 1 JOIN channel_list cl ON mt.channel_id=cl.id " +
-				"JOIN country_language cla ON mt.country_lang_id=cla.id " + where + " ORDER BY mtd.weight DESC;"
+			region = "TY"
+			//querySQL = "SELECT " + formatStruct.ParseStructFields(&model.ModuleConfigData{}, "n.content").ColsToString() +
+			//	" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id=-1 JOIN module_config mc " +
+			//	"ON mc.id = mtd.module_id AND mc.status = 1 WHERE mt.status=1 AND mt.deleted=0 AND mt.is_default=1 ORDER BY mtd.weight DESC;"
 		}
+		queryfiledValue = append(queryfiledValue, filedValue...)
+		querySQL = "SELECT " + formatStruct.ParseStructFields(&model.ModuleConfigData{}, "n.content").ColsToString() +
+			" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id=-1 " +
+			"JOIN module_config mc ON mc.id = mtd.module_id AND mc.status = 1 JOIN channel_list cl ON mt.channel_id=cl.id " +
+			"JOIN country_language cla ON mt.country_lang_id=cla.id " + where + " AND cla.country_code=? ORDER BY mtd.weight DESC;"
 
-		rows, err := db.DB().Query(querySQL, queryfiledValue...)
+		rows, err := db.DB().Query(querySQL, append(queryfiledValue, region)...)
 		if err != nil {
 			log.Err(fmt.Sprintf("%v %+v", ctx.Args.Get("_ip"), err))
 			return nil, err
@@ -228,6 +258,12 @@ func (c *ModuleHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 				log.Err(err)
 				continue
 			}
+			//if region == "TW" || region == "HK" {
+			//	lang = "zh-hant"
+			//}
+			if alias := getModuleAlias(info.Id, lang); alias != "" {
+				info.Name = alias
+			}
 			list = append(list, info)
 		}
 		if len(list) == 0 {
@@ -237,6 +273,14 @@ func (c *ModuleHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 		cache.SetModuleConfigListCache(key, list)
 	}
 	return list, nil
+}
+
+func getModuleAlias(moduleId int64, langCode string) string {
+	alias := ""
+	querySQL := "SELECT translate AS alias FROM module_language ml JOIN lang la ON  ml.lang_id=la.id WHERE ml.module_id=? AND la.short=?;"
+	_ = db.DB().QueryRow(querySQL, moduleId, langCode).Scan(&alias)
+
+	return alias
 }
 
 // DiscoverHandler 发现模块
@@ -260,11 +304,12 @@ func (c *DiscoverHandler) GetDiscoverList(ctx *server.Context) (interface{}, err
 		return nil, err
 	}
 	// 传入参数
-	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "region", "lang"},
-		[]string{"mtd.module_id", "cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
+	region := ctx.Args.Get("region")
+	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "lang"},
+		[]string{"mtd.module_id", "cl.channel_id", "cla.lang_code"}, ctx.Args)
 
 	// 查看缓存
-	key := fmt.Sprintf("%v-%v-%v-%v", filedValue...)
+	key := fmt.Sprintf("%v-%v-%v-%v", filedValue[0], filedValue[1], region, filedValue[2])
 	list := cache.GetDiscoverListCache(key)
 
 	// 默认参数
@@ -300,26 +345,26 @@ func (c *DiscoverHandler) GetDiscoverList(ctx *server.Context) (interface{}, err
 
 		count := 0
 		var queryCountSQL = "SELECT count(*) AS count FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id " +
-			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " + where
-		db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
+			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
+			where + " AND cla.country_code=? "
+		db.DB().QueryRow(queryCountSQL, append(filedValue, region)...).Scan(&count)
 
 		if count == 0 {
 			// 通用模板
-			log.Info(fmt.Sprintf("查询不到对应模板[%v]，正在使用通用模板", key))
-			queryfiledValue = append(queryfiledValue, filedValue[0])
-			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.Discover{}).ColsToString() +
-				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
-				"mtd.record_id<>-1 JOIN module_config mc ON mc.id=mtd.record_id WHERE mt.status=1 AND mt.deleted=0 AND " +
-				"mtd.module_id=? AND mt.is_default=1 ORDER BY mtd.weight DESC LIMIT ?;"
-		} else {
-			queryfiledValue = append(queryfiledValue, filedValue...)
-			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.Discover{}).ColsToString() +
-				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
-				"mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON " +
-				"mt.country_lang_id=cla.id JOIN module_config mc ON mc.id=mtd.record_id " + where + " ORDER BY mtd.weight DESC LIMIT ?;"
+			region = "TY"
+			//queryfiledValue = append(queryfiledValue, filedValue[0])
+			//querySQL = "SELECT " + formatStruct.ParseStructFields(&model.Discover{}).ColsToString() +
+			//	" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
+			//	"mtd.record_id<>-1 JOIN module_config mc ON mc.id=mtd.record_id WHERE mt.status=1 AND mt.deleted=0 AND " +
+			//	"mtd.module_id=? AND mt.is_default=1 ORDER BY mtd.weight DESC LIMIT ?;"
 		}
+		queryfiledValue = append(queryfiledValue, filedValue...)
+		querySQL = "SELECT " + formatStruct.ParseStructFields(&model.Discover{}).ColsToString() +
+			" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
+			"mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON " +
+			"mt.country_lang_id=cla.id JOIN module_config mc ON mc.id=mtd.record_id " + where + " AND cla.country_code=? ORDER BY mtd.weight DESC LIMIT ?;"
 
-		rows, err := db.DB().Query(querySQL, append(queryfiledValue, limit)...)
+		rows, err := db.DB().Query(querySQL, append(queryfiledValue, region, limit)...)
 		if err != nil {
 			log.Err(fmt.Sprintf("%v %+v", ctx.Args.Get("_ip"), err))
 			return nil, err
@@ -327,7 +372,7 @@ func (c *DiscoverHandler) GetDiscoverList(ctx *server.Context) (interface{}, err
 		defer rows.Close()
 		for rows.Next() {
 			info := &model.Discover{}
-			if err := rows.Scan(formatStruct.ParseStructFields(info, "n.content").GetPtrs()...); err != nil {
+			if err = rows.Scan(formatStruct.ParseStructFields(info, "n.content").GetPtrs()...); err != nil {
 				log.Err(err)
 				continue
 			}

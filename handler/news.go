@@ -234,11 +234,12 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 		}
 	}
 	// 传入参数
-	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "region", "lang"},
-		[]string{"mtd.module_id", "cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
+	region := ctx.Args.Get("region")
+	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "lang"},
+		[]string{"mtd.module_id", "cl.channel_id", "cla.lang_code"}, ctx.Args)
 
 	// 查看缓存
-	key := fmt.Sprintf("%v-%v-%v-%v", filedValue...)
+	key := fmt.Sprintf("%v-%v-%v-%v", filedValue[0], filedValue[1], region, filedValue[2])
 	list := cache.GetChoiceNewsCache(key)
 
 	// 默认参数
@@ -265,27 +266,27 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 
 		count := 0
 		var queryCountSQL = "SELECT count(*) AS count FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id " +
-			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " + where
-		db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
+			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
+			where + " AND cla.country_code=? "
+		db.DB().QueryRow(queryCountSQL, append(filedValue, region)...).Scan(&count)
 
 		if count == 0 {
 			// 通用模板
-			log.Info(fmt.Sprintf("查询不到对应模板[%v]，正在使用通用模板", key))
-			queryfiledValue = append(queryfiledValue, filedValue[0])
-			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsTData{}, "n.content").ColsToString() +
-				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
-				"JOIN news_source ns ON ns.id = mtd.record_id AND ns.status = 1 JOIN news n ON n.source_id=ns.id " +
-				"WHERE mt.status=1 AND mt.deleted=0 AND mtd.module_id=? AND mt.is_default=1 ORDER BY n.published DESC,mtd.weight DESC LIMIT 50;"
-		} else {
-			queryfiledValue = append(queryfiledValue, filedValue...)
-			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsTData{}, "n.content").ColsToString() +
-				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
-				"JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
-				"JOIN news_source ns ON ns.id = mtd.record_id AND ns.status = 1 JOIN news n ON n.source_id=ns.id " +
-				where + " ORDER BY mtd.weight DESC LIMIT 50;"
+			region = "TY"
+			//queryfiledValue = append(queryfiledValue, filedValue[0])
+			//querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsTData{}, "n.content").ColsToString() +
+			//	" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
+			//	"JOIN news_source ns ON ns.id = mtd.record_id AND ns.status = 1 JOIN news n ON n.source_id=ns.id " +
+			//	"WHERE mt.status=1 AND mt.deleted=0 AND mtd.module_id=? AND mt.is_default=1 ORDER BY n.published DESC,mtd.weight DESC LIMIT 50;"
 		}
+		queryfiledValue = append(queryfiledValue, filedValue...)
+		querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsTData{}, "n.content").ColsToString() +
+			" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
+			"JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
+			"JOIN news_source ns ON ns.id = mtd.record_id AND ns.status = 1 JOIN news n ON n.source_id=ns.id " +
+			where + " AND cla.country_code=? ORDER BY mtd.weight DESC LIMIT 50;"
 
-		rows, err := db.DB().Query(querySQL, queryfiledValue...)
+		rows, err := db.DB().Query(querySQL, append(queryfiledValue, region)...)
 		if err != nil {
 			log.Err(fmt.Sprintf("%v %+v", ctx.Args.Get("_ip"), err))
 			return nil, err
@@ -347,10 +348,12 @@ func (h *NewsHandler) GetNewsCate(ctx *server.Context) (interface{}, error) {
 	}
 
 	// 传入参数
-	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "region", "lang"},
-		[]string{"mtd.module_id", "cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
+	region := ctx.Args.Get("region")
+	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "lang"},
+		[]string{"mtd.module_id", "cl.channel_id", "cla.lang_code"}, ctx.Args)
+
 	// 查看缓存
-	key := fmt.Sprintf("%v-%v-%v-%v", filedValue...)
+	key := fmt.Sprintf("%v-%v-%v-%v", filedValue[0], filedValue[1], region, filedValue[2])
 	list := cache.GetNewsCateCache(key)
 
 	// 默认参数
@@ -377,26 +380,26 @@ func (h *NewsHandler) GetNewsCate(ctx *server.Context) (interface{}, error) {
 
 		count := 0
 		var queryCountSQL = "SELECT count(*) AS count FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id " +
-			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " + where
-		db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
+			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
+			where + " AND cla.country_code=? "
+		db.DB().QueryRow(queryCountSQL, append(filedValue, region)...).Scan(&count)
 
 		if count == 0 {
 			// 通用模板
-			log.Info(fmt.Sprintf("查询不到对应模板[%v]，正在使用通用模板", key))
-			queryfiledValue = append(queryfiledValue, filedValue[0])
-			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsSourceTData{}, "n.content").ColsToString() +
-				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
-				"JOIN news_source ns ON ns.id = mtd.record_id AND ns.status = 1 WHERE mt.status=1 AND mt.deleted=0 AND " +
-				"mtd.module_id=? AND mt.is_default=1 ORDER BY mtd.weight DESC;"
-		} else {
-			queryfiledValue = append(queryfiledValue, filedValue...)
-			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsSourceTData{}, "n.content").ColsToString() +
-				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
-				"JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
-				"JOIN news_source ns ON ns.id = mtd.record_id AND ns.status = 1 " + where + " ORDER BY mtd.weight DESC;"
+			region = "TY"
+			//queryfiledValue = append(queryfiledValue, filedValue[0])
+			//querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsSourceTData{}, "n.content").ColsToString() +
+			//	" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
+			//	"JOIN news_source ns ON ns.id = mtd.record_id AND ns.status = 1 WHERE mt.status=1 AND mt.deleted=0 AND " +
+			//	"mtd.module_id=? AND mt.is_default=1 ORDER BY mtd.weight DESC;"
 		}
+		queryfiledValue = append(queryfiledValue, filedValue...)
+		querySQL = "SELECT " + formatStruct.ParseStructFields(&model.NewsSourceTData{}, "n.content").ColsToString() +
+			" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
+			"JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
+			"JOIN news_source ns ON ns.id = mtd.record_id AND ns.status = 1 " + where + " AND cla.country_code=? ORDER BY mtd.weight DESC;"
 
-		rows, err := db.DB().Query(querySQL, queryfiledValue...)
+		rows, err := db.DB().Query(querySQL, append(queryfiledValue, region)...)
 		if err != nil {
 			log.Err(fmt.Sprintf("%v %+v", ctx.Args.Get("_ip"), err))
 			return nil, err
