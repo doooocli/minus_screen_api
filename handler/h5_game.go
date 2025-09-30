@@ -1,7 +1,6 @@
 package handler
 
 import (
-	"bytes"
 	"errors"
 	"fmt"
 	"go.manyji.com/lib/config"
@@ -87,12 +86,11 @@ func (h *GameHandler) GetRecommendGames(ctx *server.Context) (interface{}, error
 		return nil, err
 	}
 	// 传入参数
-	region := ctx.Args.Get("region")
-	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "lang"},
-		[]string{"mtd.module_id", "cl.channel_id", "cla.lang_code"}, ctx.Args)
+	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "region", "lang"},
+		[]string{"mtd.module_id", "cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
 
 	// 查看缓存
-	key := fmt.Sprintf("%v-%v-%v-%v", filedValue[0], filedValue[1], region, filedValue[2])
+	key := fmt.Sprintf("%v-%v-%v-%v", filedValue[0], filedValue[1], filedValue[2], filedValue[3])
 	list := cache.GetH5GameListCache(key)
 
 	// 默认参数
@@ -111,44 +109,29 @@ func (h *GameHandler) GetRecommendGames(ctx *server.Context) (interface{}, error
 	// 缓存没有记录
 	if len(list) == 0 {
 		// 拼接 where
-		var buffer bytes.Buffer
-		if len(filedKeys) > 0 {
-			for index, filed := range filedKeys {
-				if index == 0 {
-					buffer.WriteString(" Where ")
-				} else {
-					buffer.WriteString(" And ")
-				}
-
-				buffer.WriteString(filed)
-				buffer.WriteString(" = ?")
-			}
-		}
-		where := buffer.String()
+		where := common.GetWhereStr(filedKeys)
 
 		count := 0
 		var queryCountSQL = "SELECT count(*) AS count FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id " +
-			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
-			where + " AND cla.country_code=? "
-		db.DB().QueryRow(queryCountSQL, append(filedValue, region)...).Scan(&count)
+			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " + where
+		_ = db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
 
 		if count == 0 {
 			// 通用模板
-			region = "TY"
-			//queryfiledValue = append(queryfiledValue, filedValue[0])
-			//querySQL = "SELECT " + formatStruct.ParseStructFields(&model.GameTData{}).ColsToString() +
-			//	" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
-			//	"mtd.record_id<>-1 JOIN h5game_list hl ON mtd.record_id=hl.id WHERE mt.status=1 AND mt.deleted=0 AND " +
-			//	"mtd.module_id=? AND mt.is_default=1 ORDER BY mtd.weight DESC LIMIT ?;"
+			queryfiledValue = append(queryfiledValue, filedValue[0], filedValue[3])
+			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.GameTData{}).ColsToString() +
+				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
+				"JOIN country_language cla ON mt.country_lang_id=cla.id JOIN h5game_list hl ON mtd.record_id=hl.id " +
+				"WHERE mt.status=1 AND mt.deleted=0 AND mtd.module_id=? AND cla.lang_code=? AND mt.is_default=1 ORDER BY mtd.weight DESC LIMIT ?;"
+		} else {
+			queryfiledValue = append(queryfiledValue, filedValue...)
+			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.GameTData{}).ColsToString() +
+				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
+				"mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON " +
+				"mt.country_lang_id=cla.id JOIN h5game_list hl ON mtd.record_id=hl.id " + where + " ORDER BY mtd.weight DESC LIMIT ?;"
 		}
-		queryfiledValue = append(queryfiledValue, filedValue...)
-		querySQL = "SELECT " + formatStruct.ParseStructFields(&model.GameTData{}).ColsToString() +
-			" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND " +
-			"mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON " +
-			"mt.country_lang_id=cla.id JOIN h5game_list hl ON mtd.record_id=hl.id " + where +
-			" AND cla.country_code=? ORDER BY mtd.weight DESC LIMIT ?;"
 
-		rows, err := db.DB().Query(querySQL, append(queryfiledValue, region, limit)...)
+		rows, err := db.DB().Query(querySQL, append(queryfiledValue, limit)...)
 		if err != nil {
 			log.Err(fmt.Sprintf("%v %+v", ctx.Args.Get("_ip"), err))
 			return nil, err

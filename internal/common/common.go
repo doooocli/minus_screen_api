@@ -1,6 +1,7 @@
 package common
 
 import (
+	"bytes"
 	"crypto/md5"
 	"errors"
 	"fmt"
@@ -66,4 +67,22 @@ func GetFileMD5(f multipart.File) (string, error) {
 	has := md5hash.Sum(nil)
 	md5str = fmt.Sprintf("%x", has)
 	return md5str, nil
+}
+
+func GetWhereStr(filedKeys []string) string {
+	var buffer bytes.Buffer
+	if len(filedKeys) > 0 {
+		for index, filed := range filedKeys {
+			if index == 0 {
+				buffer.WriteString(" Where ")
+			} else {
+				buffer.WriteString(" And ")
+			}
+
+			buffer.WriteString(filed)
+			buffer.WriteString(" = ?")
+		}
+	}
+	where := buffer.String()
+	return where
 }

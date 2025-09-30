@@ -21,7 +21,7 @@ var (
 	defaultLang                   = 3
 	defaultLangName               = "en"
 	NewsChoiceTemplatePrefix      = "newsChoiceTemplateCacheData" // 精选资讯模板缓存
-	NewsCateTemplatePrefix        = "newsCateTemplateCacheData"   // 精选资讯模板缓存
+	NewsCateTemplatePrefix        = "newsCateTemplateCacheData"   // 资讯分类模板缓存
 )
 
 // 获取缓存数据
