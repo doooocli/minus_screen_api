@@ -17,6 +17,7 @@ ____
 | 2025-09-16 | [推荐小程序V1列表](#82-获取小程序列表) | /V1/mini_program/GetMiniPrograms | 小程序  | 新增   | 新增V1获取推荐小程序列表            |
 | 2025-09-26 | [模块详细信息](#72-获取模块信息)     | /ModuleConfigInfo                | -    | 新增   | 新增获取模块信息接口               |
 | 2025-09-26 | [发现模块V1列表](#74-获取发现模块列表) | /V1/discover/DiscoverList        | 发现   | 修改   | V1发现模块列表新增网页链接字段html_url |
+| 2025-10-09 | [版本检查接口](#101-APP检查版本更新) | /V1/app/CheckAppVersion          | -    | 新增   | 客户端APP版本检查更新             |
 
 - 服务器信息
 
@@ -2282,6 +2283,55 @@ curl --location 'http://192.168.1.89:10860/V1/viewpager/GetViewpagerList' \
 }
 ```
 
+### 10. APP版本管理
+
+#### 10.1 APP检查版本更新
+
+- POST {host}/V1/app/CheckAppVersion
+
+##### 10.1.1 请求参数
+
+| 名称         | 位置   | 类型     | 必选 | 说明                              |
+|------------|------|--------|----|---------------------------------|
+| channel    | body | string | 是  | 渠道号                             |
+| version    | body | string | 是  | APP当前版本号                        |
+| local_time | body | string | 是  | 客户端本地时间，格式：HH:MM:SS 例如：19:00:00 |
+
+##### 10.1.2 响应参数
+
+| 名称           | 说明         |
+|--------------|------------|
+| version      | 最新版本号      |
+| channel      | 渠道号        |
+| file_url     | 文件url      |
+| file_md5     | 文件md5      |
+| size         | 文件大小，单位：字节 |
+| publish_time | 发布时间       |
+
+##### 10.1.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/app/CheckAppVersion' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'channel=0BHLRNZ0' \
+--data-urlencode 'version=1232' \
+--data-urlencode 'local_time=12:00:00'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "version": "12321",
+    "channel": "0BHLRNZ0",
+    "file_url": "http://192.168.1.229:8082/policy/app_manage/mobile-android-1.7.0.apk",
+    "file_md5": "",
+    "size": "20804079",
+    "publish_time": 1746720000
+  }
+}
+```
+注：状态码Code为0时，需要版本更新
 
 
 

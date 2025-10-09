@@ -1,7 +1,12 @@
 package handler
 
 import (
+	"go.manyji.com/lib/config"
 	libcom "minus_screen_api/internal/server/com"
+)
+
+var (
+	CDNURL = *config.String("apps.domain", "", "apps domain")
 )
 
 func parseUrlData(urlFileds []string, tableFileds []string, q libcom.ReqArgs) ([]string, []interface{}) {
