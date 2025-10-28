@@ -184,6 +184,7 @@ func (c *ModuleHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 		querySQL        string
 		queryfiledValue []interface{}
 	)
+
 	req := []common.CheckArgMap{
 		{Key: "channel", Msg: "缺少渠道参数"},
 		{Key: "region", Msg: "缺少国家地区参数"},
@@ -217,8 +218,16 @@ func (c *ModuleHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 		_ = db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
 
 		if count == 0 {
+			//判断是否存在通用语言模板
+			var commonCount = 0
+			var queryCommonCountSQL = `SELECT * FROM module_template mt JOIN country_language cla ON mt.country_lang_id=cla.id WHERE cla.lang_code=? LIMIT 1;`
+			_ = db.DB().QueryRow(queryCommonCountSQL, filedValue[3]).Scan(&commonCount)
+			// 不存在使用默认英文
+			if commonCount == 0 {
+				lang = "en"
+			}
 			// 通用模板
-			queryfiledValue = append(queryfiledValue, filedValue[2])
+			queryfiledValue = append(queryfiledValue, lang)
 			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.ModuleConfigData{}, "n.content").ColsToString() +
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id=-1 " +
 				"JOIN module_config mc ON mc.id = mtd.module_id AND mc.status = 1 JOIN country_language cla ON mt.country_lang_id=cla.id " +
@@ -319,8 +328,17 @@ func (c *DiscoverHandler) GetDiscoverList(ctx *server.Context) (interface{}, err
 		_ = db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
 
 		if count == 0 {
+			//判断是否存在通用语言模板
+			var langCode = filedValue[3]
+			var commonCount = 0
+			var queryCommonCountSQL = `SELECT * FROM module_template mt JOIN country_language cla ON mt.country_lang_id=cla.id WHERE cla.lang_code=? LIMIT 1;`
+			_ = db.DB().QueryRow(queryCommonCountSQL, filedValue[3]).Scan(&commonCount)
+			// 不存在使用默认英文
+			if commonCount == 0 {
+				langCode = "en"
+			}
 			// 通用模板
-			queryfiledValue = append(queryfiledValue, filedValue[0], filedValue[3])
+			queryfiledValue = append(queryfiledValue, filedValue[0], langCode)
 			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.Discover{}).ColsToString() +
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
 				"JOIN country_language cla ON mt.country_lang_id=cla.id JOIN module_config mc ON mc.id=mtd.record_id " +

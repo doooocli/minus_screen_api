@@ -852,8 +852,17 @@ func (h *StockHandler) GetRecommendTickers(ctx *server.Context) (interface{}, er
 		_ = db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
 
 		if count == 0 {
+			//判断是否存在通用语言模板
+			var langCode = filedValue[3]
+			var commonCount = 0
+			var queryCommonCountSQL = `SELECT * FROM module_template mt JOIN country_language cla ON mt.country_lang_id=cla.id WHERE cla.lang_code=? LIMIT 1;`
+			_ = db.DB().QueryRow(queryCommonCountSQL, filedValue[3]).Scan(&commonCount)
+			// 不存在使用默认英文
+			if commonCount == 0 {
+				langCode = "en"
+			}
 			// 通用模板
-			queryfiledValue = append(queryfiledValue, filedValue[0], filedValue[3])
+			queryfiledValue = append(queryfiledValue, filedValue[0], langCode)
 			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.RecommendStockTData{}).ColsToString() +
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
 				"JOIN country_language cla ON mt.country_lang_id=cla.id JOIN stock_list sl ON mtd.record_id=sl.id AND sl.status=1 " +
