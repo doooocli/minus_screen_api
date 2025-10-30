@@ -120,8 +120,7 @@ func (h *FinanceHandler) GetRecommendTickers(ctx *server.Context) (interface{}, 
 
 // 指定period 获取某股票数据
 func (h *FinanceHandler) GetFinanceInfoByPeriod(ctx *server.Context) (*model.PeriodStockInfoResp, error) {
-
-	log.Debug("GetFinanceInfoByPeriod")
+	// log.Debug("GetFinanceInfoByPeriod")
 
 	var (
 		period string
@@ -273,7 +272,7 @@ func (h *FinanceHandler) doRequestPeriodData(ctx *server.Context, period string)
 // 某股票当天或上个交易日实时数据
 func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodStockInfoResp, error) {
 
-	log.Debug("GetFinanceLiveInfo")
+	// log.Debug("GetFinanceLiveInfo")
 
 	var (
 		now      = time.Now()
@@ -388,7 +387,7 @@ func (h *FinanceHandler) doStockLive(ctx *server.Context) (*model.PeriodStockInf
 // 前一个交易日实时数据
 func (h *FinanceHandler) getLastFinanceLiveInfo(symbol string, lastTime int64) (*model.PeriodStockInfoResp, error) {
 
-	log.Debug("GetLastFinanceLiveInfo")
+	// log.Debug("GetLastFinanceLiveInfo")
 
 	var (
 		meta           *model.StockMeta
@@ -464,7 +463,7 @@ func (h *FinanceHandler) getLastFinanceLiveInfo(symbol string, lastTime int64) (
 
 func (h *FinanceHandler) doRequestStockLive(ctx *server.Context) (*model.PeriodStockInfoResp, error) {
 
-	log.Debug("doRequestStockLive")
+	// log.Debug("doRequestStockLive")
 
 	var (
 		now            = time.Now()
