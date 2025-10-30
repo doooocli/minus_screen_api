@@ -488,7 +488,8 @@ func (h *AppsHandler) GetHotAppList(ctx *server.Context) (interface{}, error) {
 			//判断是否存在通用语言模板
 			var langCode = filedValue[3]
 			var commonCount = 0
-			var queryCommonCountSQL = `SELECT * FROM module_template mt JOIN country_language cla ON mt.country_lang_id=cla.id WHERE cla.lang_code=? LIMIT 1;`
+			var queryCommonCountSQL = "SELECT count(*) AS count FROM module_template mt JOIN country_language cla ON mt.country_lang_id=cla.id " +
+				"WHERE mt.is_default=1 AND cla.lang_code=?"
 			_ = db.DB().QueryRow(queryCommonCountSQL, filedValue[3]).Scan(&commonCount)
 			// 不存在使用默认英文
 			if commonCount == 0 {
