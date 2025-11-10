@@ -105,6 +105,13 @@ func (c *ConfigHandler) GetModuleInfo(ctx *server.Context) (interface{}, error) 
 	return info, nil
 }
 
+func GetModuleConfigHtmlUrl(moduleId string) string {
+	var HtmlUrl string
+	querySQL := `SELECT html_url FROM module_config WHERE id=?;`
+	_ = db.DB().QueryRow(querySQL, moduleId).Scan(&HtmlUrl)
+	return HtmlUrl
+}
+
 func getLanguageList() map[int64]map[int64]string {
 	languageCache, err := cache.GetModuleLanguageCache()
 	if err != nil && errors.Is(err, redis.ErrNil) {
