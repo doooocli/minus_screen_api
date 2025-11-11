@@ -54,9 +54,11 @@ func initVersion() {
 				{Obj: &ModViewpagerApi{}, Name: "viewpager"},
 				{Obj: &ModGameAPI{}, Name: "game"},
 				{Obj: &ModDiscoverAPI{}, Name: "discover"},
+				{Obj: &ModTagContentAPI{}, Name: "tag_content"},
 				{Obj: &ModStockApi{}, Name: "stock"},
 				{Obj: &ModMiniProgramTemplateAPI{}, Name: "mini_program"},
 				{Obj: &ModAppVersionApi{}, Name: "app"},
+				//{Obj: &ModStationsApi{}, Name: "stations"},
 			},
 		},
 	)

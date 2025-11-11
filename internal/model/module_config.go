@@ -50,3 +50,8 @@ type Discover struct {
 	HtmlUrl  string `json:"html_url" field:"mc.html_url"`         //内嵌网页URL
 	Weight   int    `json:"weight" field:"mtd.weight"`            //排序
 }
+
+type TagContentTranslate struct {
+	Name             string `json:"name" field:"name"`                           // 标签名称
+	ContentTranslate string `json:"content_translate" field:"content_translate"` // 内容翻译
+}

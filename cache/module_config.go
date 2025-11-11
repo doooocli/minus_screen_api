@@ -17,6 +17,7 @@ const (
 	ModuleConfigExpired           = 3600                        //1小时
 	ModuleTemplateCachePrefix     = "moduleTemplateCacheData"   // 模块模板缓存
 	DiscoverTemplateCachePrefix   = "discoverTemplateCacheData" // 发现模块模板缓存
+	TagContentListCachePrefix     = "tagContentListCacheData"   // 标签内容列表缓存
 )
 
 func SetModuleConfigListCacheOld(list []model.ModuleConfig) error {
@@ -154,8 +155,7 @@ func SetModuleConfigListCache(key string, list []*model.ModuleConfigData) {
 
 // 获取发现模块列表缓存
 func GetDiscoverListCache(key string) []*model.Discover {
-
-	list := []*model.Discover{}
+	var list []*model.Discover
 	k := DiscoverTemplateCachePrefix
 	exist, _ := db.SysRedis().Hash(k).HExists(key).Bool()
 	if exist {
@@ -177,5 +177,30 @@ func SetDiscoverListCache(key string, list []*model.Discover) {
 	db.SysRedis().Key(k).Expire(1800).Error()
 	if err != nil {
 		log.Err(fmt.Sprintf("SetDiscoverListCache 缓存数据失败 %v", err))
+	}
+}
+
+// 标签内容列表
+func GetTagContentListCache(key string) []*model.TagContentTranslate {
+	var list []*model.TagContentTranslate
+	k := TagContentListCachePrefix
+	exist, _ := db.SysRedis().Hash(k).HExists(key).Bool()
+	if exist {
+		cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
+		err := libcom.JsonDecode(cacheData, &list)
+		if err != nil {
+			log.Err(err)
+		}
+
+	}
+	return list
+}
+func SetTagContentListCache(key string, list []*model.TagContentTranslate) {
+	k := TagContentListCachePrefix
+	_Json, err := libcom.JsonEncode(list)
+	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
+	_ = db.SysRedis().Key(k).Expire(1800).Error()
+	if err != nil {
+		log.Err(fmt.Sprintf("SetTagContentListCache 缓存数据失败 %v", err))
 	}
 }

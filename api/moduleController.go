@@ -79,3 +79,18 @@ func (h *ModDiscoverAPI) API_DiscoverList(ctx *server.Context) interface{} {
 
 	return ctx.MakeResult(result)
 }
+
+type ModTagContentAPI struct {
+	handler *handler.TagContentHandler
+}
+
+// 发现模块
+func (h *ModTagContentAPI) API_TagContentList(ctx *server.Context) interface{} {
+
+	result, err := h.handler.GetTagContentList(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}
