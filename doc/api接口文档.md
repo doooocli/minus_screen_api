@@ -18,6 +18,9 @@ ____
 | 2025-09-26 | [模块详细信息](#72-获取模块信息)     | /ModuleConfigInfo                | -    | 新增   | 新增获取模块信息接口               |
 | 2025-09-26 | [发现模块V1列表](#74-获取发现模块列表) | /V1/discover/DiscoverList        | 发现   | 修改   | V1发现模块列表新增网页链接字段html_url |
 | 2025-10-09 | [版本检查接口](#101-APP检查版本更新) | /V1/app/CheckAppVersion          | -    | 新增   | 客户端APP版本检查更新             |
+| 2025-11-11 | [标签内容列表](#75-获取标签内容列表)   | /V1/tag_content/TagContentList   | -    | 新增   | 获取标签内容列表                 |
+
+
 
 - 服务器信息
 
@@ -2081,6 +2084,51 @@ curl --location 'http://192.168.1.89:10860/V1/discover/DiscoverList' \
             "weight": 11
         }
     ]
+}
+```
+
+#### 7.5 获取标签内容列表
+
+- POST {host}/V1/tag_content/TagContentList
+
+##### 7.5.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| lang    | body | string | 否 （默认 zh） | 语言    |
+
+##### 7.5.2 响应参数
+
+| 名称                | 说明     |
+|-------------------|--------|
+| name              | 标签名称   |
+| content_translate | 标签内容翻译 |
+
+##### 7.5.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/tag_content/TagContentList' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'lang=zh'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "name": "Discover_new_version",
+      "content_translate": "发现新版本"
+    },
+    {
+      "name": "Updated_later",
+      "content_translate": "稍后更新"
+    },
+    {
+      "name": "Updated_now",
+      "content_translate": "现在更新"
+    }
+  ]
 }
 ```
 
