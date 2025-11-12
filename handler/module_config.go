@@ -392,36 +392,34 @@ type TagContentHandler struct {
 
 func (c *TagContentHandler) GetTagContentList(ctx *server.Context) (interface{}, error) {
 	var (
-		querySQL string
+		querySQL   string
+		filedKeys  []string
+		filedValue []interface{}
+		langName   string
 	)
-	req := []common.CheckArgMap{
-		{Key: "lang", Msg: "缺少语言参数"},
-	}
-	err := common.CheckArgRequired(ctx.Args, req...)
-	if err != nil {
-		return nil, err
-	}
 	// 传入参数
-	langName := ctx.Args.Get("lang")
-	filedKeys, filedValue := parseUrlData([]string{"lang"},
-		[]string{"cla.lang_code"}, ctx.Args)
+	if ctx.Args.Get("lang") == "" {
+		langName = "en"
+	} else {
+		langName = ctx.Args.Get("lang")
+	}
 
 	// 查看缓存
 	key := langName
 	list := cache.GetTagContentListCache(key)
 
 	// 默认参数
-	filedKeys = append(filedKeys, "mt.status")
-	filedValue = append(filedValue, 1)
+	filedKeys = append(filedKeys, "cla.lang_code", "mt.status")
+	filedValue = append(filedValue, langName, 1)
 
 	// 缓存没有记录
 	if len(list) == 0 {
-		querySQL = "(SELECT tc.name,tcl.translate AS content_translate FROM tag_content tc LEFT JOIN tag_content_language tcl ON tcl.tag_id=tc.id " +
-			"LEFT JOIN lang l ON tcl.lang_id=l.id WHERE l.short=? AND tc.status=1) " +
-			"UNION (SELECT tc.name,tc.default_translate AS content_translate FROM tag_content tc LEFT JOIN tag_content_language tcl ON tcl.tag_id=tc.id " +
-			"LEFT JOIN lang l ON tcl.lang_id=l.id WHERE tc.status=1 AND (l.short IS NULL OR l.short<>?) );"
+		querySQL = "SELECT name,COALESCE( MAX(CASE WHEN src = 1 THEN content_translate END),MAX(CASE WHEN src = 2 THEN content_translate END)) " +
+			"AS content_translate FROM ((SELECT tc.name,tcl.translate AS content_translate,1 AS src FROM tag_content tc " +
+			"LEFT JOIN tag_content_language tcl ON tcl.tag_id=tc.id LEFT JOIN lang l ON tcl.lang_id=l.id WHERE l.short=? AND tc.status=1) " +
+			"UNION ALL SELECT name,default_translate AS content_translate,2 AS src FROM tag_content WHERE status=1) l1 GROUP BY name;"
 
-		rows, err := db.DB().Query(querySQL, langName, langName)
+		rows, err := db.DB().Query(querySQL, langName)
 		if err != nil {
 			log.Err(fmt.Sprintf("%v %+v", ctx.Args.Get("_ip"), err))
 			return nil, err
