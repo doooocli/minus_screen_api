@@ -36,10 +36,10 @@ func (h *AppVersionHandler) CheckAppVersion(ctx *server.Context) (interface{}, e
 
 	// 缓存没有记录
 	if appVersion == (model.AppVersionInfo{}) {
-		var queryCountSQL = "SELECT " + formatStruct.ParseStructFields(&model.AppVersionInfo{}).ColsToString() +
+		var querySQL = "SELECT " + formatStruct.ParseStructFields(&model.AppVersionInfo{}).ColsToString() +
 			" FROM app_version_channel avc JOIN app_version av ON av.id=avc.version_id JOIN channel_list cl ON cl.id=avc.channel_id " +
 			"WHERE av.status=1 AND cl.channel_id=? ORDER BY av.publish_time DESC LIMIT 1;"
-		err = db.DB().QueryRow(queryCountSQL, channel).Scan(formatStruct.ParseStructFields(&appVersion).GetPtrs()...)
+		err = db.DB().QueryRow(querySQL, channel).Scan(formatStruct.ParseStructFields(&appVersion).GetPtrs()...)
 		if err != nil {
 			log.Err(err)
 			return nil, errors.New("版本查询失败")

@@ -204,3 +204,26 @@ func SetTagContentListCache(key string, list []*model.TagContentTranslate) {
 		log.Err(fmt.Sprintf("SetTagContentListCache 缓存数据失败 %v", err))
 	}
 }
+func GetTagContentAllListCache() []*model.TagContentAllTranslate {
+	var list []*model.TagContentAllTranslate
+	k := TagContentListCachePrefix
+	exist, _ := db.SysRedis().String(k).Get().Bool()
+	if exist {
+		cacheData, _ := db.SysRedis().String(k).Get().String()
+		err := libcom.JsonDecode(cacheData, &list)
+		if err != nil {
+			log.Err(err)
+		}
+
+	}
+	return list
+}
+func SetTagContentAllListCache(list []*model.TagContentAllTranslate) {
+	k := TagContentListCachePrefix
+	_Json, err := libcom.JsonEncode(list)
+	err = db.SysRedis().String(k).Set(_Json).Error()
+	_ = db.SysRedis().Key(k).Expire(1800).Error()
+	if err != nil {
+		log.Err(fmt.Sprintf("SetTagContentAllListCache 缓存数据失败 %v", err))
+	}
+}

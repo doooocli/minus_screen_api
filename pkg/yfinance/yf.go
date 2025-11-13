@@ -152,7 +152,6 @@ func doRequestV2(reqUrl, proxyUrl string, params url.Values) (*http.Response, er
 }
 
 func SearchTicker(company, proxyUrl string) (*Search, error) {
-
 	params := url.Values{}
 	params.Set("q", company)
 	params.Set("quotesCount", "8")

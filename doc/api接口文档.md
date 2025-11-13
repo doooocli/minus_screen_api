@@ -4,21 +4,24 @@ ____
 
 >### 修改日志
 
-| 日期         | 功能                       | 接口                               | 模块类型 | 修改类型 | 说明                       |
-|------------|--------------------------|----------------------------------|------|------|--------------------------|
-| 2025-09-11 | [模块配置列表V1](#73-获取模块配置)   | /V1/module/ModuleConfigList      | 模块列表 | 新增   | 新增V1获取模块列表               |
-| 2025-09-11 | [精选资讯列表V1](#35-获取精选资讯列表) | /V1/news/GetChoiceNews           | 新闻资讯 | 新增   | 新增V1获取精选资讯列表             |
-| 2025-09-11 | [热门应用列表V1](#52-获取热门应用列表) | /V1/apps/GetHotAppList           | 应用市场 | 新增   | 新增V1获取热门应用列表             |
-| 2025-09-11 | [轮播图列表V1](#9轮播图列表)       | /V1/viewpager/GetViewpagerList   | 轮播图  | 新增   | 新增V1获取轮播图列表              |
-| 2025-09-11 | [H5游戏列表V1](#62-获取推荐游戏)   | /V1/game/GetRecommendGames       | H5游戏 | 新增   | 新增V1获取H5游戏列表             |
-| 2025-09-15 | [发现模块V1列表](#74-获取发现模块列表) | /V1/discover/DiscoverList        | 发现   | 新增   | 新增V1获取发现模块列表             |
-| 2025-09-15 | [资讯分类V1列表](#36-资讯分类)     | /V1/news/GetNewsCate             | 新闻资讯 | 新增   | 新增V1获取资讯分类列表             |
-| 2025-09-16 | [推荐股票V1列表](#25-获取推荐股票)   | /V1/stock/GetRecommendSymbol     | 股票   | 新增   | 新增V1获取推荐股票列表             |
-| 2025-09-16 | [推荐小程序V1列表](#82-获取小程序列表) | /V1/mini_program/GetMiniPrograms | 小程序  | 新增   | 新增V1获取推荐小程序列表            |
-| 2025-09-26 | [模块详细信息](#72-获取模块信息)     | /ModuleConfigInfo                | -    | 新增   | 新增获取模块信息接口               |
-| 2025-09-26 | [发现模块V1列表](#74-获取发现模块列表) | /V1/discover/DiscoverList        | 发现   | 修改   | V1发现模块列表新增网页链接字段html_url |
-| 2025-10-09 | [版本检查接口](#101-APP检查版本更新) | /V1/app/CheckAppVersion          | -    | 新增   | 客户端APP版本检查更新             |
-| 2025-11-11 | [标签内容列表](#75-获取标签内容列表)   | /V1/tag_content/TagContentList   | -    | 新增   | 获取标签内容列表                 |
+| 日期         | 功能                              | 接口                               | 模块类型 | 修改类型 | 说明                       |
+|------------|---------------------------------|----------------------------------|------|------|--------------------------|
+| 2025-09-11 | [模块配置列表V1](#73-获取模块配置)          | /V1/module/ModuleConfigList      | 模块列表 | 新增   | 新增V1获取模块列表               |
+| 2025-09-11 | [精选资讯列表V1](#35-获取精选资讯列表)        | /V1/news/GetChoiceNews           | 新闻资讯 | 新增   | 新增V1获取精选资讯列表             |
+| 2025-09-11 | [热门应用列表V1](#52-获取热门应用列表)        | /V1/apps/GetHotAppList           | 应用市场 | 新增   | 新增V1获取热门应用列表             |
+| 2025-09-11 | [轮播图列表V1](#9轮播图列表)              | /V1/viewpager/GetViewpagerList   | 轮播图  | 新增   | 新增V1获取轮播图列表              |
+| 2025-09-11 | [H5游戏列表V1](#62-获取推荐游戏)          | /V1/game/GetRecommendGames       | H5游戏 | 新增   | 新增V1获取H5游戏列表             |
+| 2025-09-15 | [发现模块V1列表](#74-获取发现模块列表)        | /V1/discover/DiscoverList        | 发现   | 新增   | 新增V1获取发现模块列表             |
+| 2025-09-15 | [资讯分类V1列表](#36-资讯分类)            | /V1/news/GetNewsCate             | 新闻资讯 | 新增   | 新增V1获取资讯分类列表             |
+| 2025-09-16 | [推荐股票V1列表](#25-获取推荐股票)          | /V1/stock/GetRecommendSymbol     | 股票   | 新增   | 新增V1获取推荐股票列表             |
+| 2025-09-16 | [推荐小程序V1列表](#82-获取小程序列表)        | /V1/mini_program/GetMiniPrograms | 小程序  | 新增   | 新增V1获取推荐小程序列表            |
+| 2025-09-26 | [模块详细信息](#72-获取模块信息)            | /ModuleConfigInfo                | -    | 新增   | 新增获取模块信息接口               |
+| 2025-09-26 | [发现模块V1列表](#74-获取发现模块列表)        | /V1/discover/DiscoverList        | 发现   | 修改   | V1发现模块列表新增网页链接字段html_url |
+| 2025-10-09 | [版本检查接口](#101-APP检查版本更新)        | /V1/app/CheckAppVersion          | -    | 新增   | 客户端APP版本检查更新             |
+| 2025-11-11 | [标签内容列表](#75-获取标签内容列表)          | /V1/tag_content/TagContentList   | -    | 新增   | 获取标签内容列表                 |
+| 2025-11-13 | [当地国家地区电台列表](#111-获取当地国家地区电台列表) | /V1/stations/GetRegionStations   | -    | 新增   | 获取当地国家地区电台列表             |
+| 2025-11-13 | [搜索电台列表](#112-搜索电台列表)           | /V1/stations/SearchStations  | -    | 新增   | 搜索电台列表                   |
+| 2025-11-13 | [电台国家地区列表](#113-获取电台国家地区列表)     | /V1/stations/GetCountries   | -    | 新增   | 获取电台国家地区列表               |
 
 
 
@@ -2095,7 +2098,7 @@ curl --location 'http://192.168.1.89:10860/V1/discover/DiscoverList' \
 
 | 名称      | 位置   | 类型     | 必选        | 说明    |
 |---------|------|--------|-----------|-------|
-| lang    | body | string | 否 （默认 zh） | 语言    |
+| lang    | body | string | 否 （默认 en） | 语言    |
 
 ##### 7.5.2 响应参数
 
@@ -2381,5 +2384,198 @@ curl --location 'http://192.168.1.228:10860/V1/app/CheckAppVersion' \
 ```
 注：状态码Code为0时，需要版本更新
 
+### 11. 广播电台
 
+#### 11.1 获取当地国家地区电台列表
+
+- POST {host}/V1/stations/GetRegionStations
+
+##### 11.1.1 请求参数
+
+| 名称     | 位置   | 类型     | 必选 | 说明           |
+|--------|------|--------|----|--------------|
+| region | body | string | 是  | 国家地区代码，例如：CN |
+| offset | body | int    | 否  | 分页起始位置       |
+| limit  | body | int    | 否  | 最多返回电台数量     |
+
+##### 11.1.2 响应参数
+
+| 名称           | 说明        |
+|--------------|-----------|
+| stationuuid  | 电台uuid    |
+| name         | 电台名称      |
+| url          | 电台url     |
+| url_resolved | 电台解析后的url |
+| country      | 国家地区      |
+| countrycode  | 国家地区代码    |
+| state        | 省份或地区     |
+| language     | 语言        |
+| votes        | 票数        |
+| codec        | 流媒体编码     |
+| clickcount   | 点击数       |
+
+##### 11.1.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/stations/GetRegionStations' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'region=CN' \
+--data-urlencode 'offset=1' \
+--data-urlencode 'limit=2'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "stationuuid": "2bf82625-6e78-445d-afff-e51e53c369a9",
+      "name": "CCTV-13新闻伴音",
+      "url": "https://piccpndali.v.myalicdn.com/audio/cctv13_2.m3u8",
+      "url_resolved": "https://piccpndali.v.myalicdn.com/audio/cctv13_2.m3u8",
+      "country": "China",
+      "countrycode": "CN",
+      "state": "",
+      "language": "chinese",
+      "votes": 12580,
+      "codec": "UNKNOWN",
+      "clickcount": 450
+    },
+    {
+      "stationuuid": "dc722c5e-21a0-49be-8687-474638c95ca7",
+      "name": "凤凰卫视资讯台",
+      "url": "http://playtv-live.ifeng.com/live/06OLEEWQKN4_audio.m3u8",
+      "url_resolved": "http://playtv-live.ifeng.com/live/06OLEEWQKN4_audio.m3u8",
+      "country": "China",
+      "countrycode": "CN",
+      "state": "",
+      "language": "chinese",
+      "votes": 10083,
+      "codec": "UNKNOWN",
+      "clickcount": 677
+    }
+  ]
+}
+```
+
+#### 11.2 搜索电台列表
+
+- POST {host}/V1/stations/SearchStations
+
+##### 11.2.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选 | 说明                         |
+|---------|------|--------|----|----------------------------|
+| keyword | body | string | 是  | 搜索关键字（电台名称\|国家\|省份或地区\|语言） |
+| offset  | body | int    | 否  | 分页起始位置                     |
+| limit   | body | int    | 否  | 最多返回电台数量                   |
+
+##### 11.2.2 响应参数
+
+| 名称           | 说明        |
+|--------------|-----------|
+| stationuuid  | 电台uuid    |
+| name         | 电台名称      |
+| url          | 电台url     |
+| url_resolved | 电台解析后的url |
+| country      | 国家地区      |
+| countrycode  | 国家地区代码    |
+| state        | 省份或地区     |
+| language     | 语言        |
+| votes        | 票数        |
+| codec        | 流媒体编码     |
+| clickcount   | 点击数       |
+
+##### 11.2.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/stations/SearchStations' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'keyword=香港' \
+--data-urlencode 'offset=1' \
+--data-urlencode 'limit=2'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "stationuuid": "2930da9c-7279-4c16-8574-080074ddf763",
+      "name": "香港普通话台",
+      "url": "https://rthkaudio6-lh.akamaihd.net/i/radiopth_1@355869/index_56_a-p.m3u8",
+      "url_resolved": "https://rthkradiopth-live.akamaized.net/hls/live/2040082/radiopth/master.m3u8",
+      "country": "Hong Kong",
+      "countrycode": "HK",
+      "state": "",
+      "language": "chinese",
+      "votes": 753,
+      "codec": "AAC",
+      "clickcount": 18
+    },
+    {
+      "stationuuid": "7c6d8cee-8c48-4895-b960-8103f6373508",
+      "name": "香港普通话台",
+      "url": "https://rthkradiopth-live.akamaized.net/hls/live/2040082/radiopth/master.m3u8",
+      "url_resolved": "https://rthkradiopth-live.akamaized.net/hls/live/2040082/radiopth/master.m3u8",
+      "country": "Hong Kong",
+      "countrycode": "HK",
+      "state": "",
+      "language": "chinese",
+      "votes": 743,
+      "codec": "AAC",
+      "clickcount": 7
+    }
+  ]
+}
+```
+
+#### 11.3 获取电台国家地区列表
+
+- POST {host}/V1/stations/GetCountries
+
+##### 11.3.1 请求参数
+
+无
+
+##### 11.3.2 响应参数
+
+| 名称           | 说明        |
+|--------------|-----------|
+| country  | 国家地区   |
+| country_code         | 国家地区代码      |
+
+##### 11.3.3 返回示例
+
+```shell
+curl --location --request POST 'http://192.168.1.228:10860/V1/stations/GetCountries'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "country": "Afghanistan",
+      "country_code": "AF"
+    },
+    {
+      "country": "Aland Islands",
+      "country_code": "AX"
+    },
+    {
+      "country": "Albania",
+      "country_code": "AL"
+    },
+    {
+      "country": "Algeria",
+      "country_code": "DZ"
+    },
+    {
+      "country": "American Samoa",
+      "country_code": "AS"
+    }
+  ]
+}
+```
 

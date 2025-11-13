@@ -84,10 +84,9 @@ type ModTagContentAPI struct {
 	handler *handler.TagContentHandler
 }
 
-// 发现模块
+// 获取标签内容列表
 func (h *ModTagContentAPI) API_TagContentList(ctx *server.Context) interface{} {
-
-	result, err := h.handler.GetTagContentList(ctx)
+	result, err := h.handler.GetAllTagContentList(ctx)
 	if err != nil {
 		return ctx.MakeErrResult(err.Error())
 	}

@@ -55,3 +55,9 @@ type TagContentTranslate struct {
 	Name             string `json:"name" field:"name"`                           // 标签名称
 	ContentTranslate string `json:"content_translate" field:"content_translate"` // 内容翻译
 }
+
+type TagContentAllTranslate struct {
+	Name             string `json:"name" field:"tc.name"`                                         // 标签名称
+	Lang             string `json:"lang" field:"l.short AS lang"`                                 // 语言
+	ContentTranslate string `json:"content_translate" field:"tcl.translate AS content_translate"` // 内容翻译
+}

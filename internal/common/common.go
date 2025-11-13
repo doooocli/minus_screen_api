@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math/rand"
 	"mime/multipart"
 	libcom "minus_screen_api/internal/server/com"
 	"os"
@@ -85,4 +86,8 @@ func GetWhereStr(filedKeys []string) string {
 	}
 	where := buffer.String()
 	return where
+}
+
+func GetRandNum(Scope int) int {
+	return rand.Intn(Scope)
 }

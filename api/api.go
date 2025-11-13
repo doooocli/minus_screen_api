@@ -58,7 +58,7 @@ func initVersion() {
 				{Obj: &ModStockApi{}, Name: "stock"},
 				{Obj: &ModMiniProgramTemplateAPI{}, Name: "mini_program"},
 				{Obj: &ModAppVersionApi{}, Name: "app"},
-				//{Obj: &ModStationsApi{}, Name: "stations"},
+				{Obj: &ModStationsApi{}, Name: "stations"},
 			},
 		},
 	)
