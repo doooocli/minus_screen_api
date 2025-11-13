@@ -450,16 +450,17 @@ func (c *TagContentHandler) GetAllTagContentList(ctx *server.Context) (interface
 		filedKeys  []string
 		filedValue []interface{}
 		langName   string
-		list       []*model.TagContentAllTranslate
+		// list       []*model.TagContentAllTranslate
 	)
 	// 查看缓存
-	//list := cache.GetTagContentAllListCache()
+	list := cache.GetTagContentAllListCache()
 	// 默认参数
 	filedKeys = append(filedKeys, "cla.lang_code", "mt.status")
 	filedValue = append(filedValue, langName, 1)
-	res := make(map[string][]*model.TagContentAllTranslate)
+	// res := make(map[string][]*model.TagContentAllTranslate)
 	// 缓存没有记录
-	if len(list) == 0 {
+	if list == nil {
+		list = make(map[string][]*model.TagContentAllTranslate)
 		querySQL = "SELECT " + formatStruct.ParseStructFields(&model.TagContentAllTranslate{}).ColsToString() +
 			" FROM tag_content tc JOIN tag_content_language tcl ON tcl.tag_id=tc.id JOIN lang l ON tcl.lang_id=l.id WHERE tc.status=1"
 
@@ -475,17 +476,17 @@ func (c *TagContentHandler) GetAllTagContentList(ctx *server.Context) (interface
 				log.Err(err)
 				continue
 			}
-			if _, ok := res[info.Lang]; ok {
-				res[info.Lang] = append(res[info.Lang], info)
+			if _, ok := list[info.Lang]; ok {
+				list[info.Lang] = append(list[info.Lang], info)
 			} else {
 				var item []*model.TagContentAllTranslate
 				item = append(item, info)
-				res[info.Lang] = item
+				list[info.Lang] = item
 			}
 			// list = append(list, info)
 		}
 		// 写入缓存
-		// cache.SetTagContentAllListCache(res)
+		cache.SetTagContentAllListCache(list)
 	}
-	return res, nil
+	return list, nil
 }
