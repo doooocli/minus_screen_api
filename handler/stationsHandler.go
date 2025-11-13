@@ -139,9 +139,18 @@ func (m *StationsHandler) GetCountries(ctx *server.Context) (interface{}, error)
 		list []*model.StationCountry
 	)
 
+	limit := ctx.Args.Get("limit")
+	if limit == "" {
+		limit = "100"
+	}
+	offset := ctx.Args.Get("offset")
+	if offset == "" {
+		offset = "0"
+	}
+
 	querySQL := "SELECT " + formatStruct.ParseStructFields(&model.StationCountry{}).ColsToString() +
-		" FROM stations_resource GROUP BY country,country_code;"
-	rows, err := db.DB().Query(querySQL)
+		" FROM stations_resource GROUP BY country,country_code ORDER BY country LIMIT ? OFFSET ?;"
+	rows, err := db.DB().Query(querySQL, limit, offset)
 	if err != nil {
 		log.Err(err)
 		return nil, err
