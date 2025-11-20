@@ -38,3 +38,23 @@ func (h *ModStationsApi) API_GetCountries(ctx *server.Context) interface{} {
 
 	return ctx.MakeResult(result)
 }
+
+// 获取电台信息
+func (h *ModStationsApi) API_GetStation(ctx *server.Context) interface{} {
+	result, err := h.handler.GetStation(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}
+
+// 获取电台模块列表
+func (h *ModStationsApi) API_GetStationList(ctx *server.Context) interface{} {
+	result, err := h.handler.GetStationList(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}

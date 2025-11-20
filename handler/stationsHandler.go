@@ -7,6 +7,7 @@ import (
 	"go.manyji.com/lib/json"
 	"go.manyji.com/lib/log"
 	"io"
+	"minus_screen_api/cache"
 	"minus_screen_api/internal/common"
 	"minus_screen_api/internal/db"
 	"minus_screen_api/internal/model"
@@ -167,22 +168,123 @@ func (m *StationsHandler) GetCountries(ctx *server.Context) (interface{}, error)
 	return list, nil
 }
 
-func (m *StationsHandler) GetStationByUUID(ctx *server.Context) (interface{}, error) {
+func (m *StationsHandler) GetStation(ctx *server.Context) (interface{}, error) {
+	var (
+		station model.StationData
+	)
+
 	req := []common.CheckArgMap{
-		{Key: "module", Msg: "缺少模块ID"},
 		{Key: "station_uuid", Msg: "缺少电台uuid参数"},
 	}
 	err := common.CheckArgRequired(ctx.Args, req...)
 	if err != nil {
 		return nil, err
 	}
-	mid := ctx.Args.Get("module")
 	uuid := ctx.Args.Get("station_uuid")
-	station := FetchStationsByUuid(mid, uuid)
-	if station == nil {
-		return nil, errors.New("搜索不到该uuid的电台")
+	querySQL := "SELECT " + formatStruct.ParseStructFields(&model.StationData{}).ColsToString() +
+		" FROM stations_resource WHERE station_uuid=? limit 1;"
+	err = db.DB().QueryRow(querySQL, uuid).Scan(formatStruct.ParseStructFields(&station).GetPtrs()...)
+	if err != nil {
+		log.Err(err)
+		return nil, err
 	}
+
 	return station, nil
+}
+
+func (m *StationsHandler) GetStationList(ctx *server.Context) (interface{}, error) {
+	var (
+		querySQL        string
+		queryfiledValue []interface{}
+	)
+
+	req := []common.CheckArgMap{
+		{Key: "channel", Msg: "缺少渠道参数"},
+		{Key: "region", Msg: "缺少国家地区参数"},
+		{Key: "lang", Msg: "缺少语言参数"},
+		{Key: "module", Msg: "缺少模块ID"},
+	}
+	err := common.CheckArgRequired(ctx.Args, req...)
+	if err != nil {
+		return nil, err
+	}
+	// 分页参数
+	limit := ctx.Args.Get("limit")
+	if limit == "" {
+		limit = "100"
+	}
+	offset := ctx.Args.Get("offset")
+	if offset == "" {
+		offset = "0"
+	}
+	// 传入参数
+	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "region", "lang"},
+		[]string{"mtd.module_id", "cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
+
+	// 查看缓存
+	key := fmt.Sprintf("%v-%v-%v-%v", filedValue[0], filedValue[1], filedValue[2], filedValue[3])
+	list := cache.GetStationListCache(key)
+
+	// 默认参数
+	filedKeys = append(filedKeys, "mt.status", "mt.deleted", "cl.status", "cla.deleted")
+	filedValue = append(filedValue, 1, 0, 1, 0)
+
+	// 缓存没有记录
+	if len(list) == 0 {
+		// 拼接 where
+		where := common.GetWhereStr(filedKeys)
+		count := 0
+		var queryCountSQL = "SELECT count(*) AS count FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id " +
+			"AND mtd.record_id<>-1 JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " + where
+		_ = db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
+
+		if count == 0 {
+			//判断是否存在通用语言模板
+			var langCode = filedValue[3]
+			var commonCount = 0
+			var queryCommonCountSQL = "SELECT count(*) AS count FROM module_template mt JOIN country_language cla ON mt.country_lang_id=cla.id " +
+				"WHERE mt.is_default=1 AND cla.lang_code=?"
+			_ = db.DB().QueryRow(queryCommonCountSQL, filedValue[3]).Scan(&commonCount)
+			// 不存在使用默认英文
+			if commonCount == 0 {
+				langCode = "en"
+			}
+			// 通用模板
+			queryfiledValue = append(queryfiledValue, filedValue[0], langCode)
+			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.StationTData{}).ColsToString() +
+				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
+				"JOIN country_language cla ON mt.country_lang_id=cla.id JOIN stations_resource sr ON mtd.record_id=sr.id " +
+				"WHERE mt.status=1 AND mt.deleted=0 AND mtd.module_id=? AND cla.lang_code=? AND mt.is_default=1 " +
+				"ORDER BY sr.votes,mtd.weight DESC LIMIT ? OFFSET ?;"
+		} else {
+			queryfiledValue = append(queryfiledValue, filedValue...)
+			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.StationTData{}).ColsToString() +
+				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
+				"JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
+				"JOIN stations_resource sr ON mtd.record_id=sr.id " + where + " ORDER BY sr.votes,mtd.weight DESC LIMIT ? OFFSET ?;"
+		}
+
+		rows, err := db.DB().Query(querySQL, append(queryfiledValue, limit, offset)...)
+		if err != nil {
+			log.Err(fmt.Sprintf("%v %+v", ctx.Args.Get("_ip"), err))
+			return nil, err
+		}
+		defer rows.Close()
+		var rank int64
+		for rows.Next() {
+			rank++
+			info := &model.StationTData{}
+			if err = rows.Scan(formatStruct.ParseStructFields(info).GetPtrs()...); err != nil {
+				log.Err(err)
+				return nil, err
+			}
+			list = append(list, info)
+		}
+		// 写入缓存
+		cache.SetStationListCache(key, list)
+	}
+
+	return list, nil
 }
 
 func FetchStations(moduleId string, name string, countryCode string, language string) []*model.Station {

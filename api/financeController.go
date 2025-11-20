@@ -38,7 +38,7 @@ func (h *ModFinanceApi) API_GetRecommendSymbol(ctx *server.Context) string {
 	return ctx.MakeResult(result)
 }
 
-// 某股票的不同Period的数据
+// 某股票的不同周期的数据
 func (h *ModFinanceApi) API_GetFinanceInfo(ctx *server.Context) string {
 	// log.Debug("API_GetFinanceInfo")
 	result, err := h.handler.GetFinanceInfoByPeriod(ctx)

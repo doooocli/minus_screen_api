@@ -43,6 +43,23 @@ type StationData struct {
     ClickCount  int    `json:"clickcount" field:"click_count"`
 }
 
+type StationTData struct {
+    StationUUID string `json:"stationuuid" field:"sr.station_uuid"`
+    Name        string `json:"name" field:"sr.name"`
+    URL         string `json:"url" field:"sr.url"`
+    URLResolved string `json:"url_resolved" field:"sr.url_resolved"`
+    Favicon     string `json:"favicon" field:"sr.favicon"`
+    Tags        string `json:"tags" field:"sr.tags"`
+    Country     string `json:"country" field:"sr.country"`
+    CountryCode string `json:"countrycode" field:"sr.country_code"`
+    State       string `json:"state" field:"sr.state"`
+    Language    string `json:"language" field:"sr.language"`
+    Votes       int    `json:"votes" field:"sr.votes"`
+    Codec       string `json:"codec" field:"sr.codec"`
+    ClickCount  int    `json:"clickcount" field:"sr.click_count"`
+    Weight      int64  `json:"weight" field:"mtd.weight"`
+}
+
 type Check struct {
     StationUUID               string `json:"stationuuid"`
     CheckUUID                 string `json:"checkuuid"`
