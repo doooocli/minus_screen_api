@@ -10,9 +10,9 @@ type RecommendSymbol struct {
 }
 
 type RecommendStockTData struct {
-	CompanyName string `json:"company_name" field:"sl.company_name"` //股票名称
-	Symbol      string `json:"symbol" field:"sl.symbol"`             //股票代码
-	Weight      int64  `json:"weight" field:"mtd.weight"`
+	Name   string `json:"company_name" field:"sl.name"` //股票名称
+	Symbol string `json:"symbol" field:"sl.symbol"`     //股票代码
+	Weight int64  `json:"weight" field:"mtd.weight"`
 }
 
 type StockMeta struct {

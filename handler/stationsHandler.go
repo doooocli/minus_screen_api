@@ -255,13 +255,13 @@ func (m *StationsHandler) GetStationList(ctx *server.Context) (interface{}, erro
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
 				"JOIN country_language cla ON mt.country_lang_id=cla.id JOIN stations_resource sr ON mtd.record_id=sr.id " +
 				"WHERE mt.status=1 AND mt.deleted=0 AND mtd.module_id=? AND cla.lang_code=? AND mt.is_default=1 " +
-				"ORDER BY sr.votes,mtd.weight DESC LIMIT ? OFFSET ?;"
+				"ORDER BY mtd.weight DESC,sr.votes DESC LIMIT ? OFFSET ?;"
 		} else {
 			queryfiledValue = append(queryfiledValue, filedValue...)
 			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.StationTData{}).ColsToString() +
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
 				"JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
-				"JOIN stations_resource sr ON mtd.record_id=sr.id " + where + " ORDER BY sr.votes,mtd.weight DESC LIMIT ? OFFSET ?;"
+				"JOIN stations_resource sr ON mtd.record_id=sr.id " + where + " ORDER BY mtd.weight DESC,sr.votes DESC LIMIT ? OFFSET ?;"
 		}
 
 		rows, err := db.DB().Query(querySQL, append(queryfiledValue, limit, offset)...)
