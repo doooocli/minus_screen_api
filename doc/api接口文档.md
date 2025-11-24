@@ -11,20 +11,20 @@ ____
 | 2025-09-11 | [热门应用列表V1](#52-获取热门应用列表)        | /V1/apps/GetHotAppList           | 应用市场 | 新增   | 新增V1获取热门应用列表             |
 | 2025-09-11 | [轮播图列表V1](#9轮播图列表)              | /V1/viewpager/GetViewpagerList   | 轮播图  | 新增   | 新增V1获取轮播图列表              |
 | 2025-09-11 | [H5游戏列表V1](#62-获取推荐游戏)          | /V1/game/GetRecommendGames       | H5游戏 | 新增   | 新增V1获取H5游戏列表             |
-| 2025-09-15 | [发现模块V1列表](#74-获取发现模块列表)        | /V1/discover/DiscoverList        | 发现   | 新增   | 新增V1获取发现模块列表             |
+| 2025-09-15 | [发现模块V1列表](#75-获取发现模块列表)        | /V1/discover/DiscoverList        | 发现   | 新增   | 新增V1获取发现模块列表             |
 | 2025-09-15 | [资讯分类V1列表](#36-资讯分类)            | /V1/news/GetNewsCate             | 新闻资讯 | 新增   | 新增V1获取资讯分类列表             |
 | 2025-09-16 | [推荐股票V1列表](#25-获取推荐股票)          | /V1/stock/GetRecommendSymbol     | 股票   | 新增   | 新增V1获取推荐股票列表             |
 | 2025-09-16 | [推荐小程序V1列表](#82-获取小程序列表)        | /V1/mini_program/GetMiniPrograms | 小程序  | 新增   | 新增V1获取推荐小程序列表            |
 | 2025-09-26 | [模块详细信息](#72-获取模块信息)            | /ModuleConfigInfo                | -    | 新增   | 新增获取模块信息接口               |
-| 2025-09-26 | [发现模块V1列表](#74-获取发现模块列表)        | /V1/discover/DiscoverList        | 发现   | 修改   | V1发现模块列表新增网页链接字段html_url |
+| 2025-09-26 | [发现模块V1列表](#75-获取发现模块列表)        | /V1/discover/DiscoverList        | 发现   | 修改   | V1发现模块列表新增网页链接字段html_url |
 | 2025-10-09 | [版本检查接口](#101-APP检查版本更新)        | /V1/app/CheckAppVersion          | -    | 新增   | 客户端APP版本检查更新             |
-| 2025-11-11 | [标签内容列表](#75-获取标签内容列表)          | /V1/tag_content/TagContentList   | -    | 新增   | 获取标签内容列表                 |
+| 2025-11-11 | [标签内容列表](#76-获取标签内容列表)          | /V1/tag_content/TagContentList   | -    | 新增   | 获取标签内容列表                 |
 | 2025-11-13 | [当地国家地区电台列表](#111-获取当地国家地区电台列表) | /V1/stations/GetRegionStations   | -    | 新增   | 获取当地国家地区电台列表             |
-| 2025-11-13 | [搜索电台列表](#112-搜索电台列表)           | /V1/stations/SearchStations  | -    | 新增   | 搜索电台列表                   |
-| 2025-11-13 | [电台国家地区列表](#113-获取电台国家地区列表)     | /V1/stations/GetCountries   | -    | 新增   | 获取电台国家地区列表               |
-| 2025-11-20 | [搜索电台信息](#114-搜索电台信息)     | /V1/stations/GetStation   | -    | 新增   | 通过UUID获取电台数据             |
-| 2025-11-20 | [电台模块列表](#115-获取电台模块列表)       | /V1/stations/GetStationList  | -    | 新增   | 获取电台模块列表              |
-
+| 2025-11-13 | [搜索电台列表](#112-搜索电台列表)           | /V1/stations/SearchStations      | -    | 新增   | 搜索电台列表                   |
+| 2025-11-13 | [电台国家地区列表](#113-获取电台国家地区列表)     | /V1/stations/GetCountries        | -    | 新增   | 获取电台国家地区列表               |
+| 2025-11-20 | [搜索电台信息](#114-搜索电台信息)           | /V1/stations/GetStation          | -    | 新增   | 通过UUID获取电台数据             |
+| 2025-11-20 | [电台模块列表](#115-获取电台模块列表)         | /V1/stations/GetStationList      | 广播电台 | 新增   | 获取电台模块列表                 |
+| 2025-11-24 | [模块搜索配置](#77-获取模块搜索配置)          | /V1/module/GetModuleSearch       | -    | 新增   | 获取模块搜索配置                 |
 
 
 - 服务器信息
@@ -2013,22 +2013,22 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 
 
 
-#### 7.3 获取配置项
+#### 7.4 获取配置项
 
 - POST {host}/ModuleConfigOption
 
-##### 7.3.1 请求参数
+##### 7.4.1 请求参数
 
 | 名称 | 位置 | 类型 | 必选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 
-##### 7.3.2 返回参数
+##### 7.4.2 返回参数
 
 | 字段       | 类型   | 说明     |
 | ---------- | ------ | -------- |
 | search_url | string | 搜索地址 |
 
-##### 7.3.3 返回示例
+##### 7.4.3 返回示例
 
 ```json
 {
@@ -2039,11 +2039,11 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 }
 ```
 
-#### 7.4 获取发现模块列表
+#### 7.5 获取发现模块列表
 
 - POST {host}/V1/discover/DiscoverList
 
-##### 7.4.1 请求参数
+##### 7.5.1 请求参数
 
 | 名称      | 位置   | 类型     | 必选        | 说明    |
 |---------|------|--------|-----------|-------|
@@ -2053,7 +2053,7 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 | lang    | body | string | 否 （默认 zh） | 语言    |
 | num     | body | int    | 否 （默认2条）  | 数量    |
 
-##### 7.4.2 响应参数
+##### 7.5.2 响应参数
 
 | 名称        | 说明     |
 |-----------|--------|
@@ -2061,7 +2061,7 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 | name      | 模块名称   |
 | weight    | 排名权重   |
 
-##### 7.4.3 返回示例
+##### 7.5.3 返回示例
 
 ```shell
 curl --location 'http://192.168.1.89:10860/V1/discover/DiscoverList' \
@@ -2092,16 +2092,16 @@ curl --location 'http://192.168.1.89:10860/V1/discover/DiscoverList' \
 }
 ```
 
-#### 7.5 获取标签内容列表
+#### 7.6 获取标签内容列表
 获取所有语言的标签内容翻译列表
 
 - POST {host}/V1/tag_content/TagContentList
 
-##### 7.5.1 请求参数
+##### 7.6.1 请求参数
 
 无
 
-##### 7.5.2 响应参数
+##### 7.6.2 响应参数
 
 | 名称                | 说明     |
 |-------------------|--------|
@@ -2109,7 +2109,7 @@ curl --location 'http://192.168.1.89:10860/V1/discover/DiscoverList' \
 | lang              | 标签语言   |
 | content_translate | 标签内容翻译 |
 
-##### 7.5.3 返回示例
+##### 7.6.3 返回示例
 
 ```shell
 curl --location 'http://192.168.1.228:10860/V1/tag_content/TagContentList' \
@@ -2131,6 +2131,37 @@ curl --location 'http://192.168.1.228:10860/V1/tag_content/TagContentList' \
         "content_translate": "يرجى السماح بعرضه فوق التطبيقات الأخرى، فهذه ميزة أساسية في هذا التطبيق."
       }
     ]
+  }
+}
+```
+
+#### 7.7 获取模块搜索配置
+
+- POST {host}/V1/module/GetModuleSearch
+
+##### 7.7.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| channel | body | string | 否         | 渠道号   |
+| region  | body | string | 否 （默认 CN） | 国家或地区 |
+| lang    | body | string | 否 （默认 zh） | 语言    |
+
+##### 7.7.2 返回参数
+
+| 字段            | 类型     | 说明                  |
+|---------------|--------|---------------------|
+| search_url    | string | 模块搜索URL             |
+| redirect_type | int    | 搜索跳转类型，1-浏览器，2-内嵌网页 |
+
+##### 7.7.3 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "search_url": "https://www.google.com",
+    "redirect_type": 2
   }
 }
 ```
