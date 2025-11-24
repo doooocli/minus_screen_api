@@ -37,10 +37,17 @@ type ModuleConfigData struct {
 	CreatedAt    int64   `json:"-" field:"-"`
 }
 
+// 模块搜索
+type ModuleSearch struct {
+	EngineUrl    string `json:"search_url" field:"mse.url"`              //引擎地址
+	RedirectType int    `json:"redirect_type" field:"mse.redirect_type"` //跳转类型 1-浏览器  2-内嵌网页
+}
+
 // 模块信息
 type ModuleConfigInfo struct {
-	HtmlUrl      string `json:"html_url" field:"html_url"`           //网页地址
-	RedirectType int    `json:"redirect_type" field:"redirect_type"` //跳转类型 1-app  2-网页  3-内嵌网页  4-小程序
+	ModuleTemplateId string `json:"module_template_id" field:"module_template_id"` //模版id
+	HtmlUrl          string `json:"html_url" field:"html_url"`                     //网页地址
+	RedirectType     int    `json:"redirect_type" field:"redirect_type"`           //跳转类型 1-app  2-网页  3-内嵌网页  4-小程序
 }
 
 // 发现模块

@@ -81,6 +81,7 @@ func (c *ConfigHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 	return list, nil
 }
 
+// 获取模块信息
 func (c *ConfigHandler) GetModuleInfo(ctx *server.Context) (interface{}, error) {
 	var (
 		querySQL string
@@ -283,6 +284,78 @@ func getModuleAlias(moduleId int64, langCode string) string {
 	_ = db.DB().QueryRow(querySQL, moduleId, langCode).Scan(&alias)
 
 	return alias
+}
+
+// 获取配置项
+func (c *ModuleHandler) GetModuleSearch(ctx *server.Context) (interface{}, error) {
+	var (
+		querySQL        string
+		queryfiledValue []interface{}
+	)
+
+	req := []common.CheckArgMap{
+		{Key: "channel", Msg: "缺少渠道参数"},
+		{Key: "region", Msg: "缺少国家地区参数"},
+		{Key: "lang", Msg: "缺少语言参数"},
+	}
+	err := common.CheckArgRequired(ctx.Args, req...)
+	if err != nil {
+		return nil, err
+	}
+	// 传入参数
+	lang := ctx.Args.Get("lang")
+	filedKeys, filedValue := parseUrlData([]string{"channel", "region", "lang"},
+		[]string{"cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
+
+	// 查看缓存
+	key := fmt.Sprintf("%v-%v-%v", filedValue[0], filedValue[1], filedValue[2])
+	info := cache.GetModuleSearchCache(key)
+
+	// 默认参数
+	filedKeys = append(filedKeys, "mt.status", "mt.deleted", "cl.status", "cla.deleted")
+	filedValue = append(filedValue, 1, 0, 1, 0)
+
+	// 缓存没有记录
+	if info == (model.ModuleSearch{}) {
+		// 拼接 where
+		where := common.GetWhereStr(filedKeys)
+		count := 0
+		var queryCountSQL = "SELECT count(*) AS count FROM module_template mt JOIN channel_list cl ON mt.channel_id=cl.id " +
+			"JOIN country_language cla ON mt.country_lang_id=cla.id " + where
+		_ = db.DB().QueryRow(queryCountSQL, filedValue...).Scan(&count)
+
+		if count == 0 {
+			//判断是否存在通用语言模板
+			var commonCount = 0
+			var queryCommonCountSQL = "SELECT count(*) AS count FROM module_template mt JOIN country_language cla ON mt.country_lang_id=cla.id " +
+				"WHERE mt.is_default=1 AND cla.lang_code=?"
+			_ = db.DB().QueryRow(queryCommonCountSQL, lang).Scan(&commonCount)
+			// 不存在使用默认英文
+			if commonCount == 0 {
+				lang = "en"
+			}
+			// 通用模板
+			queryfiledValue = append(queryfiledValue, lang)
+			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.ModuleSearch{}).ColsToString() +
+				" FROM module_template mt JOIN country_language cla ON mt.country_lang_id=cla.id " +
+				"LEFT JOIN module_search_engine mse ON mse.module_template_id=mt.id " +
+				"WHERE mt.status=1 AND mt.deleted=0 AND cla.lang_code=? AND mt.is_default=1;"
+		} else {
+			queryfiledValue = append(queryfiledValue, filedValue...)
+			querySQL = "SELECT " + formatStruct.ParseStructFields(&model.ModuleSearch{}).ColsToString() +
+				" FROM module_template mt JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
+				"LEFT JOIN module_search_engine mse ON mse.module_template_id=mt.id " + where
+		}
+
+		err = db.DB().QueryRow(querySQL, queryfiledValue...).Scan(&info.EngineUrl, &info.RedirectType)
+		if err != nil {
+			log.Err(err)
+			return nil, err
+		}
+		// 写入缓存
+		cache.SetModuleSearchCache(key, info)
+	}
+	return info, nil
 }
 
 // DiscoverHandler 发现模块

@@ -55,6 +55,16 @@ type ModModuleApi struct {
 }
 
 // 模块配置
+func (h *ModModuleApi) API_GetModuleSearch(ctx *server.Context) interface{} {
+	result, err := h.handler.GetModuleSearch(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}
+
+// 模块搜索地址
 func (h *ModModuleApi) API_ModuleConfigList(ctx *server.Context) interface{} {
 
 	result, err := h.handler.GetConfigList(ctx)

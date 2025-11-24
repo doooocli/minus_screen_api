@@ -18,6 +18,7 @@ const (
     ModuleTemplateCachePrefix     = "moduleTemplateCacheData"   // 模块模板缓存
     DiscoverTemplateCachePrefix   = "discoverTemplateCacheData" // 发现模块模板缓存
     TagContentListCachePrefix     = "tagContentListCacheData"   // 标签内容列表缓存
+    ModuleSearchCachePrefix       = "moduleSearchCacheData"     // 模块搜索地址缓存
 )
 
 func SetModuleConfigListCacheOld(list []model.ModuleConfig) error {
@@ -224,5 +225,30 @@ func SetTagContentAllListCache(list map[string][]*model.TagContentAllTranslate) 
     err = db.SysRedis().Key(k).Expire(1800).Error()
     if err != nil {
         log.Err(fmt.Sprintf("SetTagContentAllListCache 缓存数据失败 %v", err))
+    }
+}
+
+// 模块搜索地址缓存
+func GetModuleSearchCache(key string) model.ModuleSearch {
+    var info model.ModuleSearch
+    k := ModuleSearchCachePrefix
+    exist, _ := db.SysRedis().Hash(k).HExists(key).Bool()
+    if exist {
+        cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
+        err := libcom.JsonDecode(cacheData, &info)
+        if err != nil {
+            log.Err(err)
+        }
+
+    }
+    return info
+}
+func SetModuleSearchCache(key string, info model.ModuleSearch) {
+    k := ModuleSearchCachePrefix
+    _Json, err := libcom.JsonEncode(info)
+    err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
+    db.SysRedis().Key(k).Expire(1800).Error()
+    if err != nil {
+        log.Err(fmt.Sprintf("SetModuleConfigInfoCache 缓存数据失败 %v", err))
     }
 }
