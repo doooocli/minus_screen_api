@@ -293,7 +293,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodS
 		log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
 	}
 
-	if cacheData != nil {
+	if cacheData != nil && len(cacheData) != 0 {
 		if resp, ok := cacheData[ctx.Args.Get("symbol")]; ok {
 			return resp, nil
 		}
@@ -320,7 +320,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodS
 }
 
 func (h *FinanceHandler) LoopRequestStockLive() {
-	log.Debug("do loop request stock live data ========= start ===========")
+	log.Info("do loop request stock live data ========= start ===========")
 	querySql := "SELECT distinct(stock)`stock` from stock_indicators_list where period='1d'"
 
 	rows, err := db.DB().Query(querySql)
@@ -355,7 +355,7 @@ func (h *FinanceHandler) LoopRequestStockLive() {
 		}
 	}
 
-	log.Debug("do loop request stock live data ========= end ===========")
+	log.Info("do loop request stock live data ========= end ===========")
 }
 
 func (h *FinanceHandler) doStockLive(ctx *server.Context) (*model.PeriodStockInfoResp, error) {
@@ -405,7 +405,7 @@ func (h *FinanceHandler) getLastFinanceLiveInfo(symbol string, lastTime int64) (
 	ctx.Args.Add("start", dateTime)
 	ctx.Args.Add("end", dateTime)
 	//实时
-	stock, err := h.getFinanceData(ctx, "1m")
+	stock, err := h.getFinanceData(ctx, "5m")
 	if err != nil {
 		log.Err("GetLastFinanceLiveInfo err", err)
 	}
@@ -480,7 +480,7 @@ func (h *FinanceHandler) doRequestStockLive(ctx *server.Context) (*model.PeriodS
 	}
 
 	//实时
-	stock, err := h.getFinanceData(ctx, "1m")
+	stock, err := h.getFinanceData(ctx, "5m")
 	if err != nil {
 		log.Err("GetFinanceLiveInfo err", err, ctx.Args.String())
 		return nil, err
