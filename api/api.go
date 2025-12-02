@@ -59,6 +59,7 @@ func initVersion() {
 				{Obj: &ModMiniProgramTemplateAPI{}, Name: "mini_program"},
 				{Obj: &ModAppVersionApi{}, Name: "app"},
 				{Obj: &ModStationsApi{}, Name: "stations"},
+				{Obj: &ModFormSubmitApi{}, Name: "form"},
 			},
 		},
 	)
