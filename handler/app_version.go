@@ -2,6 +2,7 @@ package handler
 
 import (
 	"errors"
+	"fmt"
 	"go.manyji.com/lib/formatStruct"
 	"go.manyji.com/lib/log"
 	"minus_screen_api/cache"
@@ -14,6 +15,88 @@ import (
 )
 
 type AppVersionHandler struct {
+}
+
+func (h *AppVersionHandler) CheckAppPatch(ctx *server.Context) (interface{}, error) {
+	req := []common.CheckArgMap{
+		{Key: "device_id", Msg: "缺少设备ID参数"},
+		{Key: "device_model", Msg: "缺少设备型号参数"},
+		{Key: "country_region", Msg: "缺少国家区域参数"},
+		{Key: "channel", Msg: "缺少渠道参数"},
+		{Key: "version", Msg: "缺少版本参数"},
+	}
+	err := common.CheckArgRequired(ctx.Args, req...)
+	if err != nil {
+		return nil, err
+	}
+	deviceId := ctx.Args.Get("device_id")
+	deviceModel := ctx.Args.Get("device_model")
+	countryRegion := ctx.Args.Get("country_region")
+	channel := ctx.Args.Get("channel")
+	version := ctx.Args.Get("version")
+
+	//  获取任务配置
+	task := cache.GetAppPatchTaskInfoCache(channel, version)
+	if task == nil {
+		return nil, errors.New("暂无补丁 -1")
+	}
+
+	if task.Status != 1 {
+		return nil, errors.New("暂无补丁 -2")
+	}
+
+	// 获取补丁包缓存
+	pkg := cache.GetAppPatchPkgInfoCache(task.PatchPkgId)
+	if pkg == nil { // 缓存没有记录 从数据库获取
+
+		dbPkg := &model.AppPatchPkg{}
+		lock := db.SysRedis().Lock("setPkgCache").Lock(10) // 上锁
+		err = db.DB().QueryRow("SELECT "+formatStruct.ParseStructFields(&model.AppPatchPkg{}).ColsToString()+
+			" FROM `app_patch_pkg` where id = ?", task.PatchPkgId).
+			Scan(formatStruct.ParseStructFields(dbPkg).GetPtrs()...)
+		if err != nil {
+			log.Err(fmt.Sprintf("从数据库获取补丁包数据失败 %v | %d", err, task.PatchPkgId))
+			lock.Unlock()
+			return nil, errors.New("暂无补丁 -3")
+		}
+
+		cache.SetAppPatchPkgInfoCache(dbPkg)
+		pkg = dbPkg
+		lock.Unlock()
+	}
+	if pkg == nil {
+		return nil, errors.New("暂无补丁 -4")
+	}
+
+	if pkg.Status != 1 {
+		return nil, errors.New("暂无补丁 -5")
+	}
+
+	if pkg.Version != version || pkg.ChannelId != channel {
+		return nil, errors.New("暂无补丁 -6")
+	}
+
+	// 全量任务
+	if task.Full == 1 {
+		return pkg, nil
+	}
+
+	// 判断设备ID
+	if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterDevId, channel, version, deviceId) {
+		return nil, errors.New("暂无补丁 -7")
+	}
+
+	// 判断设备型号
+	if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterDevModel, channel, version, deviceModel) {
+		return nil, errors.New("暂无补丁 -8")
+	}
+
+	// 判断国家地区
+	if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterCountryRegion, channel, version, countryRegion) {
+		return nil, errors.New("暂无补丁 -9")
+	}
+
+	return pkg, nil
 }
 
 func (h *AppVersionHandler) CheckAppVersion(ctx *server.Context) (interface{}, error) {

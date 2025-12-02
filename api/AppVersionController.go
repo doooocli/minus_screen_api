@@ -17,3 +17,13 @@ func (h *ModAppVersionApi) API_CheckAppVersion(ctx *server.Context) interface{} 
 
 	return ctx.MakeResult(result)
 }
+
+// app补丁检测
+func (h *ModAppVersionApi) API_CheckAppPatch(ctx *server.Context) interface{} {
+	result, err := h.handler.CheckAppPatch(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+
+	return ctx.MakeResult(result)
+}

@@ -27,3 +27,31 @@ type AppVersionInfoRet struct {
 	PublishTime int64  `json:"publish_time"`
 	Features    string `json:"features"`
 }
+
+type AppPatchPkg struct {
+	Id                  int64  `json:"id" field:"id"`
+	AppVersionChannelId int64  `json:"app_version_channel_id" field:"app_version_channel_id"`
+	Remark              string `json:"remark" field:"remark"`
+	Name                string `json:"name" field:"name"`
+	ChannelId           string `json:"channel_id" field:"channel_id"`
+	Version             string `json:"version" field:"version"`
+	FileUrl             string `json:"file_url" field:"file_url"`
+	FileMd5             string `json:"file_md5" field:"file_md5"`
+	Size                string `json:"size" field:"size"`
+	Status              int64  `json:"status" field:"status"`
+	CreateTime          int64  `json:"create_time" field:"create_time"`
+}
+
+type AppPatchTask struct {
+	Id            int64  `json:"id" field:"id"`
+	PatchPkgId    int64  `json:"patch_pkg_id" field:"patch_pkg_id"`
+	ChannelId     string `json:"channel_id" field:"channel_id"`
+	Version       string `json:"version" field:"version"`
+	DevId         string `json:"dev_id" field:"dev_id"`
+	DevModel      string `json:"dev_model" field:"dev_model"`
+	CountryRegion string `json:"country_region" field:"country_region"`
+	Full          int64  `json:"full" field:"full"`
+	Remark        string `json:"remark" field:"remark"`
+	Status        int64  `json:"status" field:"status"`
+	CreateTime    int64  `json:"create_time" field:"create_time"`
+}
