@@ -3,7 +3,6 @@ package handler
 import (
 	"errors"
 	"fmt"
-	"go.manyji.com/lib/config"
 	"go.manyji.com/lib/formatStruct"
 	"go.manyji.com/lib/log"
 	"go.manyji.com/lib/util/convert"
@@ -23,7 +22,7 @@ type NewsHandlerOld struct {
 }
 
 var (
-	newsDomain = *config.String("news.domain", "http://192.168.1.30:10920", "新闻详情页")
+// newsDomain = *config.String("news.domain", "http://192.168.1.30:10920", "新闻详情页")
 )
 
 // 获取精选资讯
@@ -102,6 +101,7 @@ func (h *NewsHandlerOld) GetNews(ctx *server.Context) (interface{}, error) {
 	if ctx.Args.Has("source_id") && ctx.Args.Get("source_id") != "" {
 		conds = append(conds, fmt.Sprintf("n.source_id = %s", ctx.Args.Get("source_id")))
 	}
+	newsDomain := getNewsDomain()
 	count := 0
 	db.DB().QueryRow(fmt.Sprintf("SELECT COUNT(*) as count FROM `news` as n INNER JOIN `news_source` as s ON n.source_id = s.id AND s.status = 1 WHERE %v", strings.Join(conds, " AND "))).Scan(&count)
 	var (
@@ -145,6 +145,7 @@ func (h *NewsHandlerOld) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 		return nil, errors.New(errorMsg.ParamError)
 	}
 	info := &model.NewsData{}
+	newsDomain := getNewsDomain()
 	querySql := "SELECT " + formatStruct.ParseStructFields(&model.NewsData{}).ColsToString() + " FROM `news` as n WHERE n.id = ?"
 	row := db.DB().QueryRow(querySql, ctx.Args.Get("id"))
 	err := row.Scan(formatStruct.ParseStructFields(info).GetPtrs()...)
@@ -232,6 +233,7 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 			return err.Error(), nil
 		}
 	}
+	newsDomain := getNewsDomain()
 	// 传入参数
 	filedKeys, filedValue := parseUrlData([]string{"module", "channel", "region", "lang"},
 		[]string{"mtd.module_id", "cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
@@ -413,4 +415,11 @@ func (h *NewsHandler) GetNewsCate(ctx *server.Context) (interface{}, error) {
 	return map[string]interface{}{
 		"list": list,
 	}, nil
+}
+
+func getNewsDomain() string {
+	newsDomain := ""
+	querySQL := "SELECT html_url FROM module_config WHERE en_alias='news';"
+	db.DB().QueryRow(querySQL).Scan(&newsDomain)
+	return newsDomain
 }
