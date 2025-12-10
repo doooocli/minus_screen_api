@@ -19,6 +19,7 @@ var (
 	DeviceAction      = "DeviceReport"      //设备
 	PerformanceAction = "PerformanceReport" //运行表现，系统性能
 	AppBehaviorAction = "AppBehaviorReport" //应用或小程序的安装卸载统计
+	H5Action          = "H5ModuleReport"    // H5页面行为统计
 )
 
 type ReportApiBaseData struct {
@@ -58,6 +59,9 @@ func DoReportApiData(t *ReportApiBaseData) {
 		break
 	case AppBehaviorAction: //应用或小程序的安装卸载统计
 		AppBehaviorReport(t)
+		break
+	case H5Action: //应用或小程序的安装卸载统计
+		H5ModuleReport(t)
 		break
 	}
 }

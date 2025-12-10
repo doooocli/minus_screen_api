@@ -31,7 +31,7 @@ func DeviceReport(t *ReportApiBaseData) {
 	data.Set("android_sys_version", item.AndroidSysVersion)
 	data.Set("sdk_version", item.SDKVersion)
 	data.Set("dev_screen_size", item.DevScreenSize)
-	//data.Set("user_region", item.UserRegion)
+	data.Set("country_code", item.CountryCode)
 	data.Set("user_country", item.UserCountry)
 	data.Set("user_province", item.UserProvince)
 	data.Set("user_city", item.UserCity)
