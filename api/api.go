@@ -60,6 +60,7 @@ func initVersion() {
 				{Obj: &ModAppVersionApi{}, Name: "app"},
 				{Obj: &ModStationsApi{}, Name: "stations"},
 				{Obj: &ModFormSubmitApi{}, Name: "form"},
+				{Obj: &ModBooks{}, Name: "book"},
 			},
 		},
 	)
