@@ -2350,6 +2350,9 @@ curl --location 'http://192.168.1.228:10860/V1/app/CheckAppVersion' \
 |------------|------|--------|----|---------------------------------|
 | channel    | body | string | 是  | 渠道号                             |
 | version    | body | string | 是  | APP当前版本号                        |
+| device_id    | body | string | 是  | 设备ID                            |
+| device_model    | body | string | 是  | 设备型号                            |
+| country_region    | body | string | 是  | 国家区域代码                          |
 | local_time | body | string | 是  | 客户端本地时间，格式：HH:MM:SS 例如：19:00:00 |
 
 ##### 10.2.2 响应参数
@@ -2371,6 +2374,9 @@ curl --location 'http://192.168.1.228:10860/V1/app/CheckAppPatch' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'channel=0BHLRNZ0' \
 --data-urlencode 'version=1232' \
+--data-urlencode 'device_id=1232' \
+--data-urlencode 'device_model=1232' \
+--data-urlencode 'country_region=1232' \
 --data-urlencode 'local_time=12:00:00'
 ```
 
