@@ -95,8 +95,16 @@ func (h *AppVersionHandler) CheckAppPatch(ctx *server.Context) (interface{}, err
 	if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterCountryRegion, channel, version, countryRegion) {
 		return nil, errors.New("暂无补丁 -9")
 	}
-
-	return pkg, nil
+	ret := &model.AppPatchPkgRet{
+		Name:       pkg.Name,
+		ChannelId:  pkg.ChannelId,
+		Version:    pkg.Version,
+		FileUrl:    CDNURL + pkg.FileUrl,
+		FileMd5:    pkg.FileMd5,
+		Size:       pkg.Size,
+		CreateTime: pkg.CreateTime,
+	}
+	return ret, nil
 }
 
 func (h *AppVersionHandler) CheckAppVersion(ctx *server.Context) (interface{}, error) {

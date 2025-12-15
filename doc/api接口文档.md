@@ -2356,8 +2356,9 @@ curl --location 'http://192.168.1.228:10860/V1/app/CheckAppVersion' \
 
 | 名称       | 说明         |
 |----------|------------|
-| version  | 最新版本号      |
+| name  | 股票fix      |
 | channel_id  | 渠道号        |
+| version  | 版本号        |
 | file_url | 文件url      |
 | file_md5 | 文件md5      |
 | size     | 文件大小，单位：字节 |
@@ -2377,16 +2378,12 @@ curl --location 'http://192.168.1.228:10860/V1/app/CheckAppPatch' \
 {
   "Code": 0,
   "Data": {
-    "id": 2,
-    "app_version_channel_id": 6,
-    "remark": "股票框架兼容性优化",
     "name": "股票fix",
     "channel_id": "QW4D35BG",
     "version": "123213",
     "file_url": "app_patch_pkgs/1764144154679743900.jar",
     "file_md5": "d41d8cd98f00b204e9800998ecf8427e",
     "size": "0",
-    "status": 1,
     "create_time": 1764144171
   }
 }

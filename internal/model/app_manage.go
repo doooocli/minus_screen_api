@@ -42,6 +42,16 @@ type AppPatchPkg struct {
 	CreateTime          int64  `json:"create_time" field:"create_time"`
 }
 
+type AppPatchPkgRet struct {
+	Name       string `json:"name"`
+	ChannelId  string `json:"channel_id"`
+	Version    string `json:"version"`
+	FileUrl    string `json:"file_url"`
+	FileMd5    string `json:"file_md5"`
+	Size       string `json:"size"`
+	CreateTime int64  `json:"create_time"`
+}
+
 type AppPatchTask struct {
 	Id            int64  `json:"id" field:"id"`
 	PatchPkgId    int64  `json:"patch_pkg_id" field:"patch_pkg_id"`
