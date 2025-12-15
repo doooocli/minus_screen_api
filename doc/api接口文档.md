@@ -18,6 +18,13 @@ ____
 | 2025-09-26 | [模块详细信息](#72-获取模块信息)     | /ModuleConfigInfo                | -    | 新增   | 新增获取模块信息接口               |
 | 2025-09-26 | [发现模块V1列表](#74-获取发现模块列表) | /V1/discover/DiscoverList        | 发现   | 修改   | V1发现模块列表新增网页链接字段html_url |
 | 2025-10-09 | [版本检查接口](#101-APP检查版本更新) | /V1/app/CheckAppVersion          | -    | 新增   | 客户端APP版本检查更新             |
+| 2025-12-12 | [补丁检查接口](#102-APP检查补丁更新) | /V1/app/CheckAppPatch          | -    | 新增   | 客户端APP补丁检查更新             |
+| 2025-12-12 | [表单提交接口](#111-官网表单提交)    | /V1/form/EmailSubmit          | -    | 新增   | 官网表单提交邮件地址               |
+| 2025-12-12 | [书籍相关接口](#121-获所有分类)     | /V1/book/Category          | -    | 新增   | 获取书籍所有分类                 |
+| 2025-12-12 | [书籍相关接口](#122-获取分类下的书籍)  | /V1/book/CategoryBooks          | -    | 新增   | 获取分类下的书籍                 |
+| 2025-12-12 | [书籍相关接口](#123-获取随机书籍列表)  | /V1/book/ShuffledList          | -    | 新增   | 获取随机书籍列表                 |
+| 2025-12-12 | [书籍相关接口](#124-获取书籍详情)    | /V1/book/BookDetail          | -    | 新增   | 获取书籍详情                 |
+| 2025-12-12 | [书籍相关接口](#125-搜索书籍)      | /V1/book/SearchBooks          | -    | 新增   | 搜索书籍                     |
 
 - 服务器信息
 
@@ -2333,5 +2340,305 @@ curl --location 'http://192.168.1.228:10860/V1/app/CheckAppVersion' \
 ```
 注：状态码Code为0时，需要版本更新
 
+#### 10.2 APP检查补丁更新
+
+- POST {host}/V1/app/CheckAppVersion
+
+##### 10.2.1 请求参数
+
+| 名称         | 位置   | 类型     | 必选 | 说明                              |
+|------------|------|--------|----|---------------------------------|
+| channel    | body | string | 是  | 渠道号                             |
+| version    | body | string | 是  | APP当前版本号                        |
+| local_time | body | string | 是  | 客户端本地时间，格式：HH:MM:SS 例如：19:00:00 |
+
+##### 10.2.2 响应参数
+
+| 名称       | 说明         |
+|----------|------------|
+| version  | 最新版本号      |
+| channel_id  | 渠道号        |
+| file_url | 文件url      |
+| file_md5 | 文件md5      |
+| size     | 文件大小，单位：字节 |
+| create_time       | 添加时间       |
+
+##### 10.2.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/app/CheckAppPatch' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'channel=0BHLRNZ0' \
+--data-urlencode 'version=1232' \
+--data-urlencode 'local_time=12:00:00'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "id": 2,
+    "app_version_channel_id": 6,
+    "remark": "股票框架兼容性优化",
+    "name": "股票fix",
+    "channel_id": "QW4D35BG",
+    "version": "123213",
+    "file_url": "app_patch_pkgs/1764144154679743900.jar",
+    "file_md5": "d41d8cd98f00b204e9800998ecf8427e",
+    "size": "0",
+    "status": 1,
+    "create_time": 1764144171
+  }
+}
+```
+
+#### 11.1 官网表单提交
+
+- POST {host}/V1/app/EmailSubmit
+
+##### 11.1.1 请求参数
+
+| 名称         | 位置   | 类型     | 必选 | 说明             |
+|------------|------|--------|----|----------------|
+| email    | body | string | 是  | test@email.com |
 
 
+##### 11.1.2 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/app/EmailSubmit' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'email=test@email.com' 
+```
+
+
+#### 12.1 获所有分类
+
+- POST {host}/V1/app/Category
+
+##### 10.2.1 请求参数
+
+| 名称         | 位置   | 类型     | 必选 | 说明                              |
+|------------|------|--------|----|---------------------------------|
+
+
+##### 10.2.2 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/app/Category' \
+--header 'Content-Type: application/x-www-form-urlencoded' 
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    "Drama",
+    "Fiction",
+    "Horror",
+    "Philosophy",
+    "Spirituality",
+    "Autobiography",
+    "Memoir",
+    "Nonfiction",
+    "Travel",
+    "Mystery",
+    "Shorts",
+    "Comedy",
+    "Adventure",
+    "Poetry",
+    "Fantasy",
+    "Satire",
+    "Science Fiction",
+    "Children’s",
+    "Biography"
+  ]
+}
+```
+
+
+#### 12.2 获取分类下的书籍
+
+- POST {host}/V1/app/CategoryBooks
+
+##### 12.2.1 请求参数
+
+| 名称         | 位置   | 类型     | 必选 | 说明                              |
+|------------|------|--------|----|---------------------------------|
+| category    | body | string | 是  | 分类                              |
+
+
+##### 12.2.2 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/app/CategoryBooks' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'category=Drama' 
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "id": 1275,
+      "book_key": "eugene-oneill_the-hairy-ape",
+      "title": "The Hairy Ape: A Comedy of Ancient and Modern Life in Eight Scenes",
+      "creator": "Eugene O’Neill",
+      "publisher": "Standard Ebooks",
+      "release_date": "2020-06-12T00:43:35Z",
+      "language": "en-US",
+      "description": "<p>..</p>",
+      "cover": "images/cover.svg",
+      "subject": "[\"Drama\"]",
+      "word_count": 16739,
+      "reading_ease": 87.62,
+      "chapter_count": 10
+    }
+  ]
+}
+```
+
+#### 12.3 获取随机书籍列表
+
+- POST {host}/V1/app/ShuffledList
+
+##### 12.3.1 请求参数
+
+| 名称         | 位置   | 类型     | 必选 | 说明                              |
+|------------|------|--------|----|---------------------------------|
+
+
+##### 12.3.2 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/app/ShuffledList' \
+--header 'Content-Type: application/x-www-form-urlencoded' 
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "id": 1275,
+      "book_key": "eugene-oneill_the-hairy-ape",
+      "title": "The Hairy Ape: A Comedy of Ancient and Modern Life in Eight Scenes",
+      "creator": "Eugene O’Neill",
+      "publisher": "Standard Ebooks",
+      "release_date": "2020-06-12T00:43:35Z",
+      "language": "en-US",
+      "description": "<p>..</p>",
+      "cover": "images/cover.svg",
+      "subject": "[\"Drama\"]",
+      "word_count": 16739,
+      "reading_ease": 87.62,
+      "chapter_count": 10
+    }
+  ]
+}
+```
+
+#### 12.4 获取书籍详情
+
+- POST {host}/V1/app/BookDetail
+
+##### 12.4.1 请求参数
+
+| 名称         | 位置   | 类型     | 必选 | 说明   |
+|------------|------|--------|----|------|
+| id    | body | string | 是  | 书籍id |
+
+
+##### 12.4.2 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/app/BookDetail' \
+--header 'Content-Type: application/x-www-form-urlencoded' 
+--data-urlencode 'id=938' 
+```
+
+```json
+{
+    "Code": 0,
+    "Data": {
+        "book": {
+            "id": 938,
+            "book_key": "voltairine-de-cleyre_poetry",
+            "title": "Poetry",
+            "creator": "Voltairine de Cleyre",
+            "publisher": "Standard Ebooks",
+            "release_date": "2022-04-12T02:48:07Z",
+            "language": "en-US",
+            "description": "<p>...</p>",
+            "cover": "images/cover.svg",
+            "subject": "[\"Poetry\"]",
+            "word_count": 16846,
+            "reading_ease": 85.42,
+            "chapter_count": 2
+        },
+        "chapters": [
+            {
+                "id": 32389,
+                "book_key": "voltairine-de-cleyre_poetry",
+                "book_id": 938,
+                "title": "Poetry",
+                "read_url": "text/poetry.xhtml",
+                "reading_order": 1
+            },
+            {
+                "id": 32393,
+                "book_key": "voltairine-de-cleyre_poetry",
+                "book_id": 938,
+                "title": "Endnotes",
+                "read_url": "text/endnotes.xhtml",
+                "reading_order": 2
+            }
+        ]
+    }
+}
+```
+
+
+#### 12.5 搜索书籍
+
+- POST {host}/V1/app/SearchBooks
+
+##### 12.5.1 请求参数
+
+| 名称         | 位置   | 类型     | 必选 | 说明                              |
+|------------|------|--------|----|---------------------------------|
+| q    | body | string | 是  | 关键词                              |
+| limit    | body | string | 否  | 返回条数限制 |
+
+##### 12.5.2 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/app/SearchBooks' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'q=hilosophy' \
+--data-urlencode 'limit=1'
+```
+
+```json
+{
+    "Code": 0,
+    "Data": [
+        {
+            "id": 1317,
+            "book_key": "jonathan-dymond_an-inquiry-into-the-accordancy-of-war-with-the-principles-of-christianity",
+            "title": "An Inquiry Into the Accordancy of War with the Principles of Christianity: And an Examination of the Philosophical Reasoning by Which It Is Defended, with Observations on Some of the Causes of War and on Some of Its Effects",
+            "creator": "Jonathan Dymond",
+            "publisher": "Standard Ebooks",
+            "release_date": "2022-09-09T16:55:52Z",
+            "language": "en-US",
+            "description": "<p>....</p>",
+            "cover": "images/cover.svg",
+            "subject": "[\"Philosophy\", \"Spirituality\"]",
+            "word_count": 45326,
+            "reading_ease": 53.85,
+            "chapter_count": 6
+        }
+    ]
+}
+```
