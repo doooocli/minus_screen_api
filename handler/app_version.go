@@ -21,7 +21,7 @@ func (h *AppVersionHandler) CheckAppPatch(ctx *server.Context) (interface{}, err
 	req := []common.CheckArgMap{
 		{Key: "device_id", Msg: "缺少设备ID参数"},
 		{Key: "device_model", Msg: "缺少设备型号参数"},
-		{Key: "country_region", Msg: "缺少国家区域参数"},
+		{Key: "country_code", Msg: "缺少国家区域参数"},
 		{Key: "channel", Msg: "缺少渠道参数"},
 		{Key: "version", Msg: "缺少版本参数"},
 	}
@@ -31,7 +31,7 @@ func (h *AppVersionHandler) CheckAppPatch(ctx *server.Context) (interface{}, err
 	}
 	deviceId := ctx.Args.Get("device_id")
 	deviceModel := ctx.Args.Get("device_model")
-	countryRegion := ctx.Args.Get("country_region")
+	countryCode := ctx.Args.Get("country_code")
 	channel := ctx.Args.Get("channel")
 	version := ctx.Args.Get("version")
 
@@ -89,7 +89,7 @@ func (h *AppVersionHandler) CheckAppPatch(ctx *server.Context) (interface{}, err
 		}
 
 		// 判断国家地区
-		if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterCountryRegion, channel, version, countryRegion) {
+		if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterCountryCode, channel, version, countryCode) {
 			return nil, errors.New("暂无补丁 -9")
 		}
 	}

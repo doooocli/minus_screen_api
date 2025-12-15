@@ -55,15 +55,15 @@ type AppPatchPkgRet struct {
 }
 
 type AppPatchTask struct {
-	Id            int64  `json:"id" field:"id"`
-	PatchPkgId    int64  `json:"patch_pkg_id" field:"patch_pkg_id"`
-	ChannelId     string `json:"channel_id" field:"channel_id"`
-	Version       string `json:"version" field:"version"`
-	DevId         string `json:"dev_id" field:"dev_id"`
-	DevModel      string `json:"dev_model" field:"dev_model"`
-	CountryRegion string `json:"country_region" field:"country_region"`
-	Full          int64  `json:"full" field:"full"`
-	Remark        string `json:"remark" field:"remark"`
-	Status        int64  `json:"status" field:"status"`
-	CreateTime    int64  `json:"create_time" field:"create_time"`
+	Id          int64  `json:"id" field:"id"`
+	PatchPkgId  int64  `json:"patch_pkg_id" field:"patch_pkg_id"`
+	ChannelId   string `json:"channel_id" field:"channel_id"`
+	Version     string `json:"version" field:"version"`
+	DevId       string `json:"dev_id" field:"dev_id"`
+	DevModel    string `json:"dev_model" field:"dev_model"`
+	CountryCode string `json:"country_code" field:"country_code"`
+	Full        int64  `json:"full" field:"full"`
+	Remark      string `json:"remark" field:"remark"`
+	Status      int64  `json:"status" field:"status"`
+	CreateTime  int64  `json:"create_time" field:"create_time"`
 }

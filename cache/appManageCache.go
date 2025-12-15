@@ -20,7 +20,7 @@ type PatchTaskFilter string
 
 var PatchTaskFilterDevId PatchTaskFilter = "devId"
 var PatchTaskFilterDevModel PatchTaskFilter = "devModel"
-var PatchTaskFilterCountryRegion PatchTaskFilter = "countryRegion"
+var PatchTaskFilterCountryCode PatchTaskFilter = "countryCode"
 
 func AppPatchTaskFilterInfoCache(filed PatchTaskFilter, channelId, version, value string) bool {
 	k := fmt.Sprintf("%s/%s/%s/%s", AppPatchTaskCachePrefix, filed, channelId, version)

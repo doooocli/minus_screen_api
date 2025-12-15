@@ -24,7 +24,7 @@ CREATE TABLE `app_patch_task` (
     `version` varchar(255) NOT NULL DEFAULT '' COMMENT 'app版本号',
     `dev_id` text NOT NULL COMMENT '设备ID列表，逗号分隔',
     `dev_model` text NOT NULL COMMENT '设备型号列表，逗号分隔',
-    `country_region` text NOT NULL COMMENT '国家地区列表，逗号分隔',
+    `country_code` text NOT NULL COMMENT '国家地区列表，逗号分隔',
     `ch` text NOT NULL COMMENT '渠道列表，逗号分隔',
     `full` tinyint(4) NOT NULL DEFAULT '0' COMMENT '是否全量更新',
     `remark` text NOT NULL COMMENT '备注',
