@@ -2342,7 +2342,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/CheckAppVersion' \
 
 #### 10.2 APP检查补丁更新
 
-- POST {host}/V1/app/CheckAppVersion
+- POST {host}/V1/app/CheckAppPatch
 
 ##### 10.2.1 请求参数
 
