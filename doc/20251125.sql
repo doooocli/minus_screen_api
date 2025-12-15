@@ -2,6 +2,7 @@ DROP TABLE IF EXISTS `app_patch_pkg`;
 CREATE TABLE `app_patch_pkg` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `name` varchar(64) NOT NULL DEFAULT '' COMMENT '补丁名称',
+    `patch_code` varchar(64) NOT NULL DEFAULT '' COMMENT '补丁code',
     `remark` varchar(255) NOT NULL DEFAULT '' COMMENT '备注信息',
     `app_version_channel_id` int(11) NOT NULL DEFAULT 0 COMMENT '渠道APP版本ID',
     `channel_id` varchar(64) NOT NULL COMMENT '渠道编号',
@@ -11,7 +12,8 @@ CREATE TABLE `app_patch_pkg` (
     `size` bigint(20) NOT NULL,
     `status` tinyint(4) NOT NULL DEFAULT '1',
     `create_time` int(11) NOT NULL DEFAULT '0',
-    PRIMARY KEY (`id`)
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `un_patch_code` (`patch_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='app热更新表';
 
 DROP TABLE IF EXISTS `app_patch_task`;

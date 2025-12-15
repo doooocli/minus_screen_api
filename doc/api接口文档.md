@@ -2360,6 +2360,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/CheckAppVersion' \
 | 名称       | 说明         |
 |----------|------------|
 | name  | 股票fix      |
+| patch_code  | 补丁code     |
 | channel_id  | 渠道号        |
 | version  | 版本号        |
 | file_url | 文件url      |
@@ -2385,6 +2386,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/CheckAppPatch' \
   "Code": 0,
   "Data": {
     "name": "股票fix",
+    "patch_code": "123456",
     "channel_id": "QW4D35BG",
     "version": "123213",
     "file_url": "app_patch_pkgs/1764144154679743900.jar",

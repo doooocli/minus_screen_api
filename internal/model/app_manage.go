@@ -33,6 +33,7 @@ type AppPatchPkg struct {
 	AppVersionChannelId int64  `json:"app_version_channel_id" field:"app_version_channel_id"`
 	Remark              string `json:"remark" field:"remark"`
 	Name                string `json:"name" field:"name"`
+	PatchCode           string `json:"patch_code" field:"patch_code"`
 	ChannelId           string `json:"channel_id" field:"channel_id"`
 	Version             string `json:"version" field:"version"`
 	FileUrl             string `json:"file_url" field:"file_url"`
@@ -44,6 +45,7 @@ type AppPatchPkg struct {
 
 type AppPatchPkgRet struct {
 	Name       string `json:"name"`
+	PatchCode  string `json:"patch_code"`
 	ChannelId  string `json:"channel_id"`
 	Version    string `json:"version"`
 	FileUrl    string `json:"file_url"`

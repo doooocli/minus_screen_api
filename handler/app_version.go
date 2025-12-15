@@ -76,27 +76,27 @@ func (h *AppVersionHandler) CheckAppPatch(ctx *server.Context) (interface{}, err
 		return nil, errors.New("暂无补丁 -6")
 	}
 
-	// 全量任务
-	if task.Full == 1 {
-		return pkg, nil
+	// 非全量任务
+	if task.Full != 1 {
+		// 判断设备ID
+		if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterDevId, channel, version, deviceId) {
+			return nil, errors.New("暂无补丁 -7")
+		}
+
+		// 判断设备型号
+		if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterDevModel, channel, version, deviceModel) {
+			return nil, errors.New("暂无补丁 -8")
+		}
+
+		// 判断国家地区
+		if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterCountryRegion, channel, version, countryRegion) {
+			return nil, errors.New("暂无补丁 -9")
+		}
 	}
 
-	// 判断设备ID
-	if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterDevId, channel, version, deviceId) {
-		return nil, errors.New("暂无补丁 -7")
-	}
-
-	// 判断设备型号
-	if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterDevModel, channel, version, deviceModel) {
-		return nil, errors.New("暂无补丁 -8")
-	}
-
-	// 判断国家地区
-	if !cache.AppPatchTaskFilterInfoCache(cache.PatchTaskFilterCountryRegion, channel, version, countryRegion) {
-		return nil, errors.New("暂无补丁 -9")
-	}
 	ret := &model.AppPatchPkgRet{
 		Name:       pkg.Name,
+		PatchCode:  pkg.PatchCode,
 		ChannelId:  pkg.ChannelId,
 		Version:    pkg.Version,
 		FileUrl:    CDNURL + pkg.FileUrl,
