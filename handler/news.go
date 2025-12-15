@@ -153,6 +153,8 @@ func (h *NewsHandlerOld) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 		log.Err(fmt.Sprintf("GetNewsInfo %v  %v %+v", querySql, ctx.Args.Get("id"), err))
 		return nil, errors.New(errorMsg.DataError)
 	}
+	//获取资讯模板列表
+	MTList := cache.GetNewsMTListCache(ctx.Args.Get("id"))
 	//访问量加1
 	err = cache.SaveNewsViewCache(info.Id)
 	if err != nil {
@@ -161,7 +163,8 @@ func (h *NewsHandlerOld) GetNewsInfo(ctx *server.Context) (interface{}, error) {
 	info.Views, _ = cache.GetNewsViewsCache(info.Id)
 	info.Link = fmt.Sprintf("%s%s%d", newsDomain, "/detail?id=", info.Id)
 	return map[string]interface{}{
-		"info": info,
+		"info":    info,
+		"mt_list": MTList,
 	}, nil
 }
 
@@ -239,7 +242,7 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 		[]string{"mtd.module_id", "cl.channel_id", "cla.country_code", "cla.lang_code"}, ctx.Args)
 
 	// 查看缓存
-	key := fmt.Sprintf("%v-%v-%v-%v", filedValue[0], filedValue[1], filedValue[2], filedValue[3])
+	key := fmt.Sprintf("%v_%v_%v_%v", filedValue[0], filedValue[1], filedValue[2], filedValue[3])
 	list := cache.GetChoiceNewsCache(key)
 
 	// 默认参数
@@ -322,6 +325,14 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 		item := list[i]
 		item.Views, _ = cache.GetNewsViewsCache(item.Id)
 		ret = append(ret, item)
+		// 资讯模板列表缓存
+		newKey := strconv.FormatInt(item.Id, 10)
+		MTList := cache.GetNewsMTListCache(newKey)
+		if MTList != nil && common.Contains(MTList, key) {
+			continue
+		}
+		MTList = append(MTList, key)
+		cache.SetNewsMTListCache(newKey, MTList)
 	}
 	return map[string]interface{}{
 		"list": ret,

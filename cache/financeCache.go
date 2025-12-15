@@ -16,7 +16,7 @@ const (
 	PeriodStockInfoCachePrefix = "periodStockInfoCachePrefix" //某时段股票缓存
 	LiveStockInfoCachePrefix   = "liveStockInfoCachePrefix"   //股票分时数据
 	StockListExpired           = 86400                        //1天
-	RealtimeStockExpired       = 300                          //5分钟
+	RealtimeStockExpired       = 900                          //15分钟
 	StockTemplateCachePrefix   = "StockTemplateCache"         //推荐股票列表缓存
 
 	// 股票搜索
@@ -91,7 +91,11 @@ func GetPeriodStockInfoCache(stock, period string) (*model.PeriodStockInfoResp, 
 func SetRealtimeStockInfoCache(stock string, info *model.PeriodStockInfoResp) error {
 	data, _ := json.Marshal(info)
 	key := db.SysRedis().K(LiveStockInfoCachePrefix, yfinance.RangeOneDay)
-	return db.SysRedis().Hash(key).HSet(stock, string(data)).Error()
+	err := db.SysRedis().Hash(key).HSet(stock, string(data)).Error()
+	if err != nil {
+		return err
+	}
+	return db.SysRedis().Key(key).Expire(RealtimeStockExpired).Error()
 }
 
 func BatchSetRealtimeStockInfoCache(data ...*model.PeriodStockInfoResp) error {
