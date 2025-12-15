@@ -2,7 +2,6 @@ package cache
 
 import (
 	"fmt"
-	"go.manyji.com/lib/config"
 	"go.manyji.com/lib/formatStruct"
 	"go.manyji.com/lib/log"
 	"go.manyji.com/lib/redis"
@@ -17,11 +16,12 @@ var (
 	NewsViewCacheDataPrefix       = "newsViewCacheData"
 	NewsChoiceDataCacheDataPrefix = "newsChoiceDataCacheData"
 	LangCacheDataPrefix           = "langCacheData"
-	newsDomain                    = *config.String("news.domain", "http://192.168.1.30:10920", "新闻详情页")
-	defaultLang                   = 3
-	defaultLangName               = "en"
-	NewsChoiceTemplatePrefix      = "newsChoiceTemplateCacheData" // 精选资讯模板缓存
-	NewsCateTemplatePrefix        = "newsCateTemplateCacheData"   // 资讯分类模板缓存
+	// newsDomain                    = *config.String("news.domain", "http://192.168.1.30:10920", "新闻详情页")
+	defaultLang              = 3
+	defaultLangName          = "en"
+	NewsChoiceTemplatePrefix = "newsChoiceTemplateCacheData" // 精选资讯模板缓存
+	NewsCateTemplatePrefix   = "newsCateTemplateCacheData"   // 资讯分类模板缓存
+	NewsMTListPrefix         = "newsMTListCacheData"         // 资讯归属模板列表缓存
 )
 
 // 获取缓存数据
@@ -36,6 +36,7 @@ func GetChoiceNewsCacheOld(module int, lang int) ([]*model.NewsData, error) {
 		}
 	)
 	list := []*model.NewsData{}
+	newsDomain := getNewsDomain()
 	k := NewsChoiceDataCacheDataPrefix
 	key := fmt.Sprintf("%d-%d", module, lang)
 	isset, _ := db.SysRedis().Hash(k).HExists(key).Bool()
@@ -201,4 +202,38 @@ func SetNewsCateCache(key string, list []*model.NewsSourceTData) {
 	if err != nil {
 		log.Err(fmt.Sprintf("SetNewsCateCache 缓存数据失败 %v", err))
 	}
+}
+
+// 获取资讯模板列表缓存
+func GetNewsMTListCache(key string) []string {
+	var list []string
+	k := NewsMTListPrefix
+	isset, _ := db.SysRedis().Hash(k).HExists(key).Bool()
+	if isset {
+		cacheData, _ := db.SysRedis().Hash(k).HGet(key).String()
+		err := libcom.JsonDecode(cacheData, &list)
+		if err != nil {
+			log.Err(fmt.Sprintf("%v ", err))
+		}
+
+	}
+	return list
+}
+
+// 写入资讯模板列表缓存
+func SetNewsMTListCache(key string, list []string) {
+	k := NewsMTListPrefix
+	_Json, err := libcom.JsonEncode(list)
+	err = db.SysRedis().Hash(k).HSet(key, _Json).Error()
+	_ = db.SysRedis().Key(k).Expire(1800).Error()
+	if err != nil {
+		log.Err(fmt.Sprintf("SetNewsMTListCache 缓存数据失败 %v", err))
+	}
+}
+
+func getNewsDomain() string {
+	newsDomain := ""
+	querySQL := "SELECT html_url FROM module_config WHERE en_alias='news';"
+	db.DB().QueryRow(querySQL).Scan(&newsDomain)
+	return newsDomain
 }

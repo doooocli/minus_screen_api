@@ -59,7 +59,6 @@ func doRequest(symbol string, startDate, endDate int64, interval, proxyUrl strin
 		client    *http.Client
 		transport *http.Transport
 	)
-
 	if len(proxyUrl) > 0 && proxyUrl != "" {
 		// 代理服务器的地址
 		proxyURL, err := url.Parse(proxyUrl)
