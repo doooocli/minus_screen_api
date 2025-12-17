@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"bytes"
 	"go.manyji.com/lib/encoding/json"
 	"minus_screen_report/internal/db"
 	"minus_screen_report/internal/model"
@@ -12,6 +13,11 @@ import (
 
 // 机型与设备分布统计
 func DeviceReport(t *ReportApiBaseData) {
+	var (
+		updateOption string
+		buffer       bytes.Buffer
+	)
+
 	//fmt.Println("Hello!")
 	item := model.DeviceInfo{}
 	data := url.Values{}
@@ -54,14 +60,48 @@ func DeviceReport(t *ReportApiBaseData) {
 	data.Set("last_start_time", strconv.FormatInt(t.Time, 10))
 
 	//港澳台地区特殊处理
-	if item.UserProvince == "台湾省" || item.UserProvince == "香港特别行政区" || item.UserProvince == "澳门特别行政区" {
-		data.Set("country_region", item.UserProvince)
-	} else {
+	switch item.CountryCode {
+	case "TW":
+		data.Set("country_region", "台湾省")
+	case "HK":
+		data.Set("country_region", "香港特别行政区")
+	case "MO":
+		data.Set("country_region", "澳门特别行政区")
+	default:
 		data.Set("country_region", item.UserCountry)
 	}
+	// 更新项
+	if item.CountryCode != "" {
+		buffer.WriteString("country_code = VALUES(country_code),")
+	}
+	if item.UserCountry != "" {
+		buffer.WriteString("user_country = VALUES(user_country),")
+	}
+	if item.UserProvince != "" {
+		buffer.WriteString("user_province = VALUES(user_province),")
+	}
+	if item.UserCity != "" {
+		buffer.WriteString("user_city = VALUES(user_city),")
+	}
+	if item.UserArea != "" {
+		buffer.WriteString("user_area = VALUES(user_area),")
+	}
+	if data.Get("country_region") != "" {
+		buffer.WriteString("country_region = VALUES(country_region),")
+	}
+	buffer.WriteString("sys_version = VALUES(sys_version),")
+	buffer.WriteString("sys_lang = VALUES(sys_lang),")
+	buffer.WriteString("android_sys_version = VALUES(android_sys_version),")
+	buffer.WriteString("app_version_code = VALUES(app_version_code),")
+	buffer.WriteString("app_version_name = VALUES(app_version_name),")
+	buffer.WriteString("package_name = VALUES(package_name),")
+	buffer.WriteString("ch = VALUES(ch)")
+	updateOption = buffer.String()
 
 	parseData := formatStruct.ParseStructFields(&model.DeviceInfo{}, "id")
 	sql, values := parseData.FormatAddSql("report_devices", data)
+	sql = sql + "  ON DUPLICATE KEY UPDATE " + updateOption
+
 	//println(sql)
 	if _, err := db.DB().Exec(sql, values...); err != nil {
 		log.Err(err)
