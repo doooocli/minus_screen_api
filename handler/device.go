@@ -58,6 +58,7 @@ func DeviceReport(t *ReportApiBaseData) {
 	data.Set("imei", item.Imei)
 	data.Set("imsi", item.Imsi)
 	data.Set("last_start_time", strconv.FormatInt(t.Time, 10))
+	data.Set("patch_code", item.PatchCode)
 
 	//港澳台地区特殊处理
 	switch item.CountryCode {
@@ -95,7 +96,8 @@ func DeviceReport(t *ReportApiBaseData) {
 	buffer.WriteString("app_version_code = VALUES(app_version_code),")
 	buffer.WriteString("app_version_name = VALUES(app_version_name),")
 	buffer.WriteString("package_name = VALUES(package_name),")
-	buffer.WriteString("ch = VALUES(ch)")
+	buffer.WriteString("ch = VALUES(ch),")
+	buffer.WriteString("patch_code = VALUES(patch_code)")
 	updateOption = buffer.String()
 
 	parseData := formatStruct.ParseStructFields(&model.DeviceInfo{}, "id")
