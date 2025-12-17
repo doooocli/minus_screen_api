@@ -140,6 +140,7 @@ msg: "APINotFound": "API方法有误",
 | user_region         | body | string | 否  | 用户地区json，例如：{"country":"中国","province":"广东省","city":"深圳市","area":"宝安区"} |
 | dev_cpu             | body | string | 否  | 设备CPU信息                                                                 |
 | dev_mem             | body | string | 否  | 设备内存信息                                                                  |
+| patch_code          | body | string | 否  | 补丁code                                                                  |
 
 
 - PerformanceReport事件参数（系统性能 & 稳定性统计）
