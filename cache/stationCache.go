@@ -28,7 +28,7 @@ func GetStationListCache(key string) []*model.StationTData {
 	return list
 }
 
-// 写入轮播图缓存
+// 写入电台列表缓存
 func SetStationListCache(key string, list []*model.StationTData) {
 	k := StationTemplateCachePrefix
 	_Json, err := libcom.JsonEncode(list)

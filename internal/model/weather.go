@@ -101,3 +101,145 @@ type HoursData struct {
 	Cloud     string `json:"cloud"`
 	Dew       string `json:"dew"`
 }
+
+// 热门城市信息
+type HotCityData struct {
+	Code        string         `json:"code"`
+	TopCityList []LocationData `json:"topCityList"`
+	Refer       Refer          `json:"refer"`
+}
+
+/******************* 空气质量 **********************/
+// 实时空气质量数据
+type AirQualityData struct {
+	Metadata   Metadata    `json:"metadata"`
+	Indexes    []Index     `json:"indexes"`
+	Pollutants []Pollutant `json:"pollutants"`
+	Stations   []Stations  `json:"stations"`
+}
+
+// 空气质量小时预报数据
+type AirQualityHourlyData struct {
+	Metadata Metadata     `json:"metadata"`
+	Hours    []HourlyData `json:"hours"`
+}
+
+// 空气质量每日预报数据
+type AirQualityDailyData struct {
+	Metadata Metadata `json:"metadata"`
+	Days     []Days   `json:"days"`
+}
+
+// 每小时数据
+type HourlyData struct {
+	ForecastTime string      `json:"forecastTime"`
+	Indexes      []Index     `json:"indexes"`
+	Pollutants   []Pollutant `json:"pollutants"` // 注意：此数组为空，但保留结构
+}
+
+// 每日数据
+type Days struct {
+	ForecastStartTime string      `json:"forecastStartTime"`
+	ForecastEndTime   string      `json:"forecastEndTime"`
+	Indexes           []Index     `json:"indexes"`
+	Pollutants        []Pollutant `json:"pollutants"`
+}
+
+// 元数据
+type Metadata struct {
+	Tag string `json:"tag"`
+}
+
+// 空气质量指数
+type Index struct {
+	Code             string           `json:"code"`
+	Name             string           `json:"name"`
+	AQI              int              `json:"aqi"`
+	AQIDisplay       string           `json:"aqiDisplay"`
+	Level            string           `json:"level"`
+	Category         string           `json:"category"`
+	Color            Color            `json:"color"`
+	PrimaryPollutant PrimaryPollutant `json:"primaryPollutant"`
+	Health           Health           `json:"health"`
+}
+
+// 颜色信息
+type Color struct {
+	Red   int `json:"red"`
+	Green int `json:"green"`
+	Blue  int `json:"blue"`
+	Alpha int `json:"alpha"`
+}
+
+// 主要污染物
+type PrimaryPollutant struct {
+	Code     string `json:"code"`
+	Name     string `json:"name"`
+	FullName string `json:"fullName"`
+}
+
+// 健康影响和建议
+type Health struct {
+	Effect string `json:"effect"`
+	Advice Advice `json:"advice"`
+}
+
+// 建议
+type Advice struct {
+	GeneralPopulation   string `json:"generalPopulation"`
+	SensitivePopulation string `json:"sensitivePopulation"`
+}
+
+// 污染物
+type Pollutant struct {
+	Code          string        `json:"code"`
+	Name          string        `json:"name"`
+	FullName      string        `json:"fullName"`
+	Concentration Concentration `json:"concentration"`
+	SubIndexes    []SubIndex    `json:"subIndexes"`
+}
+
+// 浓度
+type Concentration struct {
+	Value float64 `json:"value"`
+	Unit  string  `json:"unit"`
+}
+
+// 子指数
+type SubIndex struct {
+	Code       string `json:"code"`
+	AQI        int    `json:"aqi"`
+	AQIDisplay string `json:"aqiDisplay"`
+}
+
+// 监测站
+type Stations struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+/****************** 天气指数数据 *****************/
+// 天气指数数据
+type WeatherIndexData struct {
+	Code       string       `json:"code"`
+	UpdateTime string       `json:"updateTime"`
+	FxLink     string       `json:"fxLink"`
+	Daily      []DailyIndex `json:"daily"`
+	Refer      ReferInfo    `json:"refer"`
+}
+
+// 每日指数
+type DailyIndex struct {
+	Date      string `json:"date"`
+	DailyType string `json:"type"`
+	Name      string `json:"name"`
+	Level     string `json:"level"`
+	Category  string `json:"category"`
+	Text      string `json:"text"`
+}
+
+// 参考信息
+type ReferInfo struct {
+	Sources []string `json:"sources"`
+	License []string `json:"license"`
+}

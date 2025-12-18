@@ -8,6 +8,7 @@ import (
 	"go.manyji.com/lib/util/convert"
 	"io"
 	"minus_screen_api/cache"
+	"minus_screen_api/internal/common"
 	"minus_screen_api/internal/model"
 	"minus_screen_api/internal/server"
 	libcom "minus_screen_api/internal/server/com"
@@ -252,6 +253,228 @@ func (h *WeatherHandler) GetHoursWeather(ctx *server.Context) (map[string][]mode
 	return map[string][]model.HoursData{
 		"hours": WeatherData.Hours,
 	}, nil
+}
+
+// 获取热门城市信息
+func (h *WeatherHandler) GeHotCityInfo(ctx *server.Context) (interface{}, error) {
+	apiPath := "/geo/v2/city/top"
+	var (
+		lang   = "en"
+		_range = ""
+		number = "1"
+	)
+	resp := make(map[string]interface{})
+	if ctx.Args.Get("range") != "" {
+		_range = ctx.Args.Get("range")
+	}
+	if ctx.Args.Get("number") != "" {
+		number = ctx.Args.Get("number")
+	}
+	if ctx.Args.Get("lang") != "" {
+		_, lang = cache.GetLang(ctx.Args.Get("lang"))
+	}
+	params := map[string]string{
+		"range":  _range,
+		"number": number,
+		"lang":   lang,
+	}
+	key := fmt.Sprintf("%s_%s_%s", _range, lang, number)
+	CityData := cache.GetHotCityListCache(key)
+	if CityData != nil {
+		resp["topCityList"] = CityData.TopCityList
+		return resp, nil
+	}
+	apiUrl := createUrl(apiPath, params)
+	apiData, _ := geApiData(apiUrl)
+
+	err := libcom.JsonDecode(apiData, &CityData)
+	if err != nil {
+		log.Err("GetTopCityInfo json decode error.", err.Error())
+		return nil, errors.New(errorMsg.DataError)
+	}
+	if CityData.Code != "200" {
+		log.Err("GetTopCityInfo api data err data=", apiData)
+		return nil, errors.New(errorMsg.DataError)
+	}
+	cache.SetHotCityListCache(key, CityData)
+	resp["topCityList"] = CityData.TopCityList
+	return resp, nil
+}
+
+// GetAirQuality 获取实时空气质量
+func (h *WeatherHandler) GetAirQuality(ctx *server.Context) (interface{}, error) {
+	var data model.AirQualityData
+	lang := "en"
+	apiPath := "/airquality/v1/current"
+	resp := make(map[string]interface{})
+	req := []common.CheckArgMap{
+		{Key: "latitude", Msg: "缺少纬度参数"},
+		{Key: "longitude", Msg: "缺少经度参数"},
+	}
+	err := common.CheckArgRequired(ctx.Args, req...)
+	if err != nil {
+		return nil, err
+	}
+	if ctx.Args.Get("lang") != "" {
+		_, lang = cache.GetLang(ctx.Args.Get("lang"))
+	}
+	latitude := ctx.Args.Get("latitude")
+	longitude := ctx.Args.Get("longitude")
+	params := map[string]string{
+		"lang": lang,
+	}
+	// 缓存
+	//key := fmt.Sprintf("%s_%s_%s", latitude, longitude, lang)
+	//airQualityData := cache.GetAirQualityCache(key)
+	//if airQualityData != nil {
+	//	resp["air_quality"] = airQualityData
+	//	return resp, nil
+	//}
+	apiUrl := createUrl(fmt.Sprintf("%s/%s/%s", apiPath, latitude, longitude), params)
+	apiData, _ := geApiData(apiUrl)
+
+	err = libcom.JsonDecode(apiData, &data)
+	if err != nil {
+		log.Err("GetAirQualityData json decode error.", err.Error())
+		return nil, errors.New(errorMsg.DataError)
+	}
+	// 写入缓存
+	// cache.SetAirQualityCache(key, data)
+	resp["air_quality"] = data
+	return resp, nil
+}
+
+// GetAirQualityHourly 获取空气质量小时预报
+func (h *WeatherHandler) GetAirQualityHourly(ctx *server.Context) (interface{}, error) {
+	var data model.AirQualityHourlyData
+	lang := "en"
+	apiPath := "/airquality/v1/hourly"
+	resp := make(map[string]interface{})
+	req := []common.CheckArgMap{
+		{Key: "latitude", Msg: "缺少纬度参数"},
+		{Key: "longitude", Msg: "缺少经度参数"},
+	}
+	err := common.CheckArgRequired(ctx.Args, req...)
+	if err != nil {
+		return nil, err
+	}
+	if ctx.Args.Get("lang") != "" {
+		_, lang = cache.GetLang(ctx.Args.Get("lang"))
+	}
+	latitude := ctx.Args.Get("latitude")
+	longitude := ctx.Args.Get("longitude")
+	params := map[string]string{
+		"lang":      lang,
+		"localTime": "true",
+	}
+	// key := fmt.Sprintf("%s_%s_%s", latitude, longitude, lang)
+	// airQualityData := cache.GetAirQualityCache(key)
+	//if airQualityData != nil {
+	//	resp["airQualityData"] = airQualityData
+	//	return resp, nil
+	//}
+	apiUrl := createUrl(fmt.Sprintf("%s/%s/%s", apiPath, latitude, longitude), params)
+	apiData, _ := geApiData(apiUrl)
+
+	err = libcom.JsonDecode(apiData, &data)
+	if err != nil {
+		log.Err("GetAirQualityData json decode error.", err.Error())
+		return nil, errors.New(errorMsg.DataError)
+	}
+	// cache.SetAirQualityCache(key, airQualityData)
+	resp["air_quality_h"] = data
+	return resp, nil
+}
+
+// GetAirQualityDaily 空气质量每日预报
+func (h *WeatherHandler) GetAirQualityDaily(ctx *server.Context) (interface{}, error) {
+	var data model.AirQualityDailyData
+	lang := "en"
+	apiPath := "/airquality/v1/daily"
+	resp := make(map[string]interface{})
+	req := []common.CheckArgMap{
+		{Key: "latitude", Msg: "缺少纬度参数"},
+		{Key: "longitude", Msg: "缺少经度参数"},
+	}
+	err := common.CheckArgRequired(ctx.Args, req...)
+	if err != nil {
+		return nil, err
+	}
+	if ctx.Args.Get("lang") != "" {
+		_, lang = cache.GetLang(ctx.Args.Get("lang"))
+	}
+	latitude := ctx.Args.Get("latitude")
+	longitude := ctx.Args.Get("longitude")
+	params := map[string]string{
+		"lang":      lang,
+		"localTime": "true",
+	}
+	// key := fmt.Sprintf("%s_%s_%s", latitude, longitude, lang)
+	// data := cache.GetAirQualityCache(key)
+	//if data != nil {
+	//	resp["data"] = data
+	//	return resp, nil
+	//}
+	apiUrl := createUrl(fmt.Sprintf("%s/%s/%s", apiPath, latitude, longitude), params)
+	apiData, _ := geApiData(apiUrl)
+
+	err = libcom.JsonDecode(apiData, &data)
+	if err != nil {
+		log.Err("GetAirQualityData json decode error.", err.Error())
+		return nil, errors.New(errorMsg.DataError)
+	}
+	// cache.SetAirQualityCache(key, data)
+	resp["air_quality_d"] = data
+	return resp, nil
+}
+
+// GetWeatherIndexData 天气指数预报
+func (h *WeatherHandler) GetWeatherIndexData(ctx *server.Context) (interface{}, error) {
+	var data model.WeatherIndexData
+	lang := "en"
+	apiPath := "/v7/indices"
+	resp := make(map[string]interface{})
+	req := []common.CheckArgMap{
+		{Key: "days", Msg: "缺少预报天数参数"},
+		{Key: "location", Msg: "缺少位置参数"},
+		{Key: "type", Msg: "缺少生活指数类型参数"},
+	}
+	err := common.CheckArgRequired(ctx.Args, req...)
+	if err != nil {
+		return nil, err
+	}
+	if ctx.Args.Get("lang") != "" {
+		_, lang = cache.GetLang(ctx.Args.Get("lang"))
+	}
+	days := ctx.Args.Get("days")
+	// 默认1d
+	if days != "1d" && days != "2d" && days != "3d" {
+		days = "1d"
+	}
+	location := ctx.Args.Get("location")
+	lifeIndexType := ctx.Args.Get("type")
+	params := map[string]string{
+		"lang":     lang,
+		"location": location,
+		"type":     lifeIndexType,
+	}
+	// key := fmt.Sprintf("%s_%s_%s", latitude, longitude, lang)
+	// airQualityData := cache.GetAirQualityCache(key)
+	//if airQualityData != nil {
+	//	resp["airQualityData"] = airQualityData
+	//	return resp, nil
+	//}
+	apiUrl := createUrl(fmt.Sprintf("%s/%s", apiPath, days), params)
+	apiData, _ := geApiData(apiUrl)
+
+	err = libcom.JsonDecode(apiData, &data)
+	if err != nil {
+		log.Err("GetWeatherIndexData json decode error.", err.Error())
+		return nil, errors.New(errorMsg.DataError)
+	}
+	// cache.SetAirQualityCache(key, airQualityData)
+	resp["weather_index"] = data
+	return resp, nil
 }
 
 // 获取接口数据

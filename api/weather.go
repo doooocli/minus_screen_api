@@ -51,3 +51,48 @@ func (h *ModWeatherApi) API_GetHoursWeather(ctx *server.Context) string {
 	}
 	return ctx.MakeResult(result)
 }
+
+// 获取热门城市
+func (h *ModWeatherApi) API_GeHotCityInfo(ctx *server.Context) string {
+	result, err := h.handler.GeHotCityInfo(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+	return ctx.MakeResult(result)
+}
+
+// 获取实时空气质量
+func (h *ModWeatherApi) API_GetAirQualityData(ctx *server.Context) string {
+	result, err := h.handler.GetAirQuality(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+	return ctx.MakeResult(result)
+}
+
+// 获取空气质量小时预报
+func (h *ModWeatherApi) API_GetAirQualityHourlyData(ctx *server.Context) string {
+	result, err := h.handler.GetAirQualityHourly(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+	return ctx.MakeResult(result)
+}
+
+// 获取空气质量每日预报
+func (h *ModWeatherApi) API_GetAirQualityDailyData(ctx *server.Context) string {
+	result, err := h.handler.GetAirQualityDaily(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+	return ctx.MakeResult(result)
+}
+
+// 获取天气指数预报
+func (h *ModWeatherApi) API_GetWeatherIndexData(ctx *server.Context) string {
+	result, err := h.handler.GetWeatherIndexData(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+	return ctx.MakeResult(result)
+}

@@ -4,28 +4,41 @@ ____
 
 >### 修改日志
 
-| 日期         | 功能                        | 接口                               | 模块类型 | 修改类型 | 说明                       |
-|------------|---------------------------|----------------------------------|------|------|--------------------------|
-| 2025-09-11 | [模块配置列表V1](#73-获取模块配置)    | /V1/module/ModuleConfigList      | 模块列表 | 新增   | 新增V1获取模块列表               |
-| 2025-09-11 | [精选资讯列表V1](#35-获取精选资讯列表)  | /V1/news/GetChoiceNews           | 新闻资讯 | 新增   | 新增V1获取精选资讯列表             |
-| 2025-09-11 | [热门应用列表V1](#52-获取热门应用列表)  | /V1/apps/GetHotAppList           | 应用市场 | 新增   | 新增V1获取热门应用列表             |
-| 2025-09-11 | [轮播图列表V1](#9轮播图列表)        | /V1/viewpager/GetViewpagerList   | 轮播图  | 新增   | 新增V1获取轮播图列表              |
-| 2025-09-11 | [H5游戏列表V1](#62-获取推荐游戏)    | /V1/game/GetRecommendGames       | H5游戏 | 新增   | 新增V1获取H5游戏列表             |
-| 2025-09-15 | [发现模块V1列表](#74-获取发现模块列表)  | /V1/discover/DiscoverList        | 发现   | 新增   | 新增V1获取发现模块列表             |
-| 2025-09-15 | [资讯分类V1列表](#36-资讯分类)      | /V1/news/GetNewsCate             | 新闻资讯 | 新增   | 新增V1获取资讯分类列表             |
-| 2025-09-16 | [推荐股票V1列表](#25-获取推荐股票)    | /V1/stock/GetRecommendSymbol     | 股票   | 新增   | 新增V1获取推荐股票列表             |
-| 2025-09-16 | [推荐小程序V1列表](#82-获取小程序列表)  | /V1/mini_program/GetMiniPrograms | 小程序  | 新增   | 新增V1获取推荐小程序列表            |
-| 2025-09-26 | [模块详细信息](#72-获取模块信息)      | /ModuleConfigInfo                | -    | 新增   | 新增获取模块信息接口               |
-| 2025-09-26 | [发现模块V1列表](#74-获取发现模块列表)  | /V1/discover/DiscoverList        | 发现   | 修改   | V1发现模块列表新增网页链接字段html_url |
-| 2025-10-09 | [版本检查接口](#101-app检查版本更新)  | /V1/app/CheckAppVersion          | -    | 新增   | 客户端APP版本检查更新             |
-| 2025-12-12 | [补丁检查接口](#102-app检查补丁更新)  | /V1/app/CheckAppPatch          | -    | 新增   | 客户端APP补丁检查更新             |
-| 2025-12-12 | [表单提交接口](#111-官网表单提交)     | /V1/form/EmailSubmit          | -    | 新增   | 官网表单提交邮件地址               |
-| 2025-12-12 | [获所有分类](#121-获所有分类)       | /V1/book/Category          | -    | 新增   | 获取书籍所有分类                 |
-| 2025-12-12 | [获取分类下的书籍](#122-获取分类下的书籍) | /V1/book/CategoryBooks          | -    | 新增   | 获取分类下的书籍                 |
-| 2025-12-12 | [获取随机书籍列表](#123-获取随机书籍列表) | /V1/book/ShuffledList          | -    | 新增   | 获取随机书籍列表                 |
-| 2025-12-12 | [获取书籍详情](#124-获取书籍详情)     | /V1/book/BookDetail          | -    | 新增   | 获取书籍详情                 |
-| 2025-12-12 | [搜索书籍](#125-搜索书籍)         | /V1/book/SearchBooks          | -    | 新增   | 搜索书籍                     |
-| 2025-12-18 | [书籍排行榜](#126-书籍排行榜)        | /V1/book/Rankings          | -    | 新增   | 书籍排行榜                     |
+| 日期         | 功能                              | 接口                               | 模块类型 | 修改类型 | 说明                        |
+|------------|---------------------------------|----------------------------------|------|------|---------------------------|
+| 2025-09-11 | [模块配置列表V1](#73-获取模块配置)          | /V1/module/ModuleConfigList      | 模块列表 | 新增   | 新增V1获取模块列表                |
+| 2025-09-11 | [精选资讯列表V1](#35-获取精选资讯列表)        | /V1/news/GetChoiceNews           | 新闻资讯 | 新增   | 新增V1获取精选资讯列表              |
+| 2025-09-11 | [热门应用列表V1](#52-获取热门应用列表)        | /V1/apps/GetHotAppList           | 应用市场 | 新增   | 新增V1获取热门应用列表              |
+| 2025-09-11 | [轮播图列表V1](#91-获取轮播图列表)          | /V1/viewpager/GetViewpagerList   | 轮播图  | 新增   | 新增V1获取轮播图列表               |
+| 2025-09-11 | [H5游戏列表V1](#62-获取推荐游戏)          | /V1/game/GetRecommendGames       | H5游戏 | 新增   | 新增V1获取H5游戏列表              |
+| 2025-09-15 | [发现模块V1列表](#74-获取发现模块列表)        | /V1/discover/DiscoverList        | 发现   | 新增   | 新增V1获取发现模块列表              |
+| 2025-09-15 | [资讯分类V1列表](#36-资讯分类)            | /V1/news/GetNewsCate             | 新闻资讯 | 新增   | 新增V1获取资讯分类列表              |
+| 2025-09-16 | [推荐股票V1列表](#25-获取推荐股票)          | /V1/stock/GetRecommendSymbol     | 股票   | 新增   | 新增V1获取推荐股票列表              |
+| 2025-09-16 | [推荐小程序V1列表](#82-获取小程序列表)        | /V1/mini_program/GetMiniPrograms | 小程序  | 新增   | 新增V1获取推荐小程序列表             |
+| 2025-09-26 | [模块详细信息](#72-获取模块信息)            | /ModuleConfigInfo                | -    | 新增   | 新增获取模块信息接口                |
+| 2025-09-26 | [发现模块V1列表](#75-获取发现模块列表)        | /V1/discover/DiscoverList        | 发现   | 修改   | V1发现模块列表新增网页链接字段html_url  |
+| 2025-10-09 | [版本检查接口](#101-app检查版本更新)        | /V1/app/CheckAppVersion          | -    | 新增   | 客户端APP版本检查更新              |
+| 2025-11-11 | [标签内容列表](#76-获取标签内容列表)          | /V1/tag_content/TagContentList   | -    | 新增   | 获取标签内容列表                  |
+| 2025-11-13 | [当地国家地区电台列表](#111-获取当地国家地区电台列表) | /V1/stations/GetRegionStations   | -    | 新增   | 获取当地国家地区电台列表              |
+| 2025-11-13 | [搜索电台列表](#112-搜索电台列表)           | /V1/stations/SearchStations      | -    | 新增   | 搜索电台列表                    |
+| 2025-11-13 | [电台国家地区列表](#113-获取电台国家地区列表)     | /V1/stations/GetCountries        | -    | 新增   | 获取电台国家地区列表                |
+| 2025-11-20 | [搜索电台信息](#114-搜索电台信息)           | /V1/stations/GetStation          | -    | 新增   | 通过UUID获取电台数据              |
+| 2025-11-20 | [电台模块列表](#115-获取电台模块列表)         | /V1/stations/GetStationList      | 广播电台 | 新增   | 获取电台模块列表                  |
+| 2025-11-24 | [模块搜索配置](#77-获取模块搜索配置)          | /V1/module/GetModuleSearch       | -    | 新增   | 获取模块搜索配置                  |
+| 2025-12-09 | [资讯详情](#33-资讯详情)                | /GetNewsInfo                     | 新闻资讯 | 修改   | 新增字段mt_list，为前端回显相应模板语言列表 |
+| 2025-12-12 | [补丁检查接口](#102-app检查补丁更新)        | /V1/app/CheckAppPatch            | -    | 新增   | 客户端APP补丁检查更新              |
+| 2025-12-12 | [表单提交接口](#121-官网表单提交)           | /V1/form/EmailSubmit             | -    | 新增   | 官网表单提交邮件地址                |
+| 2025-12-12 | [获所有分类](#131-获所有分类)             | /V1/book/Category                | -    | 新增   | 获取书籍所有分类                  |
+| 2025-12-12 | [获取分类下的书籍](#132-获取分类下的书籍)       | /V1/book/CategoryBooks           | -    | 新增   | 获取分类下的书籍                  |
+| 2025-12-12 | [获取随机书籍列表](#133-获取随机书籍列表)       | /V1/book/ShuffledList            | -    | 新增   | 获取随机书籍列表                  |
+| 2025-12-12 | [获取书籍详情](#134-获取书籍详情)           | /V1/book/BookDetail              | -    | 新增   | 获取书籍详情                    |
+| 2025-12-12 | [搜索书籍](#135-搜索书籍)               | /V1/book/SearchBooks             | -    | 新增   | 搜索书籍                      |
+| 2025-12-18 | [书籍排行榜](#136-书籍排行榜)             | /V1/book/Rankings                | -    | 新增   | 书籍排行榜                     |
+| 2025-12-18 | [热门城市信息](#45-获取热门城市信息)          | /GeHotCityInfo                   | 天气   | 新增   | 获取热门城市信息                  |
+| 2025-12-18 | [实时空气质量](#46-获取实时空气质量)          | /GetAirQualityData               | 天气   | 新增   | 获取实时空气质量                  |
+| 2025-12-18 | [空气质量小时预报](#47-获取空气质量小时预报)      | /GetAirQualityHourlyData         | 天气   | 新增   | 获取空气质量小时预报                |
+| 2025-12-18 | [空气质量每日预报 ](#48-获取空气质量每日预报)     | /GetAirQualityDailyData          | 天气   | 新增   | 获取空气质量每日预报                |
+| 2025-12-18 | [天气指数预报](#49-获取天气指数预报)          | /GetWeatherIndexData             | 天气   | 新增   | 获取天气指数预报                  |
 
 - 服务器信息
 
@@ -79,11 +92,11 @@ msg: "APINotFound": "API方法有误",
 
 ```
 
-### 1.用户相关
+### 一、用户相关接口
 
 - 无
 
-### 2.股票资源相关
+### 二、股票资源相关接口
 
 #### 2.1 获取推荐股票
 
@@ -142,8 +155,6 @@ msg: "APINotFound": "API方法有误",
   }
 }
 ```
-
-2.股票资源相关
 
 #### 2.2 获取某股票当天实时数据
 
@@ -504,7 +515,7 @@ msg: "APINotFound": "API方法有误",
 }
 ```
 
-### 3.资讯相关
+### 三、新闻资讯接口
 
 #### 3.1 精选资讯
 
@@ -624,10 +635,16 @@ msg: "APINotFound": "API方法有误",
       "link": "https://www.gcores.com/radios/199615",
       "views": 0,
       "published": 1748509200
-    }
+    },
+    "mt_list": [
+      "1_0BHLRNZ0_CN_zh-hant",
+      "1_0BHLRNZ0_SG_zh-hant"
+    ]
   }
 }
 ```
+注意：
+缓存不存在，mt_list可能为null
 
 #### 3.4 资讯分类
 
@@ -746,7 +763,7 @@ msg: "APINotFound": "API方法有误",
 }
 ```
 
-### 4. 天气相关
+### 四、天气接口
 
 #### 4.1 城市位置信息
 
@@ -863,12 +880,12 @@ msg: "APINotFound": "API方法有误",
 
 ##### 4.3.1 请求参数
 
-| 名称     | 位置 | 类型   | 必选           | 说明                                                         |
-| -------- | ---- | ------ | -------------- | ------------------------------------------------------------ |
-| location | body | string | 是             | `location`**(必选)**需要查询地区的[LocationID](https://dev.qweather.com/docs/resource/glossary/#locationid)例如 `location=101010100` |
-| lang     | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言 |
-| unit     | body | string | 否（默认 m）   | 数据单位设置，可选值包括`unit=m`（公制单位，默认）和`unit=i`（英制单位）。更多选项和说明参考[度量衡单位](https://dev.qweather.com/docs/resource/unit)。 |
-| day      | body | int    | 否（默认3）    | 预报天数，支持最多30天预报，可选值：3,7,10,15,30             |
+| 名称       | 位置   | 类型     | 必选        | 说明                                                                                                                        |
+|----------|------|--------|-----------|---------------------------------------------------------------------------------------------------------------------------|
+| location | body | string | 是         | `location`**(必选)**需要查询地区的[LocationID](https://dev.qweather.com/docs/resource/glossary/#locationid)例如 `location=101010100` |
+| lang     | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言                          |
+| unit     | body | string | 否（默认 m）   | 数据单位设置，可选值包括`unit=m`（公制单位，默认）和`unit=i`（英制单位）。更多选项和说明参考[度量衡单位](https://dev.qweather.com/docs/resource/unit)。               |
+| day      | body | int    | 否（默认3）    | 预报天数，支持最多30天预报，可选值：3,7,10,15,30                                                                                           |
 
 ##### 4.3.2 返回示例
 
@@ -905,64 +922,6 @@ msg: "APINotFound": "API方法有误",
         "vis": "25",
         "cloud": "6",
         "uvIndex": "6"
-      },
-      {
-        "fxDate": "2025-05-24",
-        "sunrise": "04:53",
-        "sunset": "19:31",
-        "moonrise": "02:41",
-        "moonset": "16:26",
-        "moonPhase": "残月",
-        "moonPhaseIcon": "807",
-        "tempMax": "28",
-        "tempMin": "15",
-        "iconDay": "100",
-        "textDay": "晴",
-        "iconNight": "150",
-        "textNight": "晴",
-        "wind360Day": "225",
-        "windDirDay": "西南风",
-        "windScaleDay": "1-3",
-        "windSpeedDay": "3",
-        "wind360Night": "225",
-        "windDirNight": "西南风",
-        "windScaleNight": "1-3",
-        "windSpeedNight": "3",
-        "humidity": "24",
-        "precip": "0.0",
-        "pressure": "1005",
-        "vis": "25",
-        "cloud": "0",
-        "uvIndex": "10"
-      },
-      {
-        "fxDate": "2025-05-25",
-        "sunrise": "04:53",
-        "sunset": "19:32",
-        "moonrise": "03:08",
-        "moonset": "17:44",
-        "moonPhase": "残月",
-        "moonPhaseIcon": "807",
-        "tempMax": "28",
-        "tempMin": "17",
-        "iconDay": "100",
-        "textDay": "晴",
-        "iconNight": "150",
-        "textNight": "晴",
-        "wind360Day": "225",
-        "windDirDay": "西南风",
-        "windScaleDay": "1-3",
-        "windSpeedDay": "3",
-        "wind360Night": "45",
-        "windDirNight": "东北风",
-        "windScaleNight": "1-3",
-        "windSpeedNight": "3",
-        "humidity": "44",
-        "precip": "0.0",
-        "pressure": "1008",
-        "vis": "24",
-        "cloud": "1",
-        "uvIndex": "10"
       }
     ]
   }
@@ -1004,381 +963,310 @@ msg: "APINotFound": "API方法有误",
         "pressure": "994",
         "cloud": "60",
         "dew": "15"
-      },
-      {
-        "fxTime": "2025-06-17T13:00+08:00",
-        "temp": "32",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "158",
-        "windDir": "南风",
-        "windScale": "1-3",
-        "windSpeed": "11",
-        "humidity": "34",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "995",
-        "cloud": "76",
-        "dew": "15"
-      },
-      {
-        "fxTime": "2025-06-17T14:00+08:00",
-        "temp": "33",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "164",
-        "windDir": "南风",
-        "windScale": "1-3",
-        "windSpeed": "11",
-        "humidity": "32",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "995",
-        "cloud": "91",
-        "dew": "15"
-      },
-      {
-        "fxTime": "2025-06-17T15:00+08:00",
-        "temp": "33",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "169",
-        "windDir": "南风",
-        "windScale": "1-3",
-        "windSpeed": "11",
-        "humidity": "31",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "996",
-        "cloud": "94",
-        "dew": "14"
-      },
-      {
-        "fxTime": "2025-06-17T16:00+08:00",
-        "temp": "33",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "174",
-        "windDir": "南风",
-        "windScale": "1-3",
-        "windSpeed": "11",
-        "humidity": "28",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "997",
-        "cloud": "97",
-        "dew": "14"
-      },
-      {
-        "fxTime": "2025-06-17T17:00+08:00",
-        "temp": "33",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "177",
-        "windDir": "南风",
-        "windScale": "1-3",
-        "windSpeed": "13",
-        "humidity": "29",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "997",
-        "cloud": "100",
-        "dew": "13"
-      },
-      {
-        "fxTime": "2025-06-17T18:00+08:00",
-        "temp": "32",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "166",
-        "windDir": "南风",
-        "windScale": "1-3",
-        "windSpeed": "11",
-        "humidity": "28",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "998",
-        "cloud": "71",
-        "dew": "13"
-      },
-      {
-        "fxTime": "2025-06-17T19:00+08:00",
-        "temp": "31",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "143",
-        "windDir": "东南风",
-        "windScale": "1-3",
-        "windSpeed": "11",
-        "humidity": "30",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "997",
-        "cloud": "43",
-        "dew": "13"
-      },
-      {
-        "fxTime": "2025-06-17T20:00+08:00",
-        "temp": "31",
-        "icon": "150",
-        "text": "晴",
-        "wind360": "129",
-        "windDir": "东南风",
-        "windScale": "1-3",
-        "windSpeed": "9",
-        "humidity": "34",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "998",
-        "cloud": "14",
-        "dew": "13"
-      },
-      {
-        "fxTime": "2025-06-17T21:00+08:00",
-        "temp": "29",
-        "icon": "150",
-        "text": "晴",
-        "wind360": "133",
-        "windDir": "东南风",
-        "windScale": "1-3",
-        "windSpeed": "9",
-        "humidity": "42",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "998",
-        "cloud": "28",
-        "dew": "14"
-      },
-      {
-        "fxTime": "2025-06-17T22:00+08:00",
-        "temp": "27",
-        "icon": "150",
-        "text": "晴",
-        "wind360": "152",
-        "windDir": "东南风",
-        "windScale": "1-3",
-        "windSpeed": "9",
-        "humidity": "50",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "998",
-        "cloud": "42",
-        "dew": "15"
-      },
-      {
-        "fxTime": "2025-06-17T23:00+08:00",
-        "temp": "25",
-        "icon": "150",
-        "text": "晴",
-        "wind360": "167",
-        "windDir": "南风",
-        "windScale": "1-3",
-        "windSpeed": "7",
-        "humidity": "56",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "998",
-        "cloud": "56",
-        "dew": "15"
-      },
-      {
-        "fxTime": "2025-06-18T00:00+08:00",
-        "temp": "24",
-        "icon": "150",
-        "text": "晴",
-        "wind360": "127",
-        "windDir": "东南风",
-        "windScale": "1-3",
-        "windSpeed": "7",
-        "humidity": "63",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "998",
-        "cloud": "60",
-        "dew": "16"
-      },
-      {
-        "fxTime": "2025-06-18T01:00+08:00",
-        "temp": "23",
-        "icon": "150",
-        "text": "晴",
-        "wind360": "89",
-        "windDir": "东风",
-        "windScale": "1-3",
-        "windSpeed": "7",
-        "humidity": "70",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "997",
-        "cloud": "65",
-        "dew": "16"
-      },
-      {
-        "fxTime": "2025-06-18T02:00+08:00",
-        "temp": "21",
-        "icon": "150",
-        "text": "晴",
-        "wind360": "78",
-        "windDir": "东风",
-        "windScale": "1-3",
-        "windSpeed": "7",
-        "humidity": "73",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "997",
-        "cloud": "70",
-        "dew": "17"
-      },
-      {
-        "fxTime": "2025-06-18T03:00+08:00",
-        "temp": "22",
-        "icon": "150",
-        "text": "晴",
-        "wind360": "71",
-        "windDir": "东风",
-        "windScale": "1-3",
-        "windSpeed": "7",
-        "humidity": "76",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "997",
-        "cloud": "80",
-        "dew": "17"
-      },
-      {
-        "fxTime": "2025-06-18T04:00+08:00",
-        "temp": "22",
-        "icon": "150",
-        "text": "晴",
-        "wind360": "62",
-        "windDir": "东北风",
-        "windScale": "1-3",
-        "windSpeed": "7",
-        "humidity": "79",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "997",
-        "cloud": "90",
-        "dew": "17"
-      },
-      {
-        "fxTime": "2025-06-18T05:00+08:00",
-        "temp": "22",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "56",
-        "windDir": "东北风",
-        "windScale": "1-3",
-        "windSpeed": "7",
-        "humidity": "86",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "996",
-        "cloud": "100",
-        "dew": "17"
-      },
-      {
-        "fxTime": "2025-06-18T06:00+08:00",
-        "temp": "22",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "60",
-        "windDir": "东北风",
-        "windScale": "1-3",
-        "windSpeed": "9",
-        "humidity": "83",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "996",
-        "cloud": "100",
-        "dew": "17"
-      },
-      {
-        "fxTime": "2025-06-18T07:00+08:00",
-        "temp": "23",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "66",
-        "windDir": "东北风",
-        "windScale": "1-3",
-        "windSpeed": "9",
-        "humidity": "69",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "995",
-        "cloud": "100",
-        "dew": "17"
-      },
-      {
-        "fxTime": "2025-06-18T08:00+08:00",
-        "temp": "23",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "73",
-        "windDir": "东风",
-        "windScale": "1-3",
-        "windSpeed": "9",
-        "humidity": "60",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "994",
-        "cloud": "100",
-        "dew": "17"
-      },
-      {
-        "fxTime": "2025-06-18T09:00+08:00",
-        "temp": "25",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "85",
-        "windDir": "东风",
-        "windScale": "1-3",
-        "windSpeed": "9",
-        "humidity": "53",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "993",
-        "cloud": "100",
-        "dew": "17"
-      },
-      {
-        "fxTime": "2025-06-18T10:00+08:00",
-        "temp": "26",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "100",
-        "windDir": "东风",
-        "windScale": "1-3",
-        "windSpeed": "9",
-        "humidity": "47",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "993",
-        "cloud": "99",
-        "dew": "16"
-      },
-      {
-        "fxTime": "2025-06-18T11:00+08:00",
-        "temp": "28",
-        "icon": "100",
-        "text": "晴",
-        "wind360": "117",
-        "windDir": "东南风",
-        "windScale": "1-3",
-        "windSpeed": "9",
-        "humidity": "42",
-        "pop": "0",
-        "precip": "0.0",
-        "pressure": "995",
-        "cloud": "99",
-        "dew": "16"
       }
     ]
   }
 }
 ```
 
-### 5. 应用市场
+#### 4.5 获取热门城市信息
+
+- POST {host}/GeHotCityInfo
+
+##### 4.5.1 请求参数
+
+| 名称     | 位置   | 类型     | 必选        | 说明                                                                                                                                            |
+|--------|------|--------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| lang   | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言                                              |
+| range  | body | string | 否         | 搜索范围，可设定只在某个国家或地区范围内进行搜索，国家和地区名称需使用[ISO 3166 所定义的国家代码](https://dev.qweather.com/docs/resource/glossary/#iso-3166)。如果不设置此参数，搜索范围将在所有城市。例如 `cn` |
+| number | body | int    | 否（默认 1）   | 返回结果的数量，取值范围1-20，默认返回1个结果                                                                                                                     |
+
+##### 4.5.2 返回示例
+```json
+{
+    "Code": 0,
+    "Data": {
+        "topCityList": [
+            {
+                "name": "北京",
+                "id": "101010100",
+                "lat": "39.90499",
+                "lon": "116.40529",
+                "adm2": "北京",
+                "adm1": "北京市",
+                "country": "中国",
+                "tz": "Asia/Shanghai",
+                "utcOffset": "+08:00",
+                "isDst": "0",
+                "type": "city",
+                "rank": "10",
+                "fxLink": "https://www.qweather.com/weather/beijing-101010100.html"
+            }
+        ]
+    }
+}
+```
+
+#### 4.6 获取实时空气质量
+
+- POST {host}/GetAirQualityData
+
+##### 4.6.1 请求参数
+
+| 名称        | 位置   | 类型     | 必选        | 说明                                                                                               |
+|-----------|------|--------|-----------|--------------------------------------------------------------------------------------------------|
+| latitude  | body | string | 是         | 纬度参数，十进制，最多支持小数点后两位。例如 39.92                                                                     |
+| longitude | body | string | 是         | 经度参数。十进制，最多支持小数点后两位。例如 116.41                                                                    |
+| lang      | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言 |
+
+##### 4.6.2 返回示例
+```json
+{
+    "Code": 0,
+    "Data": {
+        "air_quality": {
+            "metadata": {
+                "tag": "abc93568f9d6538572ea790595d863d64468d26998a14de4e26d90e003ffa9a0"
+            },
+            "indexes": [
+                {
+                    "code": "cn-mee",
+                    "name": "AQI (CN)",
+                    "aqi": 211,
+                    "aqiDisplay": "211",
+                    "level": "5",
+                    "category": "重度污染",
+                    "color": {
+                        "red": 153,
+                        "green": 0,
+                        "blue": 76,
+                        "alpha": 1
+                    },
+                    "primaryPollutant": {
+                        "code": "pm2p5",
+                        "name": "PM 2.5",
+                        "fullName": "颗粒物（粒径小于等于2.5µm）"
+                    },
+                    "health": {
+                        "effect": "心脏病和肺病患者症状显著加剧，运动耐受力降低，健康人群普遍出现症状。",
+                        "advice": {
+                            "generalPopulation": "一般人群减少户外运动。",
+                            "sensitivePopulation": "儿童、老年人和心脏病、肺病患者应停留在室内，停止户外运动。"
+                        }
+                    }
+                }
+            ],
+            "pollutants": [
+                {
+                    "code": "pm2p5",
+                    "name": "PM 2.5",
+                    "fullName": "颗粒物（粒径小于等于2.5µm）",
+                    "concentration": {
+                        "value": 161,
+                        "unit": "μg/m³"
+                    },
+                    "subIndexes": [
+                        {
+                            "code": "cn-mee",
+                            "aqi": 211,
+                            "aqiDisplay": "211"
+                        }
+                    ]
+                }
+            ],
+            "stations": [
+                {
+                    "id": "P56601",
+                    "name": "丰台云岗"
+                }
+            ]
+        }
+    }
+}
+```
+
+#### 4.7 获取空气质量小时预报
+- POST {host}/GetAirQualityHourlyData
+
+##### 4.7.1 请求参数
+
+| 名称        | 位置   | 类型     | 必选        | 说明                                                                                               |
+|-----------|------|--------|-----------|--------------------------------------------------------------------------------------------------|
+| latitude  | body | string | 是         | 纬度参数，十进制，最多支持小数点后两位。例如 39.92                                                                     |
+| longitude | body | string | 是         | 经度参数。十进制，最多支持小数点后两位。例如 116.41                                                                    |
+| lang      | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言 |
+
+##### 4.7.2 返回示例
+```json
+{
+    "Code": 0,
+    "Data": {
+        "air_quality_h": {
+            "metadata": {
+                "tag": "22d466342366fed65f31fd1cc2c310bc226baf38682abf453d26f4321f5008ea"
+            },
+            "hours": [
+                {
+                    "forecastTime": "2025-12-18T17:00+08:00",
+                    "indexes": [
+                        {
+                            "code": "cn-mee",
+                            "name": "AQI (CN)",
+                            "aqi": 156,
+                            "aqiDisplay": "156",
+                            "level": "4",
+                            "category": "中度污染",
+                            "color": {
+                                "red": 255,
+                                "green": 0,
+                                "blue": 0,
+                                "alpha": 1
+                            },
+                            "primaryPollutant": {
+                                "code": "pm10",
+                                "name": "PM 10",
+                                "fullName": "颗粒物（粒径小于等于10µm）"
+                            },
+                            "health": {
+                                "effect": "进一步加剧易感人群症状，可能对健康人群心脏、呼吸系統有影响。",
+                                "advice": {
+                                    "generalPopulation": "一般人群适量减少户外运动。",
+                                    "sensitivePopulation": "儿童、老年人及心脏病、呼吸系统疾 病患者避免长时间、高强度的户外锻练。"
+                                }
+                            }
+                        }
+                    ],
+                    "pollutants": []
+                }
+            ]
+        }
+    }
+}
+```
+
+#### 4.8 获取空气质量每日预报
+
+- POST {host}/GetAirQualityDailyData
+
+##### 4.8.1 请求参数
+
+| 名称        | 位置   | 类型     | 必选        | 说明                                                                                               |
+|-----------|------|--------|-----------|--------------------------------------------------------------------------------------------------|
+| latitude  | body | string | 是         | 纬度参数，十进制，最多支持小数点后两位。例如 39.92                                                                     |
+| longitude | body | string | 是         | 经度参数。十进制，最多支持小数点后两位。例如 116.41                                                                    |
+| lang      | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言 |
+
+##### 4.8.2 返回示例
+```json
+{
+    "Code": 0,
+    "Data": {
+        "air_quality_d": {
+            "metadata": {
+                "tag": "1c8d893b1267291afaf587de9661f6a5dca206aa10df306ef448be66d534d902"
+            },
+            "days": [
+                {
+                    "forecastStartTime": "2025-12-18T00:00+08:00",
+                    "forecastEndTime": "2025-12-19T00:00+08:00",
+                    "indexes": [
+                        {
+                            "code": "cn-mee",
+                            "name": "AQI (CN)",
+                            "aqi": 175,
+                            "aqiDisplay": "175",
+                            "level": "4",
+                            "category": "中度污染",
+                            "color": {
+                                "red": 255,
+                                "green": 0,
+                                "blue": 0,
+                                "alpha": 1
+                            },
+                            "primaryPollutant": {
+                                "code": "pm10",
+                                "name": "PM 10",
+                                "fullName": "颗粒物（粒径小于等于10µm）"
+                            },
+                            "health": {
+                                "effect": "进一步加剧易感人群症状，可能对健康人群心脏、呼吸系統有影响。",
+                                "advice": {
+                                    "generalPopulation": "一般人群适量减少户外运动。",
+                                    "sensitivePopulation": "儿童、老年人及心脏病、呼吸系统疾 病患者避免长时间、高强度的户外锻练。"
+                                }
+                            }
+                        }
+                    ],
+                    "pollutants": []
+                }
+            ]
+        }
+    }
+}
+```
+
+#### 4.9 获取天气指数预报
+
+- POST {host}/GetWeatherIndexData
+
+##### 4.9.1 请求参数
+
+| 名称       | 位置   | 类型     | 必选        | 说明                                                                                                                                               |
+|----------|------|--------|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| location | body | string | 是         | `location`**(必选)**需要查询地区的[LocationID](https://dev.qweather.com/docs/resource/glossary/#locationid)例如 `101010100` 或者 `116.41,39.92`               |
+| days     | body | string | 是         | 预报天数，支持最多3天预报，可选值：`1d`,`2d`,`3d`                                                                                                                 |
+| type     | body | string | 是         | 生活指数的类型ID，包括洗车指数、穿衣指数、钓鱼指数等。可以一次性获取多个类型的生活指数，多个类型用英文,分割。例如type=3,5。具体生活指数的ID和等级参考[天气指数信息](https://dev.qweather.com/docs/resource/indices-info/)。 |
+| lang     | body | string | 否 （默认 zh） | 多语言设置，请阅读[多语言](https://dev.qweather.com/docs/resource/language/)文档，了解我们的多语言是如何工作、如何设置以及数据是否支持多语言                                                 |
+
+##### 4.9.2 返回示例
+```json
+{
+    "Code": 0,
+    "Data": {
+        "weather_index": {
+            "code": "200",
+            "updateTime": "2025-12-18T16:14+08:00",
+            "fxLink": "https://www.qweather.com/indices/dongcheng-101011600.html",
+            "daily": [
+                {
+                    "date": "2025-12-18",
+                    "type": "1",
+                    "name": "运动指数",
+                    "level": "3",
+                    "category": "较不宜",
+                    "text": "有扬沙或浮尘，建议适当停止户外运动，选择在室内进行运动，以避免吸入更多沙尘，有损健康。"
+                },
+                {
+                    "date": "2025-12-18",
+                    "type": "2",
+                    "name": "洗车指数",
+                    "level": "4",
+                    "category": "不宜",
+                    "text": "不宜洗车，未来24小时内有霾，如果在此期间洗车，会弄脏您的爱车。"
+                },
+                {
+                    "date": "2025-12-18",
+                    "type": "3",
+                    "name": "穿衣指数",
+                    "level": "2",
+                    "category": "冷",
+                    "text": "天气冷，建议着棉服、羽绒服、皮夹克加羊毛衫等冬季服装。年老体弱者宜着厚棉衣、冬大衣或厚羽绒服。"
+                }
+            ],
+            "refer": {
+                "sources": [
+                    "QWeather"
+                ],
+                "license": [
+                    "QWeather Developers License"
+                ]
+            }
+        }
+    }
+}
+```
+
+### 五、应用市场接口
 
 #### 5.1 获取热门应用列表
 
@@ -1566,7 +1454,7 @@ curl --location 'http://192.168.1.122:10860/V1/apps/GetHotAppList' \
 }
 ```
 
-### 6.H5游戏相关
+### 六、H5游戏相关接口
 
 #### 6.1 获取推荐游戏
 
@@ -1707,7 +1595,7 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 }
 ```
 
-### 7.模块配置
+### 七、模块配置接口
 
 #### 7.1 获取模块配置
 
@@ -2011,24 +1899,22 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 }
 ```
 
-
-
-#### 7.3 获取配置项
+#### 7.4 获取配置项
 
 - POST {host}/ModuleConfigOption
 
-##### 7.3.1 请求参数
+##### 7.4.1 请求参数
 
 | 名称 | 位置 | 类型 | 必选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 
-##### 7.3.2 返回参数
+##### 7.4.2 返回参数
 
 | 字段       | 类型   | 说明     |
 | ---------- | ------ | -------- |
 | search_url | string | 搜索地址 |
 
-##### 7.3.3 返回示例
+##### 7.4.3 返回示例
 
 ```json
 {
@@ -2039,11 +1925,11 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 }
 ```
 
-#### 7.4 获取发现模块列表
+#### 7.5 获取发现模块列表
 
 - POST {host}/V1/discover/DiscoverList
 
-##### 7.4.1 请求参数
+##### 7.5.1 请求参数
 
 | 名称      | 位置   | 类型     | 必选        | 说明    |
 |---------|------|--------|-----------|-------|
@@ -2053,7 +1939,7 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 | lang    | body | string | 否 （默认 zh） | 语言    |
 | num     | body | int    | 否 （默认2条）  | 数量    |
 
-##### 7.4.2 响应参数
+##### 7.5.2 响应参数
 
 | 名称        | 说明     |
 |-----------|--------|
@@ -2061,7 +1947,7 @@ curl --location 'http://192.168.1.89:10860/V1/game/GetRecommendGames' \
 | name      | 模块名称   |
 | weight    | 排名权重   |
 
-##### 7.4.3 返回示例
+##### 7.5.3 返回示例
 
 ```shell
 curl --location 'http://192.168.1.89:10860/V1/discover/DiscoverList' \
@@ -2092,7 +1978,81 @@ curl --location 'http://192.168.1.89:10860/V1/discover/DiscoverList' \
 }
 ```
 
-### 8.小程序列表
+#### 7.6 获取标签内容列表
+获取所有语言的标签内容翻译列表
+
+- POST {host}/V1/tag_content/TagContentList
+
+##### 7.6.1 请求参数
+
+无
+
+##### 7.6.2 响应参数
+
+| 名称                | 说明     |
+|-------------------|--------|
+| name              | 标签名称   |
+| lang              | 标签语言   |
+| content_translate | 标签内容翻译 |
+
+##### 7.6.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/tag_content/TagContentList' \
+--header 'Content-Type: application/x-www-form-urlencoded' 
+```
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "ar": [
+      {
+        "name": "overlay_permission_title",
+        "lang": "ar",
+        "content_translate": "إذن النافذة العائمة"
+      },{
+        "name": "overlay_permission_message",
+        "lang": "ar",
+        "content_translate": "يرجى السماح بعرضه فوق التطبيقات الأخرى، فهذه ميزة أساسية في هذا التطبيق."
+      }
+    ]
+  }
+}
+```
+
+#### 7.7 获取模块搜索配置
+
+- POST {host}/V1/module/GetModuleSearch
+
+##### 7.7.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选        | 说明    |
+|---------|------|--------|-----------|-------|
+| channel | body | string | 否         | 渠道号   |
+| region  | body | string | 否 （默认 CN） | 国家或地区 |
+| lang    | body | string | 否 （默认 zh） | 语言    |
+
+##### 7.7.2 返回参数
+
+| 字段            | 类型     | 说明                  |
+|---------------|--------|---------------------|
+| search_url    | string | 模块搜索URL             |
+| redirect_type | int    | 搜索跳转类型，1-浏览器，2-内嵌网页 |
+
+##### 7.7.3 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "search_url": "https://www.google.com",
+    "redirect_type": 2
+  }
+}
+```
+
+### 八、小程序接口
 
 #### 8.1 获取小程序列表
 
@@ -2199,7 +2159,7 @@ curl --location 'http://192.168.1.89:10860/V1/discover/DiscoverList' \
 }
 ```
 
-### 9.轮播图列表
+### 九、轮播图接口
 
 #### 9.1 获取轮播图列表
 
@@ -2291,7 +2251,7 @@ curl --location 'http://192.168.1.89:10860/V1/viewpager/GetViewpagerList' \
 }
 ```
 
-### 10. APP版本管理
+### 十、APP版本管理接口
 
 #### 10.1 APP检查版本更新
 
@@ -2398,18 +2358,410 @@ curl --location 'http://192.168.1.228:10860/V1/app/CheckAppPatch' \
 }
 ```
 
-#### 11.1 官网表单提交
+### 十一、广播电台接口
+
+#### 11.1 获取当地国家地区电台列表
+
+- POST {host}/V1/stations/GetRegionStations
+
+##### 11.1.1 请求参数
+
+| 名称     | 位置   | 类型     | 必选 | 说明           |
+|--------|------|--------|----|--------------|
+| region | body | string | 是  | 国家地区代码，例如：CN |
+| offset | body | int    | 否  | 分页起始位置       |
+| limit  | body | int    | 否  | 最多返回电台数量     |
+
+##### 11.1.2 响应参数
+
+| 名称           | 说明        |
+|--------------|-----------|
+| stationuuid  | 电台uuid    |
+| name         | 电台名称      |
+| url          | 电台url     |
+| url_resolved | 电台解析后的url |
+| favicon      | 电台封面图片url |
+| tags         | 电台标签      |
+| country      | 国家地区      |
+| countrycode  | 国家地区代码    |
+| state        | 省份或地区     |
+| language     | 语言        |
+| votes        | 票数        |
+| codec        | 流媒体编码     |
+| clickcount   | 点击数       |
+
+##### 11.1.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/stations/GetRegionStations' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'region=CN' \
+--data-urlencode 'offset=1' \
+--data-urlencode 'limit=2'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "stationuuid": "2bf82625-6e78-445d-afff-e51e53c369a9",
+      "name": "CCTV-13新闻伴音",
+      "url": "https://piccpndali.v.myalicdn.com/audio/cctv13_2.m3u8",
+      "url_resolved": "https://piccpndali.v.myalicdn.com/audio/cctv13_2.m3u8",
+      "favicon": "https://www.rthk.hk/img/apple-icon-114x114.png",
+      "tags": "information,news,public radio",
+      "country": "China",
+      "countrycode": "CN",
+      "state": "",
+      "language": "chinese",
+      "votes": 12580,
+      "codec": "UNKNOWN",
+      "clickcount": 450
+    },
+    {
+      "stationuuid": "dc722c5e-21a0-49be-8687-474638c95ca7",
+      "name": "凤凰卫视资讯台",
+      "url": "http://playtv-live.ifeng.com/live/06OLEEWQKN4_audio.m3u8",
+      "url_resolved": "http://playtv-live.ifeng.com/live/06OLEEWQKN4_audio.m3u8",
+      "favicon": "https://www.rthk.hk/img/apple-icon-114x114.png",
+      "tags": "information,news,public radio",
+      "country": "China",
+      "countrycode": "CN",
+      "state": "",
+      "language": "chinese",
+      "votes": 10083,
+      "codec": "UNKNOWN",
+      "clickcount": 677
+    }
+  ]
+}
+```
+
+#### 11.2 搜索电台列表
+
+- POST {host}/V1/stations/SearchStations
+
+##### 11.2.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选 | 说明                         |
+|---------|------|--------|----|----------------------------|
+| keyword | body | string | 是  | 搜索关键字（电台名称\|国家\|省份或地区\|语言） |
+| offset  | body | int    | 否  | 分页起始位置                     |
+| limit   | body | int    | 否  | 最多返回电台数量                   |
+
+##### 11.2.2 响应参数
+
+| 名称           | 说明        |
+|--------------|-----------|
+| stationuuid  | 电台uuid    |
+| name         | 电台名称      |
+| url          | 电台url     |
+| url_resolved | 电台解析后的url |
+| favicon      | 电台封面图片url |
+| tags         | 电台标签      |
+| country      | 国家地区      |
+| countrycode  | 国家地区代码    |
+| state        | 省份或地区     |
+| language     | 语言        |
+| votes        | 票数        |
+| codec        | 流媒体编码     |
+| clickcount   | 点击数       |
+
+##### 11.2.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/stations/SearchStations' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'keyword=香港' \
+--data-urlencode 'offset=1' \
+--data-urlencode 'limit=2'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "stationuuid": "2930da9c-7279-4c16-8574-080074ddf763",
+      "name": "香港普通话台",
+      "url": "https://rthkaudio6-lh.akamaihd.net/i/radiopth_1@355869/index_56_a-p.m3u8",
+      "url_resolved": "https://rthkradiopth-live.akamaized.net/hls/live/2040082/radiopth/master.m3u8",
+      "favicon": "https://www.rthk.hk/img/apple-icon-114x114.png",
+      "tags": "information,news,public radio",
+      "country": "Hong Kong",
+      "countrycode": "HK",
+      "state": "",
+      "language": "chinese",
+      "votes": 753,
+      "codec": "AAC",
+      "clickcount": 18
+    },
+    {
+      "stationuuid": "7c6d8cee-8c48-4895-b960-8103f6373508",
+      "name": "香港普通话台",
+      "url": "https://rthkradiopth-live.akamaized.net/hls/live/2040082/radiopth/master.m3u8",
+      "url_resolved": "https://rthkradiopth-live.akamaized.net/hls/live/2040082/radiopth/master.m3u8",
+      "favicon": "https://www.rthk.hk/img/apple-icon-114x114.png",
+      "tags": "information,news,public radio",
+      "country": "Hong Kong",
+      "countrycode": "HK",
+      "state": "",
+      "language": "chinese",
+      "votes": 743,
+      "codec": "AAC",
+      "clickcount": 7
+    }
+  ]
+}
+```
+
+#### 11.3 获取电台国家地区列表
+
+- POST {host}/V1/stations/GetCountries
+
+##### 11.3.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选 | 说明                         |
+|---------|------|--------|----|----------------------------|
+| offset  | body | int    | 否  | 分页起始位置                     |
+| limit   | body | int    | 否  | 最多返回电台数量                   |
+
+##### 11.3.2 响应参数
+
+| 名称            | 说明     |
+|---------------|--------|
+| country       | 国家地区   |
+| country_code  | 国家地区代码 |
+| station_count | 电台数量   |
+
+##### 11.3.3 返回示例
+
+```shell
+curl --location --request POST 'http://192.168.1.228:10860/V1/stations/GetCountries'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "country": "",
+      "country_code": "",
+      "station_count": 1306
+    },
+    {
+      "country": "Afghanistan",
+      "country_code": "AF",
+      "station_count": 129
+    },
+    {
+      "country": "Aland Islands",
+      "country_code": "AX",
+      "station_count": 2
+    },
+    {
+      "country": "Albania",
+      "country_code": "AL",
+      "station_count": 44
+    },
+    {
+      "country": "Algeria",
+      "country_code": "DZ",
+      "station_count": 25
+    }
+  ]
+}
+```
+
+#### 11.4 搜索电台信息
+
+- POST {host}/V1/stations/GetStation
+
+##### 11.4.1 请求参数
+
+| 名称           | 位置   | 类型     | 必选 | 说明     |
+|--------------|------|--------|----|--------|
+| station_uuid | body | string | 是  | 电台UUID |
+
+##### 11.4.2 响应参数
+
+| 名称           | 说明        |
+|--------------|-----------|
+| stationuuid  | 电台uuid    |
+| name         | 电台名称      |
+| url          | 电台url     |
+| url_resolved | 电台解析后的url |
+| favicon      | 电台封面图片url |
+| tags         | 电台标签      |
+| country      | 国家地区      |
+| countrycode  | 国家地区代码    |
+| state        | 省份或地区     |
+| language     | 语言        |
+| votes        | 票数        |
+| codec        | 流媒体编码     |
+| clickcount   | 点击数       |
+
+##### 11.4.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/stations/GetStation' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'station_uuid=9aebbdea-d291-11e9-a861-52543be04c81'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": {
+    "stationuuid": "9aebbdea-d291-11e9-a861-52543be04c81",
+    "name": "80后音悦台",
+    "url": "http://lhttp.qingting.fm/live/20207761/64k.mp3",
+    "url_resolved": "http://lhttp.qingting.fm/live/20207761/64k.mp3",
+    "favicon": "",
+    "tags": "music",
+    "country": "China",
+    "countrycode": "CN",
+    "state": "Honan",
+    "language": "chinese",
+    "votes": 3089,
+    "codec": "MP3",
+    "clickcount": 50
+  }
+}
+```
+
+#### 11.5 获取电台模块列表
+
+- POST {host}/V1/stations/GetStationList
+
+##### 11.5.1 请求参数
+
+| 名称      | 位置   | 类型     | 必选 | 说明       |
+|---------|------|--------|----|----------|
+| module  | body | int    | 是  | 模块id     |
+| channel | body | string | 是  | 渠道号      |
+| region  | body | string | 是  | 国家或地区    |
+| lang    | body | string | 是  | 语言       |
+| offset  | body | int    | 否  | 分页起始位置   |
+| limit   | body | int    | 否  | 最多返回电台数量 |
+
+##### 11.5.2 响应参数
+
+| 名称           | 说明        |
+|--------------|-----------|
+| stationuuid  | 电台uuid    |
+| name         | 电台名称      |
+| url          | 电台url     |
+| url_resolved | 电台解析后的url |
+| favicon      | 电台封面图片url |
+| tags         | 电台标签      |
+| country      | 国家地区      |
+| countrycode  | 国家地区代码    |
+| state        | 省份或地区     |
+| language     | 语言        |
+| votes        | 票数        |
+| codec        | 流媒体编码     |
+| clickcount   | 点击数       |
+| weight       | 权重        |
+
+##### 11.5.3 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/stations/GetStationList' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'module=18' \
+--data-urlencode 'channel=JKV5A1DP' \
+--data-urlencode 'region=CN' \
+--data-urlencode 'lang=zh'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "stationuuid": "d0e882c8-66fa-42e9-bed8-781220e79dbc",
+      "name": "Life Radio HD",
+      "url": "https://www.radioking.com/play/life-radio12",
+      "url_resolved": "https://listen.radioking.com/radio/707264/stream/772730",
+      "favicon": "http://life-radio.websiteradio.co/upload/design/677d3d8a5ab3a2.12713609.png",
+      "tags": "",
+      "country": "Colombia",
+      "countrycode": "CO",
+      "state": "",
+      "language": "",
+      "votes": 0,
+      "codec": "MP3",
+      "clickcount": 1,
+      "weight": 11
+    },
+    {
+      "stationuuid": "22afa127-172d-4bac-9235-8f6609baae39",
+      "name": "Rebel FM - Julia Creek - 99.5 FM (AAC)",
+      "url": "https://s8.yesstreaming.net:17099/RblCNQ",
+      "url_resolved": "https://s8.yesstreaming.net:17099/RblCNQ",
+      "favicon": "https://i.ibb.co/pvxcqNLp/Rebel-995-Rocks-Julia-Creek.webp",
+      "tags": "rock",
+      "country": "Australia",
+      "countrycode": "AU",
+      "state": "Queensland",
+      "language": "english",
+      "votes": 0,
+      "codec": "AAC",
+      "clickcount": 1,
+      "weight": 11
+    },
+    {
+      "stationuuid": "e6a94ac4-16b7-4783-9b51-f265a8106dc4",
+      "name": "Radio Eileen",
+      "url": "http://radioeileen.ddns.net:8000/live.ogg",
+      "url_resolved": "http://radioeileen.ddns.net:8000/live.ogg",
+      "favicon": "http://radioeileen.ddns.net/radioeileen/images/logo-small.gif",
+      "tags": "",
+      "country": "The Netherlands",
+      "countrycode": "NL",
+      "state": "",
+      "language": "",
+      "votes": 0,
+      "codec": "OGG",
+      "clickcount": 0,
+      "weight": 33
+    },
+    {
+      "stationuuid": "90804c40-705f-4556-84ce-637386f60aee",
+      "name": "CosmosFM 103.8",
+      "url": "https://n03.radiojar.com/duh3nm1v6hhvv?rj-ttl=5&rj-tok=AAABf4h9XYsAPKpcpmHw2884vA",
+      "url_resolved": "http://n0a.radiojar.com/duh3nm1v6hhvv?rj-ttl=5&rj-tok=AAABmpqf7K8AC3ABIqsNSeiGBw",
+      "favicon": "https://cosmosfm.gr/wp-content/uploads/2022/01/logo.png",
+      "tags": "",
+      "country": "Greece",
+      "countrycode": "GR",
+      "state": "",
+      "language": "",
+      "votes": 0,
+      "codec": "MP3",
+      "clickcount": 0,
+      "weight": 33
+    }
+  ]
+}
+```
+
+### 十二、官网表单接口
+
+#### 12.1 官网表单提交
 
 - POST {host}/V1/app/EmailSubmit
 
-##### 11.1.1 请求参数
+##### 12.1.1 请求参数
 
 | 名称         | 位置   | 类型     | 必选 | 说明             |
 |------------|------|--------|----|----------------|
 | email    | body | string | 是  | test@email.com |
 
 
-##### 11.1.2 返回示例
+##### 12.1.2 返回示例
 
 ```shell
 curl --location 'http://192.168.1.228:10860/V1/app/EmailSubmit' \
@@ -2417,18 +2769,19 @@ curl --location 'http://192.168.1.228:10860/V1/app/EmailSubmit' \
 --data-urlencode 'email=test@email.com' 
 ```
 
+### 十三、小说书籍接口
 
-#### 12.1 获所有分类
+#### 13.1 获所有分类
 
 - POST {host}/V1/book/Category
 
-##### 10.2.1 请求参数
+##### 13.2.1 请求参数
 
 | 名称         | 位置   | 类型     | 必选 | 说明                              |
 |------------|------|--------|----|---------------------------------|
 
 
-##### 10.2.2 返回示例
+##### 13.2.2 返回示例
 
 ```shell
 curl --location 'http://192.168.1.228:10860/V1/book/Category' \
@@ -2463,18 +2816,18 @@ curl --location 'http://192.168.1.228:10860/V1/book/Category' \
 ```
 
 
-#### 12.2 获取分类下的书籍
+#### 13.2 获取分类下的书籍
 
 - POST {host}/V1/book/CategoryBooks
 
-##### 12.2.1 请求参数
+##### 13.2.1 请求参数
 
 | 名称         | 位置   | 类型     | 必选 | 说明                              |
 |------------|------|--------|----|---------------------------------|
 | category    | body | string | 是  | 分类                              |
 
 
-##### 12.2.2 返回示例
+##### 13.2.2 返回示例
 
 ```shell
 curl --location 'http://192.168.1.228:10860/V1/book/CategoryBooks' \
@@ -2505,17 +2858,17 @@ curl --location 'http://192.168.1.228:10860/V1/book/CategoryBooks' \
 }
 ```
 
-#### 12.3 获取随机书籍列表
+#### 13.3 获取随机书籍列表
 
 - POST {host}/V1/book/ShuffledList
 
-##### 12.3.1 请求参数
+##### 13.3.1 请求参数
 
 | 名称         | 位置   | 类型     | 必选 | 说明                              |
 |------------|------|--------|----|---------------------------------|
 
 
-##### 12.3.2 返回示例
+##### 13.3.2 返回示例
 
 ```shell
 curl --location 'http://192.168.1.228:10860/V1/book/ShuffledList' \
@@ -2545,18 +2898,18 @@ curl --location 'http://192.168.1.228:10860/V1/book/ShuffledList' \
 }
 ```
 
-#### 12.4 获取书籍详情
+#### 13.4 获取书籍详情
 
 - POST {host}/V1/book/BookDetail
 
-##### 12.4.1 请求参数
+##### 13.4.1 请求参数
 
 | 名称         | 位置   | 类型     | 必选 | 说明   |
 |------------|------|--------|----|------|
 | id    | body | string | 是  | 书籍id |
 
 
-##### 12.4.2 返回示例
+##### 13.4.2 返回示例
 
 ```shell
 curl --location 'http://192.168.1.228:10860/V1/book/BookDetail' \
@@ -2606,18 +2959,18 @@ curl --location 'http://192.168.1.228:10860/V1/book/BookDetail' \
 ```
 
 
-#### 12.5 搜索书籍
+#### 13.5 搜索书籍
 
 - POST {host}/V1/book/SearchBooks
 
-##### 12.5.1 请求参数
+##### 13.5.1 请求参数
 
 | 名称         | 位置   | 类型     | 必选 | 说明                              |
 |------------|------|--------|----|---------------------------------|
 | q    | body | string | 是  | 关键词                              |
 | limit    | body | string | 否  | 返回条数限制 |
 
-##### 12.5.2 返回示例
+##### 13.5.2 返回示例
 
 ```shell
 curl --location 'http://192.168.1.228:10860/V1/book/SearchBooks' \
@@ -2649,17 +3002,17 @@ curl --location 'http://192.168.1.228:10860/V1/book/SearchBooks' \
 }
 ```
 
-#### 12.6 书籍排行榜
+#### 13.6 书籍排行榜
 
 - POST {host}/V1/book/Rankings
 
-##### 12.6.1 请求参数
+##### 13.6.1 请求参数
 
 | 名称         | 位置   | 类型     | 必选 | 说明                              |
 |------------|------|--------|----|---------------------------------|
 | limit    | body | string | 否  | 返回条数限制 |
 
-##### 12.6.2 返回示例
+##### 13.6.2 返回示例
 
 ```shell
 curl --location 'http://192.168.1.228:10860/V1/book/Rankings' \
