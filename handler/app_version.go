@@ -51,6 +51,9 @@ func (h *AppVersionHandler) CheckAppPatch(ctx *server.Context) (interface{}, err
 
 		dbPkg := &model.AppPatchPkg{}
 		lock := db.SysRedis().Lock("setPkgCache").Lock(10) // 上锁
+		if lock == nil {                                   // 获取锁失败
+			return nil, errors.New("暂无补丁 0")
+		}
 		err = db.DB().QueryRow("SELECT "+formatStruct.ParseStructFields(&model.AppPatchPkg{}).ColsToString()+
 			" FROM `app_patch_pkg` where id = ?", task.PatchPkgId).
 			Scan(formatStruct.ParseStructFields(dbPkg).GetPtrs()...)
