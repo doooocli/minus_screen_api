@@ -5,6 +5,7 @@ import (
 	"go.manyji.com/lib/formatStruct"
 	"go.manyji.com/lib/json"
 	"go.manyji.com/lib/log"
+	"math/rand"
 	"minus_screen_api/internal/db"
 	"minus_screen_api/internal/model"
 	"sync/atomic"
@@ -12,7 +13,7 @@ import (
 )
 
 // 缓存自动刷新间隔
-const refreshInterval = 5 * time.Minute
+const refreshInterval = 1 * time.Hour
 
 var bookCache atomic.Value
 
@@ -22,6 +23,11 @@ type BookCache struct {
 	CategoryBooks map[string][]*model.BookInfo       // 分类下的书籍
 	Chapters      map[int64][]*model.BookChapterInfo // 所有章节
 	Category      []string                           // 所有分类
+	Rankings      []*model.BookInfo                  // 排行榜
+}
+
+func (b *BookCache) setRankings() {
+	b.Rankings = RandomPick(b.AllBooks, 10)
 }
 
 func GetBookCache() *BookCache {
@@ -35,6 +41,7 @@ func init() {
 		CategoryBooks: make(map[string][]*model.BookInfo),
 		Chapters:      make(map[int64][]*model.BookChapterInfo),
 		Category:      []string{},
+		Rankings:      []*model.BookInfo{},
 	})
 	db.AfterDbOpen(func() {
 		go startBookCacheRefresher()
@@ -76,13 +83,15 @@ func loadBooks() {
 	}
 
 	// 更新缓存
-	bookCache.Store(&BookCache{
+	bc := &BookCache{
 		AllBooks:      all,                  // 所有书籍
 		BooksMap:      bookMap,              // 所有书籍map
 		CategoryBooks: categoryMap,          // 分类下的书籍
 		Chapters:      loadChapters(),       // 章节
 		Category:      loadUniqueSubjects(), // 分类
-	})
+	}
+	bc.setRankings() // 设置排行榜
+	bookCache.Store(bc)
 	log.Info("loadBooks cache success")
 }
 
@@ -142,4 +151,18 @@ func toStringSlice(subject string) []string {
 		log.Err(err.Error(), subject)
 	}
 	return arr
+}
+
+func RandomPick[T any](src []T, n int) []T {
+	if n >= len(src) {
+		return src
+	}
+	r := rand.New(rand.NewSource(time.Now().UnixNano()))
+	// 拷贝一份，避免修改原切片
+	dst := make([]T, len(src))
+	copy(dst, src)
+	r.Shuffle(len(dst), func(i, j int) {
+		dst[i], dst[j] = dst[j], dst[i]
+	})
+	return dst[:n]
 }

@@ -20,6 +20,12 @@ func (h *BooksHandler) Category(ctx *server.Context) (interface{}, error) {
 	return bc.Category, nil
 }
 
+// 小说排行榜
+func (h *BooksHandler) Rankings(ctx *server.Context) (interface{}, error) {
+	bc := cache.GetBookCache()
+	return bc.Rankings, nil
+}
+
 // 搜索
 func (h *BooksHandler) SearchBooks(ctx *server.Context) (interface{}, error) {
 	req := []common.CheckArgMap{

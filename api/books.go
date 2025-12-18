@@ -18,6 +18,15 @@ func (h *ModBooks) API_Category(ctx *server.Context) interface{} {
 	return ctx.MakeResult(result)
 }
 
+// 小说排行榜
+func (h *ModBooks) API_Rankings(ctx *server.Context) interface{} {
+	result, err := h.handler.Rankings(ctx)
+	if err != nil {
+		return ctx.MakeErrResult(err.Error())
+	}
+	return ctx.MakeResult(result)
+}
+
 func (h *ModBooks) API_SearchBooks(ctx *server.Context) interface{} {
 	result, err := h.handler.SearchBooks(ctx)
 	if err != nil {

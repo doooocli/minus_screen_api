@@ -25,6 +25,7 @@ ____
 | 2025-12-12 | [获取随机书籍列表](#123-获取随机书籍列表) | /V1/book/ShuffledList          | -    | 新增   | 获取随机书籍列表                 |
 | 2025-12-12 | [获取书籍详情](#124-获取书籍详情)     | /V1/book/BookDetail          | -    | 新增   | 获取书籍详情                 |
 | 2025-12-12 | [搜索书籍](#125-搜索书籍)         | /V1/book/SearchBooks          | -    | 新增   | 搜索书籍                     |
+| 2025-12-18 | [书籍排行榜](#126-书籍排行榜)        | /V1/book/Rankings          | -    | 新增   | 书籍排行榜                     |
 
 - 服务器信息
 
@@ -2622,6 +2623,47 @@ curl --location 'http://192.168.1.228:10860/V1/app/BookDetail' \
 curl --location 'http://192.168.1.228:10860/V1/app/SearchBooks' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'q=hilosophy' \
+--data-urlencode 'limit=1'
+```
+
+```json
+{
+    "Code": 0,
+    "Data": [
+        {
+            "id": 1317,
+            "book_key": "jonathan-dymond_an-inquiry-into-the-accordancy-of-war-with-the-principles-of-christianity",
+            "title": "An Inquiry Into the Accordancy of War with the Principles of Christianity: And an Examination of the Philosophical Reasoning by Which It Is Defended, with Observations on Some of the Causes of War and on Some of Its Effects",
+            "creator": "Jonathan Dymond",
+            "publisher": "Standard Ebooks",
+            "release_date": "2022-09-09T16:55:52Z",
+            "language": "en-US",
+            "description": "<p>....</p>",
+            "cover": "images/cover.svg",
+            "subject": "[\"Philosophy\", \"Spirituality\"]",
+            "word_count": 45326,
+            "reading_ease": 53.85,
+            "chapter_count": 6
+        }
+    ]
+}
+```
+
+#### 12.6 书籍排行榜
+
+- POST {host}/V1/app/Rankings
+
+##### 12.6.1 请求参数
+
+| 名称         | 位置   | 类型     | 必选 | 说明                              |
+|------------|------|--------|----|---------------------------------|
+| limit    | body | string | 否  | 返回条数限制 |
+
+##### 12.6.2 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/app/Rankings' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'limit=1'
 ```
 
