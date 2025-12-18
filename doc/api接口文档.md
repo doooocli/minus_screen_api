@@ -2420,7 +2420,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/EmailSubmit' \
 
 #### 12.1 获所有分类
 
-- POST {host}/V1/app/Category
+- POST {host}/V1/book/Category
 
 ##### 10.2.1 请求参数
 
@@ -2431,7 +2431,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/EmailSubmit' \
 ##### 10.2.2 返回示例
 
 ```shell
-curl --location 'http://192.168.1.228:10860/V1/app/Category' \
+curl --location 'http://192.168.1.228:10860/V1/book/Category' \
 --header 'Content-Type: application/x-www-form-urlencoded' 
 ```
 
@@ -2465,7 +2465,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/Category' \
 
 #### 12.2 获取分类下的书籍
 
-- POST {host}/V1/app/CategoryBooks
+- POST {host}/V1/book/CategoryBooks
 
 ##### 12.2.1 请求参数
 
@@ -2477,7 +2477,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/Category' \
 ##### 12.2.2 返回示例
 
 ```shell
-curl --location 'http://192.168.1.228:10860/V1/app/CategoryBooks' \
+curl --location 'http://192.168.1.228:10860/V1/book/CategoryBooks' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'category=Drama' 
 ```
@@ -2507,7 +2507,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/CategoryBooks' \
 
 #### 12.3 获取随机书籍列表
 
-- POST {host}/V1/app/ShuffledList
+- POST {host}/V1/book/ShuffledList
 
 ##### 12.3.1 请求参数
 
@@ -2518,7 +2518,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/CategoryBooks' \
 ##### 12.3.2 返回示例
 
 ```shell
-curl --location 'http://192.168.1.228:10860/V1/app/ShuffledList' \
+curl --location 'http://192.168.1.228:10860/V1/book/ShuffledList' \
 --header 'Content-Type: application/x-www-form-urlencoded' 
 ```
 
@@ -2547,7 +2547,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/ShuffledList' \
 
 #### 12.4 获取书籍详情
 
-- POST {host}/V1/app/BookDetail
+- POST {host}/V1/book/BookDetail
 
 ##### 12.4.1 请求参数
 
@@ -2559,7 +2559,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/ShuffledList' \
 ##### 12.4.2 返回示例
 
 ```shell
-curl --location 'http://192.168.1.228:10860/V1/app/BookDetail' \
+curl --location 'http://192.168.1.228:10860/V1/book/BookDetail' \
 --header 'Content-Type: application/x-www-form-urlencoded' 
 --data-urlencode 'id=938' 
 ```
@@ -2608,7 +2608,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/BookDetail' \
 
 #### 12.5 搜索书籍
 
-- POST {host}/V1/app/SearchBooks
+- POST {host}/V1/book/SearchBooks
 
 ##### 12.5.1 请求参数
 
@@ -2620,7 +2620,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/BookDetail' \
 ##### 12.5.2 返回示例
 
 ```shell
-curl --location 'http://192.168.1.228:10860/V1/app/SearchBooks' \
+curl --location 'http://192.168.1.228:10860/V1/book/SearchBooks' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'q=hilosophy' \
 --data-urlencode 'limit=1'
@@ -2651,7 +2651,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/SearchBooks' \
 
 #### 12.6 书籍排行榜
 
-- POST {host}/V1/app/Rankings
+- POST {host}/V1/book/Rankings
 
 ##### 12.6.1 请求参数
 
@@ -2662,7 +2662,7 @@ curl --location 'http://192.168.1.228:10860/V1/app/SearchBooks' \
 ##### 12.6.2 返回示例
 
 ```shell
-curl --location 'http://192.168.1.228:10860/V1/app/Rankings' \
+curl --location 'http://192.168.1.228:10860/V1/book/Rankings' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'limit=1'
 ```
