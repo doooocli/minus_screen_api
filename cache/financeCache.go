@@ -18,6 +18,7 @@ const (
 	StockListExpired           = 86400                        //1天
 	RealtimeStockExpired       = 900                          //15分钟
 	StockTemplateCachePrefix   = "StockTemplateCache"         //推荐股票列表缓存
+	StockStatusCachePrefix     = "stockStatusCache"
 
 	// 股票搜索
 	StockSearchCachePrefix = "stockSearch"
@@ -188,4 +189,21 @@ func SetRecommendStockListCache(key string, list []*model.RecommendStockTData) {
 	if err != nil {
 		log.Err(fmt.Sprintf("SetRecommendStockListCache 缓存数据失败 %v", err))
 	}
+}
+
+// 获取股票状态缓存
+func GetStockStatusCache(key string) (int, error) {
+	k := fmt.Sprintf("%s:%s", StockStatusCachePrefix, key)
+	status, err := db.SysRedis().String(k).Get().Int()
+	return status, err
+}
+
+// 写入股票状态缓存
+func SetStockStatusCache(key string, status int) {
+	k := fmt.Sprintf("%s:%s", StockStatusCachePrefix, key)
+	err := db.SysRedis().String(k).Set(status).Error()
+	if err != nil {
+		log.Err(fmt.Sprintf("SetStockStatusCache 缓存数据失败 %v", err))
+	}
+	_ = db.SysRedis().Key(k).Expire(604800).Error()
 }

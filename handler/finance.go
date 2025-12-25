@@ -598,6 +598,55 @@ func (h *FinanceHandler) GetFinanceList(ctx *server.Context) (interface{}, error
 	return stock, nil
 }
 
+// 判断某股票近期是否存在数据
+func (h *FinanceHandler) HasFinanceRecentData(ctx *server.Context) (interface{}, error) {
+	var (
+		internal = "1d"
+		status   int
+		msg      string
+		err      error
+	)
+	resp := make(map[string]interface{})
+	now := time.Now()
+	start := now.AddDate(0, 0, -7).Format("2006-01-02")
+	end := now.Format("2006-01-02")
+	ctx.Args.Add("start", start)
+	ctx.Args.Add("end", end)
+	// 读取缓存
+	symbol := ctx.Args.Get("symbol")
+	status, err = cache.GetStockStatusCache(symbol)
+	if err == nil {
+		switch status {
+		case -1:
+			msg = "该股票无效/退市/不存在"
+		case 0:
+			msg = "该股票无近期数据"
+		case 1:
+			msg = "股票数据正常"
+		}
+		resp["status"] = status
+		resp["msg"] = msg
+		return resp, nil
+	}
+
+	stock, err := h.getFinanceData(ctx, internal)
+	if stock == nil || err != nil {
+		status = -1
+		msg = "该股票无效/退市/不存在"
+	} else if len(stock.Timestamp) == 0 {
+		status = 0
+		msg = "该股票无近期数据"
+	} else {
+		status = 1
+		msg = "股票数据正常"
+	}
+	// 写入股票缓存
+	cache.SetStockStatusCache(symbol, status)
+	resp["status"] = status
+	resp["msg"] = msg
+	return resp, nil
+}
+
 // 搜索股票信息
 func (h *FinanceHandler) SearchFinance(ctx *server.Context) (interface{}, error) {
 	var (
