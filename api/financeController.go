@@ -73,9 +73,9 @@ func (h *ModFinanceApi) API_GetFinanceHistory(ctx *server.Context) string {
 }*/
 
 // 某股票是否存在近期数据
-func (h *ModFinanceApi) API_HasFinanceRecentData(ctx *server.Context) string {
+func (h *ModFinanceApi) API_CheckFinanceData(ctx *server.Context) string {
 
-    result, err := h.handler.HasFinanceRecentData(ctx)
+    result, err := h.handler.CheckFinanceData(ctx)
     if err != nil {
         return ctx.MakeErrResult(err.Error())
     }

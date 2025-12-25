@@ -599,7 +599,7 @@ func (h *FinanceHandler) GetFinanceList(ctx *server.Context) (interface{}, error
 }
 
 // 判断某股票近期是否存在数据
-func (h *FinanceHandler) HasFinanceRecentData(ctx *server.Context) (interface{}, error) {
+func (h *FinanceHandler) CheckFinanceData(ctx *server.Context) (interface{}, error) {
 	var (
 		internal = "1d"
 		status   int
@@ -608,7 +608,7 @@ func (h *FinanceHandler) HasFinanceRecentData(ctx *server.Context) (interface{},
 	)
 	resp := make(map[string]interface{})
 	now := time.Now()
-	start := now.AddDate(0, 0, -7).Format("2006-01-02")
+	start := now.AddDate(0, 0, -30).Format("2006-01-02")
 	end := now.Format("2006-01-02")
 	ctx.Args.Add("start", start)
 	ctx.Args.Add("end", end)
@@ -618,11 +618,11 @@ func (h *FinanceHandler) HasFinanceRecentData(ctx *server.Context) (interface{},
 	if err == nil {
 		switch status {
 		case -1:
-			msg = "该股票无效/退市/不存在"
+			msg = fmt.Sprintf("股票【%s】无效/退市/不存在", symbol)
 		case 0:
-			msg = "该股票无近期数据"
+			msg = fmt.Sprintf("股票【%s】无近期数据", symbol)
 		case 1:
-			msg = "股票数据正常"
+			msg = fmt.Sprintf("股票【%s】数据正常", symbol)
 		}
 		resp["status"] = status
 		resp["msg"] = msg
@@ -632,13 +632,13 @@ func (h *FinanceHandler) HasFinanceRecentData(ctx *server.Context) (interface{},
 	stock, err := h.getFinanceData(ctx, internal)
 	if stock == nil || err != nil {
 		status = -1
-		msg = "该股票无效/退市/不存在"
+		msg = fmt.Sprintf("股票【%s】无效/退市/不存在", symbol)
 	} else if len(stock.Timestamp) == 0 {
 		status = 0
-		msg = "该股票无近期数据"
+		msg = fmt.Sprintf("股票【%s】无近期数据", symbol)
 	} else {
 		status = 1
-		msg = "股票数据正常"
+		msg = fmt.Sprintf("股票【%s】数据正常", symbol)
 	}
 	// 写入股票缓存
 	cache.SetStockStatusCache(symbol, status)
