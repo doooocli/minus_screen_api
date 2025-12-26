@@ -284,7 +284,7 @@ func (h *NewsHandler) GetChoiceNews(ctx *server.Context) (interface{}, error) {
 				" FROM module_template_detail mtd JOIN module_template mt ON mtd.template_id=mt.id AND mtd.record_id<>-1 " +
 				"JOIN channel_list cl ON mt.channel_id=cl.id JOIN country_language cla ON mt.country_lang_id=cla.id " +
 				"JOIN news_source ns ON ns.id = mtd.record_id AND ns.status = 1 JOIN news n ON n.source_id=ns.id " +
-				where + " ORDER BY mtd.weight DESC LIMIT 50;"
+				where + " ORDER BY n.published DESC,mtd.weight DESC LIMIT 50;"
 		}
 
 		rows, err := db.DB().Query(querySQL, queryfiledValue...)
