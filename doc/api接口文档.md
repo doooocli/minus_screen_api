@@ -40,6 +40,7 @@ ____
 | 2025-12-18 | [空气质量每日预报 ](#48-获取空气质量每日预报)     | /GetAirQualityDailyData          | 天气   | 新增   | 获取空气质量每日预报                |
 | 2025-12-18 | [天气指数预报](#49-获取天气指数预报)          | /GetWeatherIndexData             | 天气   | 新增   | 获取天气指数预报                  |
 | 2025-12-25 | [股票数据状态检测](#25-获取股票数据状态)        | /HasFinanceRecentData            | -    | 新增   | 获取股票数据状态                  |
+| 2026-01-22 | [股票搜索V1](#27-获取推荐股票)            | /V1/stock/SearchFinance          | 股票   | 新增   | 股票搜索列表                    |
 
 - 服务器信息
 
@@ -543,6 +544,187 @@ msg: "APINotFound": "API方法有误",
             "weight": 11
         }
     ]
+}
+```
+
+#### 2.7 获取推荐股票
+
+- POST {host}/V1/stock/SearchFinance
+
+##### 2.7.1 请求参数
+
+| 名称     | 位置   | 类型     | 必选       | 说明          |
+|--------|------|--------|----------|-------------|
+| symbol | body | string | 是        | 搜索股票代码或股票名称 |
+| limit  | body | int    | 否（默认 20） | 分页数据量       |
+| offset | body | int    | 否（默认 0）  | 分页起始位置      |
+
+##### 2.7.2 响应参数
+
+| 名称         | 说明   |
+|------------|------|
+| symbol     | 股票代码 |
+| stock_info | 股票信息 |
+
+##### 2.7.2 返回示例
+
+```json
+{
+  "Code": 0,
+  "Data": [{
+      "symbol": "SXYA.SG",
+      "stock_info": {
+        "meta": {
+          "currency": "EUR",
+          "symbol": "SXYA.SG",
+          "exchange_name": "STU",
+          "full_exchange_name": "Stuttgart",
+          "instrument_type": "EQUITY",
+          "first_trade_date": 1198825200,
+          "gmt_offset": 3600,
+          "timezone": "CET",
+          "exchange_timezone_name": "Europe/Berlin",
+          "fifty_two_week_high": 0.955,
+          "fifty_two_week_low": 0.77,
+          "regular_market_time": 1769028989,
+          "regular_market_price": 0.915,
+          "regular_market_day_high": 0.94,
+          "regular_market_day_low": 0.905,
+          "regular_market_day_open": 0.9399999976158142,
+          "regular_market_volume": 0,
+          "long_name": "Shenzhen International Holdings Ltd",
+          "short_name": "Shenzhen International Holdings",
+          "chart_previous_close": 0.9,
+          "previous_close": 0,
+          "scale": 0,
+          "price_hint": 4
+        },
+        "indicators": [
+          {
+            "timestamp": 1769028989,
+            "low": 0.9049999713897705,
+            "volume": 0,
+            "high": 0.9399999976158142,
+            "open": 0.9399999976158142,
+            "close": 0.9150000214576721,
+            "adjclose": 0
+          },
+          {
+            "timestamp": 1768892400,
+            "low": 0.9150000214576721,
+            "volume": 0,
+            "high": 0.9549999833106995,
+            "open": 0.9549999833106995,
+            "close": 0.9200000166893005,
+            "adjclose": 0
+          }
+        ],
+        "yesterday_close": 0.9
+      }
+    },
+    {
+      "symbol": "SXYA.MU",
+      "stock_info": {
+        "meta": {
+          "currency": "EUR",
+          "symbol": "SXYA.MU",
+          "exchange_name": "MUN",
+          "full_exchange_name": "Munich",
+          "instrument_type": "EQUITY",
+          "first_trade_date": 949647600,
+          "gmt_offset": 3600,
+          "timezone": "CET",
+          "exchange_timezone_name": "Europe/Berlin",
+          "fifty_two_week_high": 0.96,
+          "fifty_two_week_low": 0,
+          "regular_market_time": 1768979420,
+          "regular_market_price": 0.955,
+          "regular_market_day_high": 0,
+          "regular_market_day_low": 0,
+          "regular_market_day_open": 0,
+          "regular_market_volume": 0,
+          "long_name": "Shenzhen International Holdings Ltd",
+          "short_name": "Shenzhen Intl Holdings Ltd.   R",
+          "chart_previous_close": 0.94,
+          "previous_close": 0,
+          "scale": 0,
+          "price_hint": 4
+        },
+        "indicators": [
+          {
+            "timestamp": 1768979420,
+            "low": 0,
+            "volume": 0,
+            "high": 0,
+            "open": 0,
+            "close": 0.9549999833106995,
+            "adjclose": 0
+          },
+          {
+            "timestamp": 1768892400,
+            "low": 0.9549999833106995,
+            "volume": 0,
+            "high": 0.9549999833106995,
+            "open": 0.9549999833106995,
+            "close": 0.9549999833106995,
+            "adjclose": 0
+          }
+        ],
+        "yesterday_close": 0.94
+      }
+    },
+    {
+      "symbol": "SIHBY",
+      "stock_info": {
+        "meta": {
+          "currency": "USD",
+          "symbol": "SIHBY",
+          "exchange_name": "PNK",
+          "full_exchange_name": "OTC Markets OTCPK",
+          "instrument_type": "EQUITY",
+          "first_trade_date": 1199284200,
+          "gmt_offset": -18000,
+          "timezone": "EST",
+          "exchange_timezone_name": "America/New_York",
+          "fifty_two_week_high": 2.78,
+          "fifty_two_week_low": 1.86,
+          "regular_market_time": 1768942800,
+          "regular_market_price": 2.78,
+          "regular_market_day_high": 2.78,
+          "regular_market_day_low": 2.74,
+          "regular_market_day_open": 2.740000009536743,
+          "regular_market_volume": 756,
+          "long_name": "Shenzhen Investment Holdings Bay Area Development Company Limited",
+          "short_name": "Shenzhen Investment Holdings Ba",
+          "chart_previous_close": 2.05,
+          "previous_close": 0,
+          "scale": 0,
+          "price_hint": 4
+        },
+        "indicators": [
+          {
+            "timestamp": 1768919400,
+            "low": 2.740000009536743,
+            "volume": 1100,
+            "high": 2.7799999713897705,
+            "open": 2.740000009536743,
+            "close": 2.7799999713897705,
+            "adjclose": 0
+          },
+          {
+            "timestamp": 1768573800,
+            "low": 2.049999952316284,
+            "volume": 0,
+            "high": 2.049999952316284,
+            "open": 2.049999952316284,
+            "close": 2.049999952316284,
+            "adjclose": 0
+          }
+        ],
+        "yesterday_close": 2.05
+      }
+    }
+  ]
 }
 ```
 
