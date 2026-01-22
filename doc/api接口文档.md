@@ -40,7 +40,7 @@ ____
 | 2025-12-18 | [空气质量每日预报 ](#48-获取空气质量每日预报)     | /GetAirQualityDailyData          | 天气   | 新增   | 获取空气质量每日预报                |
 | 2025-12-18 | [天气指数预报](#49-获取天气指数预报)          | /GetWeatherIndexData             | 天气   | 新增   | 获取天气指数预报                  |
 | 2025-12-25 | [股票数据状态检测](#25-获取股票数据状态)        | /HasFinanceRecentData            | -    | 新增   | 获取股票数据状态                  |
-| 2026-01-22 | [股票搜索V1](#27-获取推荐股票)            | /V1/stock/SearchFinance          | 股票   | 新增   | 股票搜索列表                    |
+| 2026-01-22 | [股票搜索V1](#27-股票搜索)              | /V1/stock/SearchFinance          | 股票   | 新增   | 股票搜索列表                    |
 
 - 服务器信息
 
@@ -547,7 +547,7 @@ msg: "APINotFound": "API方法有误",
 }
 ```
 
-#### 2.7 获取推荐股票
+#### 2.7 股票搜索
 
 - POST {host}/V1/stock/SearchFinance
 
@@ -561,170 +561,180 @@ msg: "APINotFound": "API方法有误",
 
 ##### 2.7.2 响应参数
 
-| 名称         | 说明   |
-|------------|------|
-| symbol     | 股票代码 |
-| stock_info | 股票信息 |
+| 名称             | 说明                  |
+|----------------|---------------------|
+| current_offset | 当前位置参数              |
+| list           | 搜索的股票列表             |
+| symbol         | 股票代码                |
+| name           | 股票名称(DB)            |
+| stock_info     | 股票信息(Finance API返回) |
 
 ##### 2.7.2 返回示例
 
 ```json
 {
   "Code": 0,
-  "Data": [{
-      "symbol": "SXYA.SG",
-      "stock_info": {
-        "meta": {
-          "currency": "EUR",
-          "symbol": "SXYA.SG",
-          "exchange_name": "STU",
-          "full_exchange_name": "Stuttgart",
-          "instrument_type": "EQUITY",
-          "first_trade_date": 1198825200,
-          "gmt_offset": 3600,
-          "timezone": "CET",
-          "exchange_timezone_name": "Europe/Berlin",
-          "fifty_two_week_high": 0.955,
-          "fifty_two_week_low": 0.77,
-          "regular_market_time": 1769028989,
-          "regular_market_price": 0.915,
-          "regular_market_day_high": 0.94,
-          "regular_market_day_low": 0.905,
-          "regular_market_day_open": 0.9399999976158142,
-          "regular_market_volume": 0,
-          "long_name": "Shenzhen International Holdings Ltd",
-          "short_name": "Shenzhen International Holdings",
-          "chart_previous_close": 0.9,
-          "previous_close": 0,
-          "scale": 0,
-          "price_hint": 4
-        },
-        "indicators": [
-          {
-            "timestamp": 1769028989,
-            "low": 0.9049999713897705,
-            "volume": 0,
-            "high": 0.9399999976158142,
-            "open": 0.9399999976158142,
-            "close": 0.9150000214576721,
-            "adjclose": 0
+  "Data": {
+    "current_offset": 11,
+    "list": [
+      {
+        "symbol": "000006.SZ",
+        "name": "Shenzhen Zhenye (Group) Co.,Ltd.",
+        "stock_info": {
+          "meta": {
+            "currency": "CNY",
+            "symbol": "000006.SZ",
+            "exchange_name": "SHZ",
+            "full_exchange_name": "Shenzhen",
+            "instrument_type": "EQUITY",
+            "first_trade_date": 704338200,
+            "gmt_offset": 28800,
+            "timezone": "CST",
+            "exchange_timezone_name": "Asia/Shanghai",
+            "fifty_two_week_high": 15.5,
+            "fifty_two_week_low": 5.15,
+            "regular_market_time": 1769063910,
+            "regular_market_price": 9.52,
+            "regular_market_day_high": 9.65,
+            "regular_market_day_low": 9.3,
+            "regular_market_day_open": 9.1899995803833,
+            "regular_market_volume": 39189422,
+            "long_name": "SHEN ZHENYE A",
+            "short_name": "SHN ZHENYE GROUP",
+            "chart_previous_close": 9.92,
+            "previous_close": 0,
+            "scale": 0,
+            "price_hint": 2
           },
-          {
-            "timestamp": 1768892400,
-            "low": 0.9150000214576721,
-            "volume": 0,
-            "high": 0.9549999833106995,
-            "open": 0.9549999833106995,
-            "close": 0.9200000166893005,
-            "adjclose": 0
-          }
-        ],
-        "yesterday_close": 0.9
-      }
-    },
-    {
-      "symbol": "SXYA.MU",
-      "stock_info": {
-        "meta": {
-          "currency": "EUR",
-          "symbol": "SXYA.MU",
-          "exchange_name": "MUN",
-          "full_exchange_name": "Munich",
-          "instrument_type": "EQUITY",
-          "first_trade_date": 949647600,
-          "gmt_offset": 3600,
-          "timezone": "CET",
-          "exchange_timezone_name": "Europe/Berlin",
-          "fifty_two_week_high": 0.96,
-          "fifty_two_week_low": 0,
-          "regular_market_time": 1768979420,
-          "regular_market_price": 0.955,
-          "regular_market_day_high": 0,
-          "regular_market_day_low": 0,
-          "regular_market_day_open": 0,
-          "regular_market_volume": 0,
-          "long_name": "Shenzhen International Holdings Ltd",
-          "short_name": "Shenzhen Intl Holdings Ltd.   R",
-          "chart_previous_close": 0.94,
-          "previous_close": 0,
-          "scale": 0,
-          "price_hint": 4
-        },
-        "indicators": [
-          {
-            "timestamp": 1768979420,
-            "low": 0,
-            "volume": 0,
-            "high": 0,
-            "open": 0,
-            "close": 0.9549999833106995,
-            "adjclose": 0
+          "indicators": [
+            {
+              "timestamp": 1769063910,
+              "low": 9.300000190734863,
+              "volume": 39189422,
+              "high": 9.649999618530273,
+              "open": 9.1899995803833,
+              "close": 9.520000457763672,
+              "adjclose": 0
+            },
+            {
+              "timestamp": 1768959000,
+              "low": 9.149999618530273,
+              "volume": 83340316,
+              "high": 10.039999961853027,
+              "open": 9.25,
+              "close": 9.649999618530273,
+              "adjclose": 0
+            }
+          ],
+          "yesterday_close": 9.92
+        }
+      },
+      {
+        "symbol": "000007.SZ",
+        "name": "Shenzhen Quanxinhao Co., Ltd.",
+        "stock_info": {
+          "meta": {
+            "currency": "CNY",
+            "symbol": "000007.SZ",
+            "exchange_name": "SHZ",
+            "full_exchange_name": "Shenzhen",
+            "instrument_type": "EQUITY",
+            "first_trade_date": 703128600,
+            "gmt_offset": 28800,
+            "timezone": "CST",
+            "exchange_timezone_name": "Asia/Shanghai",
+            "fifty_two_week_high": 12.88,
+            "fifty_two_week_low": 4.87,
+            "regular_market_time": 1769063910,
+            "regular_market_price": 11.31,
+            "regular_market_day_high": 11.37,
+            "regular_market_day_low": 11.11,
+            "regular_market_day_open": 11.260000228881836,
+            "regular_market_volume": 4495950,
+            "long_name": "QUANXINHAO",
+            "short_name": "SHENZHEN QUANXINHA",
+            "chart_previous_close": 12.16,
+            "previous_close": 0,
+            "scale": 0,
+            "price_hint": 2
           },
-          {
-            "timestamp": 1768892400,
-            "low": 0.9549999833106995,
-            "volume": 0,
-            "high": 0.9549999833106995,
-            "open": 0.9549999833106995,
-            "close": 0.9549999833106995,
-            "adjclose": 0
-          }
-        ],
-        "yesterday_close": 0.94
-      }
-    },
-    {
-      "symbol": "SIHBY",
-      "stock_info": {
-        "meta": {
-          "currency": "USD",
-          "symbol": "SIHBY",
-          "exchange_name": "PNK",
-          "full_exchange_name": "OTC Markets OTCPK",
-          "instrument_type": "EQUITY",
-          "first_trade_date": 1199284200,
-          "gmt_offset": -18000,
-          "timezone": "EST",
-          "exchange_timezone_name": "America/New_York",
-          "fifty_two_week_high": 2.78,
-          "fifty_two_week_low": 1.86,
-          "regular_market_time": 1768942800,
-          "regular_market_price": 2.78,
-          "regular_market_day_high": 2.78,
-          "regular_market_day_low": 2.74,
-          "regular_market_day_open": 2.740000009536743,
-          "regular_market_volume": 756,
-          "long_name": "Shenzhen Investment Holdings Bay Area Development Company Limited",
-          "short_name": "Shenzhen Investment Holdings Ba",
-          "chart_previous_close": 2.05,
-          "previous_close": 0,
-          "scale": 0,
-          "price_hint": 4
-        },
-        "indicators": [
-          {
-            "timestamp": 1768919400,
-            "low": 2.740000009536743,
-            "volume": 1100,
-            "high": 2.7799999713897705,
-            "open": 2.740000009536743,
-            "close": 2.7799999713897705,
-            "adjclose": 0
+          "indicators": [
+            {
+              "timestamp": 1769063910,
+              "low": 11.109999656677246,
+              "volume": 4495950,
+              "high": 11.369999885559082,
+              "open": 11.260000228881836,
+              "close": 11.3100004196167,
+              "adjclose": 0
+            },
+            {
+              "timestamp": 1768959000,
+              "low": 10.899999618530273,
+              "volume": 7146100,
+              "high": 11.300000190734863,
+              "open": 10.899999618530273,
+              "close": 11.279999732971191,
+              "adjclose": 0
+            }
+          ],
+          "yesterday_close": 12.16
+        }
+      },
+      {
+        "symbol": "000010.SZ",
+        "name": "Shenzhen Ecobeauty Co., Ltd.",
+        "stock_info": {
+          "meta": {
+            "currency": "CNY",
+            "symbol": "000010.SZ",
+            "exchange_name": "SHZ",
+            "full_exchange_name": "Shenzhen",
+            "instrument_type": "EQUITY",
+            "first_trade_date": 814757400,
+            "gmt_offset": 28800,
+            "timezone": "CST",
+            "exchange_timezone_name": "Asia/Shanghai",
+            "fifty_two_week_high": 5.25,
+            "fifty_two_week_low": 2.16,
+            "regular_market_time": 1769063913,
+            "regular_market_price": 3.67,
+            "regular_market_day_high": 3.76,
+            "regular_market_day_low": 3.63,
+            "regular_market_day_open": 3.549999952316284,
+            "regular_market_volume": 14022400,
+            "long_name": "ECOBEAUTY",
+            "short_name": "SHENZHEN ECOBEAUTY",
+            "chart_previous_close": 3.57,
+            "previous_close": 0,
+            "scale": 0,
+            "price_hint": 4
           },
-          {
-            "timestamp": 1768573800,
-            "low": 2.049999952316284,
-            "volume": 0,
-            "high": 2.049999952316284,
-            "open": 2.049999952316284,
-            "close": 2.049999952316284,
-            "adjclose": 0
-          }
-        ],
-        "yesterday_close": 2.05
+          "indicators": [
+            {
+              "timestamp": 1769063913,
+              "low": 3.630000114440918,
+              "volume": 14022400,
+              "high": 3.759999990463257,
+              "open": 3.549999952316284,
+              "close": 3.6700000762939453,
+              "adjclose": 0
+            },
+            {
+              "timestamp": 1768959000,
+              "low": 3.549999952316284,
+              "volume": 20121601,
+              "high": 3.7200000286102295,
+              "open": 3.569999933242798,
+              "close": 3.680000066757202,
+              "adjclose": 0
+            }
+          ],
+          "yesterday_close": 3.57
+        }
       }
-    }
-  ]
+    ]
+  }
 }
 ```
 

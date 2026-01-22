@@ -968,60 +968,87 @@ func (h *StockHandler) GetRecommendTickers(ctx *server.Context) (interface{}, er
 
 // V1搜索股票入口
 func (h *StockHandler) SearchStock(ctx *server.Context) (interface{}, error) {
+    var (
+        currentOffset int
+        limit         = 20
+        offset        = 0
+        list          []*model.SearchStockListResp
+    )
+
     symbolKey := ctx.Args.Get("symbol")
     if len(symbolKey) == 0 {
         log.Err("股票代码参数缺失", symbolKey)
         return nil, errors.New(errorMsg.DataError)
     }
-    limit := ctx.Args.Get("limit")
-    if limit == "" {
-        limit = "20"
-    }
-    offset := ctx.Args.Get("offset")
-    if offset == "" {
-        offset = "0"
+    if l := ctx.Args.Get("limit"); l != "" {
+        limit, _ = strconv.Atoi(l)
     }
 
-    list := querySymbolList(symbolKey, limit, offset)
+    if o := ctx.Args.Get("offset"); o != "" {
+        offset, _ = strconv.Atoi(o)
+    }
+    pageLimit := limit
 
-    for _, v := range list {
-        info := cache.GetSearchStockCache(v.Symbol)
-        if info == nil {
-            item := doSearch(v.Symbol, proxyUrl)
-            if item != nil {
-                v.StockInfo = item
+featList:
+    count, symbolList := querySymbolList(symbolKey, limit, offset)
+    if count != -1 {
+        currentOffset = offset + limit
+        limit = 0
+        for _, v := range symbolList {
+            info := cache.GetSearchStockCache(v.Symbol)
+            if info == nil {
+                item := doSearch(v.Symbol, proxyUrl)
+                info = &model.SearchStockListResp{Symbol: v.Symbol, Name: v.Name}
+                if item != nil {
+                    info.StockInfo = item
+                    list = append(list, info)
+                } else {
+                    limit++
+                }
+                cache.SetSearchStockCache(v.Symbol, info)
+            } else {
+                if info.StockInfo != nil {
+                    list = append(list, info)
+                } else {
+                    limit++
+                }
             }
-            cache.SetSearchStockCache(v.Symbol, v)
-        } else {
-            v.StockInfo = info.StockInfo
         }
-
     }
-    return list, nil
+    if len(list) < pageLimit && currentOffset < count {
+        offset = currentOffset
+        goto featList
+    }
+    resp := make(map[string]interface{})
+    resp["list"] = list
+    resp["current_offset"] = currentOffset
+    return resp, nil
 }
 
 // 查询股票数据库
-func querySymbolList(key, limit, offset string) []*model.SearchStockListResp {
-    var list []*model.SearchStockListResp
+func querySymbolList(key string, limit, offset int) (int, []*model.QueryEquitiesData) {
+    var (
+        list  []*model.QueryEquitiesData
+        count int
+    )
 
     nameValue := fmt.Sprintf("%%%s%%", key)
-    count := 0
     _ = db.DB().QueryRow("SELECT COUNT(*) AS count FROM equities e WHERE e.symbol=? OR e.name LIKE ?", key, nameValue).Scan(&count)
-    querySql := "SELECT e.symbol FROM equities e WHERE e.symbol=? OR e.name LIKE ? ORDER BY e.symbol DESC LIMIT ? OFFSET ?;"
+    querySql := "SELECT e.symbol,e.name FROM equities e WHERE e.symbol=? OR e.name LIKE ? LIMIT ? OFFSET ?;"
     row, err := db.DB().Query(querySql, key, nameValue, limit, offset)
     if err != nil {
         log.Err(querySql, err)
-        return list
+        return -1, list
     }
     defer row.Close()
     for row.Next() {
-        info := &model.SearchStockListResp{}
-        err := row.Scan(&info.Symbol)
+        symbol := &model.QueryEquitiesData{}
+        err := row.Scan(&symbol.Symbol, &symbol.Name)
         if err != nil {
             log.Err(err)
-            return list
+            return -1, list
         }
-        list = append(list, info)
+        list = append(list, symbol)
     }
-    return list
+    return count, list
 }

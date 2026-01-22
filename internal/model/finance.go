@@ -65,6 +65,12 @@ type StockList struct {
 }
 
 type SearchStockListResp struct {
-    Symbol    string               `json:"symbol" field:"symbol"`
-    StockInfo *PeriodStockInfoResp `json:"stock_info" field:"stock_info"`
+    Symbol    string               `json:"symbol"`
+    Name      string               `json:"name"`
+    StockInfo *PeriodStockInfoResp `json:"stock_info" `
+}
+
+type QueryEquitiesData struct {
+    Symbol string `json:"symbol" field:"symbol"`
+    Name   string `json:"name" field:"name"`
 }
