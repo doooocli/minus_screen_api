@@ -31,20 +31,15 @@ func DeviceReport(t *ReportApiBaseData) {
     }
 
     // 出口ip获取位置信息和国家地区代码
-    r, err := ipcache.GetRegion(item.IP)
-    if err != nil {
-        log.Err(err, ipcache.Redis())
-        r = &region.Region{R1: 0, R2: 0, R3: 0, R4: 0, R5: 0}
-    }
-    code, country, province, city := resolveRegion(r)
 
-    // 客户端上报地址为空，则使用出口ip位置信息
-    if item.UserCountry == "" {
+    if r, err := ipcache.GetRegion(item.IP); err != nil {
+        log.Err(err, ipcache.Redis())
+        // r = &region.Region{R1: 0, R2: 0, R3: 0, R4: 0, R5: 0}
+    } else {
+        code, country, province, city := resolveRegion(r)
         item.UserCountry = country
         item.UserProvince = province
         item.UserCity = city
-    }
-    if item.CountryCode == "" {
         item.CountryCode = code
     }
 
@@ -82,11 +77,11 @@ func DeviceReport(t *ReportApiBaseData) {
     //港澳台地区特殊处理
     switch item.CountryCode {
     case "TW":
-        data.Set("country_region", "台湾省")
+        data.Set("country_region", "中国台湾")
     case "HK":
-        data.Set("country_region", "香港特别行政区")
+        data.Set("country_region", "中国香港")
     case "MO":
-        data.Set("country_region", "澳门特别行政区")
+        data.Set("country_region", "中国澳门")
     default:
         data.Set("country_region", item.UserCountry)
     }
