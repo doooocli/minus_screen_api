@@ -40,6 +40,7 @@ ____
 | 2025-12-18 | [空气质量每日预报 ](#48-获取空气质量每日预报)     | /GetAirQualityDailyData          | 天气   | 新增   | 获取空气质量每日预报                |
 | 2025-12-18 | [天气指数预报](#49-获取天气指数预报)          | /GetWeatherIndexData             | 天气   | 新增   | 获取天气指数预报                  |
 | 2025-12-25 | [股票数据状态检测](#25-获取股票数据状态)        | /HasFinanceRecentData            | -    | 新增   | 获取股票数据状态                  |
+| 2025-01-30 | [获取渠道广告配置](#141-获取渠道广告配置)       | /V1/cad/Config          | -    | 新增   | 获取渠道广告配置                  |
 
 - 服务器信息
 
@@ -3071,5 +3072,43 @@ curl --location 'http://192.168.1.228:10860/V1/book/Rankings' \
             "chapter_count": 6
         }
     ]
+}
+```
+
+#### 14.1 获取渠道广告配置
+
+- POST {host}/V1/cad/Config
+
+##### 14.1.1 请求参数
+
+| 名称         | 位置   | 类型     | 必选 | 说明   |
+|------------|------|--------|----|------|
+| channel    | body | string | 是  | 渠道号  |
+| host    | body | string | 是  | 网站域名 |
+
+##### 14.1.2 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/cad/Config' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'channel=0BHLRNZ0'
+--data-urlencode 'host=www.example.com'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "channel_id": "0BHLRNZ0",
+      "position": 1,
+      "ad_unit": "TEST_0111",
+      "ad_script": "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxx\"crossorigin=\"anonymous\"></script>",
+      "ad_html": "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-xxxx\" data-ad-slot=\"xxxx\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins>",
+      "ad_hosts": [
+        "www.example.com"
+      ]
+    }
+  ]
 }
 ```
