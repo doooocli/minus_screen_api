@@ -3075,3 +3075,42 @@ curl --location 'http://192.168.1.228:10860/V1/book/Rankings' \
     ]
 }
 ```
+
+
+#### 14.1 获取渠道广告配置
+
+- POST {host}/V1/cad/Config
+
+##### 14.1.1 请求参数
+
+| 名称         | 位置   | 类型     | 必选 | 说明   |
+|------------|------|--------|----|------|
+| channel    | body | string | 是  | 渠道号  |
+| host    | body | string | 是  | 网站域名 |
+
+##### 14.1.2 返回示例
+
+```shell
+curl --location 'http://192.168.1.228:10860/V1/cad/Config' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'channel=0BHLRNZ0'
+--data-urlencode 'host=www.example.com'
+```
+
+```json
+{
+  "Code": 0,
+  "Data": [
+    {
+      "channel_id": "0BHLRNZ0",
+      "position": 1,
+      "ad_unit": "TEST_0111",
+      "ad_script": "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxx\"crossorigin=\"anonymous\"></script>",
+      "ad_html": "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-xxxx\" data-ad-slot=\"xxxx\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins>",
+      "ad_hosts": [
+        "www.example.com"
+      ]
+    }
+  ]
+}
+```
