@@ -3104,6 +3104,7 @@ curl --location 'http://192.168.1.228:10860/V1/cad/Config' \
     {
       "channel_id": "0BHLRNZ0",
       "position": 1,
+      "platform": "adsense",
       "ad_unit": "TEST_0111",
       "ad_script": "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxx\"crossorigin=\"anonymous\"></script>",
       "ad_html": "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-xxxx\" data-ad-slot=\"xxxx\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins>",
