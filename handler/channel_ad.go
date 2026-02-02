@@ -15,7 +15,7 @@ type ChannelAdHandler struct {
 func (h *ChannelAdHandler) Config(ctx *server.Context) (interface{}, error) {
 	req := []common.CheckArgMap{
 		{Key: "channel", Msg: "缺少 channel 参数"},
-		{Key: "host", Msg: "缺少 host 参数"},
+		{Key: "domain", Msg: "缺少 domain 参数"},
 	}
 	err := common.CheckArgRequired(ctx.Args, req...)
 	if err != nil {
@@ -32,7 +32,7 @@ func (h *ChannelAdHandler) Config(ctx *server.Context) (interface{}, error) {
 	if ca == nil {
 		return res, nil
 	}
-	res = ca.FilterHost(ctx.Args.Get("host"))
+	res = ca.FilterHost(ctx.Args.Get("domain"))
 	return res, nil
 }
 
