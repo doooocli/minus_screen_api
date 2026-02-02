@@ -70,6 +70,7 @@ func (c *ChannelAdUnits) FilterHost(host string) []*ChannelAdUnitItem {
 type ChannelAdUnitItem struct {
 	ChannelId string   `json:"channel_id"`
 	Position  int      `json:"position"`
+	Platform  string   `json:"platform"`
 	AdUnit    string   `json:"ad_unit"`
 	AdScript  string   `json:"ad_script"`
 	AdHtml    string   `json:"ad_html"`

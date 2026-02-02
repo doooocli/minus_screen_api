@@ -21,6 +21,7 @@ CREATE TABLE `channel_ad_unit` (
     `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
     `channel_id` varchar(64) NOT NULL COMMENT '渠道号',
     `position` int(11) NOT NULL DEFAULT '1' COMMENT '广告位置',
+    `platform` varchar(64) NOT NULL DEFAULT 'adsense' COMMENT '广告平台',
     `ad_unit` varchar(100) NOT NULL DEFAULT '' COMMENT '广告位',
     `ad_script` varchar(5000) NOT NULL DEFAULT '' COMMENT '广告脚本',
     `ad_html` varchar(5000) NOT NULL DEFAULT '' COMMENT '广告标签',
@@ -32,6 +33,7 @@ CREATE TABLE `channel_ad_unit` (
     UNIQUE KEY `un_date_ad_unit` (`channel_id`,`ad_unit`),
     KEY `i_ad_unit` (`ad_unit`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='渠道广告位绑定';
+
 
 DROP TABLE IF EXISTS `ad_unit_data`;
 CREATE TABLE `ad_unit_data` (
