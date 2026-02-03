@@ -21,7 +21,7 @@ import (
 )
 
 var (
-    proxyUrl          = *config.String("yf.proxy", "", "代理 url")
+    proxyUrl          = *config.String("http.proxy", "", "代理 url")
     daySeconds  int64 = 86400
     periodRange       = map[string]string{
         "1D":  yfinance.RangeOneDay,
@@ -765,10 +765,13 @@ func doSearch(symbol string, proxyUrl string) *model.PeriodStockInfoResp {
     var (
         meta     *model.StockMeta
         quoteMap []model.StockQuote
-        now      = time.Now()
     )
+    endTime := time.Now()
+    startTime := endTime.AddDate(0, 0, -14)
+    end := time.Date(endTime.Year(), endTime.Month(), endTime.Day(), 0, 0, 0, 0, time.Local).Unix() + 86400
+    start := time.Date(startTime.Year(), startTime.Month(), startTime.Day(), 0, 0, 0, 0, time.Local).Unix()
 
-    stock, err := reqYfinance(symbol, now.Unix()-(14*daySeconds), now.Unix(), yfinance.IntervalOneDay, proxyUrl)
+    stock, err := reqYfinance(symbol, start, end, yfinance.IntervalOneDay, proxyUrl)
     if err != nil {
         log.Err("doSearch reqYfinance err", symbol, err)
     }
