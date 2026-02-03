@@ -104,6 +104,7 @@ func DeviceReport(t *ReportApiBaseData) {
     if data.Get("country_region") != "" {
         buffer.WriteString("country_region = VALUES(country_region),")
     }
+    buffer.WriteString("rep_time = VALUES(rep_time),")
     buffer.WriteString("sys_version = VALUES(sys_version),")
     buffer.WriteString("sys_lang = VALUES(sys_lang),")
     buffer.WriteString("android_sys_version = VALUES(android_sys_version),")
