@@ -2,6 +2,7 @@ package handler
 
 import (
     "bytes"
+    "fmt"
     "go.manyji.com/lib/encoding/json"
     "go.manyji.com/lib/region"
     "go.manyji.com/lib/region/ipcache"
@@ -26,21 +27,34 @@ func DeviceReport(t *ReportApiBaseData) {
         log.Err(err)
     }
     //解析地区信息
-    if err := json.Unmarshal([]byte(item.UserRegion), &item); err != nil {
-        log.Err(err)
-    }
+    //if err := json.Unmarshal([]byte(item.UserRegion), &item); err != nil {
+    //    log.Err(err)
+    //}
 
     // 出口ip获取位置信息和国家地区代码
-
     if r, err := ipcache.GetRegion(item.IP); err != nil {
-        log.Err(err, ipcache.Redis())
+        log.Err(fmt.Sprintf("[%s] %v %v", item.IP, err, ipcache.Redis()))
+        if item.CountryCode != "" {
+            country, r1, r2, r3 := getCountryInfo(item.CountryCode)
+            item.UserCountry = country
+            item.UserRegion = country
+            item.R1 = r1
+            item.R2 = r2
+            item.R3 = r3
+        }
         // r = &region.Region{R1: 0, R2: 0, R3: 0, R4: 0, R5: 0}
     } else {
         code, country, province, city := resolveRegion(r)
         item.UserCountry = country
+        item.UserRegion = country
         item.UserProvince = province
         item.UserCity = city
         item.CountryCode = code
+        item.R1 = r.R1
+        item.R2 = r.R2
+        item.R3 = r.R3
+        item.R4 = r.R4
+        item.R5 = r.R5
     }
 
     data.Set("dev_id", t.DeviceId)
@@ -73,18 +87,23 @@ func DeviceReport(t *ReportApiBaseData) {
     data.Set("imsi", item.Imsi)
     data.Set("last_start_time", strconv.FormatInt(t.Time, 10))
     data.Set("patch_code", item.PatchCode)
+    data.Set("r1", strconv.Itoa(int(item.R1)))
+    data.Set("r2", strconv.Itoa(int(item.R2)))
+    data.Set("r3", strconv.Itoa(int(item.R3)))
+    data.Set("r4", strconv.Itoa(int(item.R4)))
+    data.Set("r5", strconv.Itoa(int(item.R5)))
 
     //港澳台地区特殊处理
-    switch item.CountryCode {
-    case "TW":
-        data.Set("country_region", "中国台湾")
-    case "HK":
-        data.Set("country_region", "中国香港")
-    case "MO":
-        data.Set("country_region", "中国澳门")
-    default:
-        data.Set("country_region", item.UserCountry)
-    }
+    //switch item.CountryCode {
+    //case "TW":
+    //    data.Set("country_region", "中国台湾")
+    //case "HK":
+    //    data.Set("country_region", "中国香港")
+    //case "MO":
+    //    data.Set("country_region", "中国澳门")
+    //default:
+    //    data.Set("country_region", item.UserCountry)
+    //}
     // 更新项
     if item.CountryCode != "" {
         buffer.WriteString("country_code = VALUES(country_code),")
@@ -92,18 +111,10 @@ func DeviceReport(t *ReportApiBaseData) {
     if item.UserCountry != "" {
         buffer.WriteString("user_country = VALUES(user_country),")
     }
-    if item.UserProvince != "" {
-        buffer.WriteString("user_province = VALUES(user_province),")
-    }
-    if item.UserCity != "" {
-        buffer.WriteString("user_city = VALUES(user_city),")
-    }
-    if item.UserArea != "" {
-        buffer.WriteString("user_area = VALUES(user_area),")
-    }
-    if data.Get("country_region") != "" {
-        buffer.WriteString("country_region = VALUES(country_region),")
-    }
+    buffer.WriteString("user_province = VALUES(user_province),")
+    buffer.WriteString("country_region = VALUES(country_region),")
+    buffer.WriteString("user_area = VALUES(user_area),")
+    buffer.WriteString("user_city = VALUES(user_city),")
     buffer.WriteString("rep_time = VALUES(rep_time),")
     buffer.WriteString("sys_version = VALUES(sys_version),")
     buffer.WriteString("sys_lang = VALUES(sys_lang),")
@@ -112,7 +123,13 @@ func DeviceReport(t *ReportApiBaseData) {
     buffer.WriteString("app_version_name = VALUES(app_version_name),")
     buffer.WriteString("package_name = VALUES(package_name),")
     buffer.WriteString("ch = VALUES(ch),")
-    buffer.WriteString("patch_code = VALUES(patch_code)")
+    buffer.WriteString("patch_code = VALUES(patch_code),")
+    buffer.WriteString("ip = VALUES(ip),")
+    buffer.WriteString("r1 = VALUES(r1),")
+    buffer.WriteString("r2 = VALUES(r2),")
+    buffer.WriteString("r3 = VALUES(r3),")
+    buffer.WriteString("r4 = VALUES(r4),")
+    buffer.WriteString("r5 = VALUES(r5)")
     updateOption := buffer.String()
 
     parseData := formatStruct.ParseStructFields(&model.DeviceInfo{}, "id")
@@ -143,4 +160,20 @@ func resolveRegion(r *region.Region) (string, string, string, string) {
         return "", "", "", ""
     }
     return countryCode, countryName, provinceName, cityName
+}
+
+func getCountryInfo(code string) (string, uint8, uint8, uint8) {
+    var (
+        countryName string
+        r1          uint8
+        r2          uint8
+        r3          uint8
+    )
+    querySQL := "SELECT name,r1,r2,r3 FROM sys_country WHERE code=?"
+    err := db.DB().QueryRow(querySQL, code).Scan(&countryName, &r1, &r2, &r3)
+    if err != nil {
+        log.Err(err)
+        return "", 0, 0, 0
+    }
+    return countryName, r1, r2, r3
 }
