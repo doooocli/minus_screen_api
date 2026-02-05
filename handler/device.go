@@ -37,7 +37,7 @@ func DeviceReport(t *ReportApiBaseData) {
         if item.CountryCode != "" {
             country, r1, r2, r3 := getCountryInfo(item.CountryCode)
             item.UserCountry = country
-            item.UserRegion = country
+            item.CountryRegion = country
             item.R1 = r1
             item.R2 = r2
             item.R3 = r3
@@ -46,7 +46,7 @@ func DeviceReport(t *ReportApiBaseData) {
     } else {
         code, country, province, city := resolveRegion(r)
         item.UserCountry = country
-        item.UserRegion = country
+        item.CountryRegion = country
         item.UserProvince = province
         item.UserCity = city
         item.CountryCode = code
@@ -92,7 +92,7 @@ func DeviceReport(t *ReportApiBaseData) {
     data.Set("r3", strconv.Itoa(int(item.R3)))
     data.Set("r4", strconv.Itoa(int(item.R4)))
     data.Set("r5", strconv.Itoa(int(item.R5)))
-
+    data.Set("country_region", item.CountryRegion)
     //港澳台地区特殊处理
     //switch item.CountryCode {
     //case "TW":
