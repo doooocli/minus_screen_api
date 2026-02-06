@@ -157,7 +157,8 @@ func resolveRegion(r *region.Region) (string, string, string, string) {
     err := db.DB().QueryRow(querySQL, r.R1, r.R2, r.R3, r.R4, r.R5).Scan(&countryCode, &countryName, &provinceName, &cityName)
     if err != nil {
         log.Err(err)
-        return "", "", "", ""
+        queryCountrySQL := "SELECT sc.code,sc.name AS country_name FROM sys_country sc WHERE sc.r1=? AND sc.r2=? AND sc.r3=?"
+        _ = db.DB().QueryRow(queryCountrySQL, r.R1, r.R2, r.R3).Scan(&countryCode, &countryName)
     }
     return countryCode, countryName, provinceName, cityName
 }
