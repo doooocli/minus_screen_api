@@ -265,7 +265,7 @@ func (c *ModuleHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 			//if region == "TW" || region == "HK" {
 			//	lang = "zh-hant"
 			//}
-			if alias := getModuleAlias(info.Id, ctx.Args.Get("lang")); alias != "" {
+			if alias := getModuleAlias(info.Id, lang); alias != "" {
 				info.Name = alias
 			}
 			list = append(list, info)
