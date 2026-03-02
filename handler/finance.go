@@ -17,6 +17,7 @@ import (
 	"minus_screen_api/pkg/xgoroutine"
 	"minus_screen_api/pkg/yfinance"
 	"strconv"
+	"sync"
 	"time"
 )
 
@@ -32,6 +33,7 @@ var (
 		"YTD": yfinance.RangeYTD,
 		"1Y":  yfinance.RangeOneYear,
 	}
+	MaxFinanceGoroutines = 10 // 获取股票最大并发数量
 )
 
 type FinanceHandler struct {
@@ -290,6 +292,7 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodS
 		now      = time.Now()
 		dataInfo *model.PeriodStockInfoResp
 		err      error
+		symbol   string
 	)
 	dateTime := now.Format("2006-01-02")
 	ctx.Args.Add("start", dateTime)
@@ -298,76 +301,100 @@ func (h *FinanceHandler) GetFinanceLiveInfo(ctx *server.Context) (*model.PeriodS
 	if !ctx.Args.Has("symbol") || ctx.Args.Get("symbol") == "" {
 		return nil, errors.New(errorMsg.ParamError)
 	}
+	symbol = ctx.Args.Get("symbol")
 
 	//缓存
-	cacheData, err := cache.GetRealtimeStockInfoCache(ctx.Args.Get("symbol"))
+	cacheData, err := cache.GetRealtimeStockInfoCache(symbol)
 	if err != nil && err.Error() != "redigo: nil returned" {
-		log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
+		log.Err("GetRealtimeStockInfoCache err", err.Error(), symbol)
 	}
 
 	if cacheData != nil && len(cacheData) != 0 {
-		if resp, ok := cacheData[ctx.Args.Get("symbol")]; ok {
+		if resp, ok := cacheData[symbol]; ok {
 			return resp, nil
 		}
-		//return cacheData[ctx.Args.Get("symbol")], nil
+		//return cacheData[symbol], nil
 	}
+
 	// 请求接口数据
-	dataInfo, _ = h.doStockLive(ctx)
+	dataInfo, err = h.doStockLive(ctx)
 
 	//数据库
-	//dataInfo, err = h.getStockDataFromDB(ctx.Args.Get("symbol"), yfinance.RangeOneDay)
-	//if err != nil {
-	//	log.Err("GetRealtimeStockInfoCache getStockDataFromDB err", err.Error(), ctx.Args.Get("symbol"))
-	//	dataInfo = &model.PeriodStockInfoResp{
-	//		Meta: &model.StockMeta{
-	//			Symbol: ctx.Args.Get("symbol"),
-	//		},
-	//		Indicators:     []model.StockQuote{},
-	//		YesterdayClose: 0,
-	//	}
-	//}
+	if err != nil {
+		dataInfo, err = h.getStockDataFromDB(symbol, yfinance.RangeOneDay)
+		if err != nil {
+			log.Err("GetRealtimeStockInfoCache getStockDataFromDB err", err.Error(), symbol)
+			dataInfo = &model.PeriodStockInfoResp{
+				Meta: &model.StockMeta{
+					Symbol: symbol,
+				},
+				Indicators:     []model.StockQuote{},
+				YesterdayClose: 0,
+			}
+		}
+	}
+
+	// 写入数据
+	if dataInfo != nil && len(dataInfo.Indicators) > 0 {
+		// lock := db.SysRedis().Lock("setRealtimeStockInfoCache").Lock(10) // 上锁
+		if err = cache.SetRealtimeStockInfoCache(symbol, dataInfo); err != nil {
+			log.Err("GetRealtimeStockInfoCache err", err.Error(), symbol)
+		}
+		// lock.Unlock()
+		h.saveStockData(dataInfo, yfinance.RangeOneDay)
+	}
 
 	return dataInfo, nil
 }
 
 func (h *FinanceHandler) LoopRequestStockLive() {
 	log.Info("do loop request stock live data ========= start ===========")
-	// querySql := "SELECT distinct(stock)`stock` from stock_indicators_list where period='1d'"
-	querySql := "SELECT DISTINCT(e.symbol) FROM module_template_detail mtd JOIN module_config mc ON mtd.module_id=mc.id AND mc.en_alias='stock' " +
-		"AND mtd.record_id<>-1 JOIN equities e ON mtd.record_id=e.id;"
-
-	rows, err := db.DB().Query(querySql)
-	if err != nil {
-		log.Err("LoopRequestStockLiveErr", err.Error(), querySql)
-		return
-	}
-	defer rows.Close()
-
-	list := []string{}
-	for rows.Next() {
-		var stock string
-		if err = rows.Scan(&stock); err != nil {
-			log.Err("LoopRequestStockLiveErr", err.Error(), querySql)
-			continue
-		}
-		list = append(list, stock)
-	}
-
+	list := getLocalStockList()
 	// 必须初始化随机种子（否则每次运行生成相同的序列）
 	sleepSec := 2.0 + rand.Float64()*3.0
-	ctx := &server.Context{
-		Args: make(map[string]string),
-	}
-	for _, v := range list {
-		ctx.Args.Set("symbol", v)
-		time.Sleep(time.Duration(sleepSec * float64(time.Second)))
-		if _, err = h.doStockLive(ctx); err != nil {
-			if err.Error() == "429" {
-				break
+
+	dataChan := make(chan *model.PeriodStockInfoResp, 20)
+	var wg sync.WaitGroup
+	//for _, v := range list {
+	//	ctx.Args.Set("symbol", v)
+	//	time.Sleep(time.Duration(sleepSec * float64(time.Second)))
+	//	if _, err = h.doStockLive(ctx); err != nil {
+	//		if err.Error() == "429" {
+	//			break
+	//		}
+	//	}
+	//}
+	// 启动一个写入协程
+	go func() {
+		for stockLive := range dataChan {
+			if stockLive != nil && len(stockLive.Indicators) > 0 {
+				if err := cache.SetRealtimeStockInfoCache(stockLive.Meta.Symbol, stockLive); err != nil {
+					log.Err("GetRealtimeStockInfoCache err", err.Error(), stockLive.Meta.Symbol)
+				}
+				h.saveStockData(stockLive, yfinance.RangeOneDay)
 			}
 		}
-	}
+	}()
 
+	// 并发请求股票数据
+	sem := make(chan struct{}, MaxFinanceGoroutines)
+	for _, v := range list {
+		v := v
+		wg.Add(1)
+		sem <- struct{}{}
+		go func(s string) {
+			ctx := &server.Context{
+				Args: make(map[string]string),
+			}
+			ctx.Args.Set("symbol", s)
+			defer wg.Done()
+			defer func() { <-sem }()
+			time.Sleep(time.Duration(sleepSec * float64(time.Second)))
+			stockLive, _ := h.doStockLive(ctx)
+			dataChan <- stockLive
+		}(v)
+	}
+	wg.Wait()
 	log.Info("do loop request stock live data ========= end ===========")
 }
 
@@ -385,15 +412,15 @@ func (h *FinanceHandler) doStockLive(ctx *server.Context) (*model.PeriodStockInf
 		}, err
 	}
 
-	//保存到缓存
-	if stockLive != nil && len(stockLive.Indicators) > 0 {
-		lock := db.SysRedis().Lock("setRealtimeStockInfoCache").Lock(10) // 上锁
-		if err = cache.SetRealtimeStockInfoCache(ctx.Args.Get("symbol"), stockLive); err != nil {
-			log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
-		}
-		lock.Unlock()
-		go h.saveStockData(stockLive, yfinance.RangeOneDay)
-	}
+	////保存到缓存
+	//if stockLive != nil && len(stockLive.Indicators) > 0 {
+	//	// lock := db.SysRedis().Lock("setRealtimeStockInfoCache").Lock(10) // 上锁
+	//	if err = cache.SetRealtimeStockInfoCache(ctx.Args.Get("symbol"), stockLive); err != nil {
+	//		log.Err("GetRealtimeStockInfoCache err", err.Error(), ctx.Args.Get("symbol"))
+	//	}
+	//	// lock.Unlock()
+	//	go h.saveStockData(stockLive, yfinance.RangeOneDay)
+	//}
 
 	return stockLive, nil
 }
@@ -753,8 +780,9 @@ func (h *FinanceHandler) getStockDataFromDB(symbol string, period string) (*mode
 
 func (h *FinanceHandler) saveStockData(data *model.PeriodStockInfoResp, period string) {
 	info, _ := json.Marshal(data)
-	insertSql := "INSERT INTO `stock_indicators_list`(`stock`,`period`,`info`)VALUES(?,?,?) ON DUPLICATE KEY UPDATE `info`=VALUES(`info`)"
-	if _, err := db.DB().Exec(insertSql, data.Meta.Symbol, period, string(info)); err != nil {
+	now := time.Now()
+	insertSql := "INSERT INTO `stock_indicators_list`(`stock`,`period`,`info`,`updated_at`)VALUES(?,?,?,?) ON DUPLICATE KEY UPDATE `info`=VALUES(`info`),`updated_at`=VALUES(`updated_at`)"
+	if _, err := db.DB().Exec(insertSql, data.Meta.Symbol, period, string(info), now); err != nil {
 		log.Err("saveStockDataErr", err.Error(), period, string(info))
 	}
 }
@@ -1056,4 +1084,28 @@ func querySymbolList(key string, limit, offset int) (int, []*model.QueryEquities
 		list = append(list, symbol)
 	}
 	return count, list
+}
+
+func getLocalStockList() []string {
+	var list []string
+	// querySql := "SELECT distinct(stock)`stock` from stock_indicators_list where period='1d'"
+	querySql := "SELECT DISTINCT(e.symbol) FROM module_template_detail mtd JOIN module_config mc ON mtd.module_id=mc.id AND mc.en_alias='stock' " +
+		"AND mtd.record_id<>-1 JOIN equities e ON mtd.record_id=e.id;"
+
+	rows, err := db.DB().Query(querySql)
+	if err != nil {
+		log.Err(err.Error(), querySql)
+		return list
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		var stock string
+		if err = rows.Scan(&stock); err != nil {
+			log.Err(err.Error(), querySql)
+			continue
+		}
+		list = append(list, stock)
+	}
+	return list
 }
