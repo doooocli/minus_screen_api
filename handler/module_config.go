@@ -283,7 +283,7 @@ func (c *ModuleHandler) GetConfigList(ctx *server.Context) (interface{}, error) 
 func configListMiddleware(ctx *server.Context, list []*model.ModuleConfigData) []*model.ModuleConfigData {
 	// 版本低于5.1, 去掉应用市场模块
 	if androidSDK := ctx.Args.Get("android_sdk"); androidSDK != "" {
-		if sdk, _ := strconv.Atoi(androidSDK); sdk < 23 {
+		if sdk, _ := strconv.Atoi(androidSDK); sdk < 25 { // 20260316 修改
 			result := list[:0]
 			appsModuleId := func() int64 {
 				var (
@@ -300,7 +300,6 @@ func configListMiddleware(ctx *server.Context, list []*model.ModuleConfigData) [
 			list = result
 		}
 	}
-
 	return list
 }
 
