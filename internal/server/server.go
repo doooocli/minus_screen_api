@@ -100,7 +100,7 @@ func handleHttp(w http.ResponseWriter, r *http.Request) {
 	context.Api = api
 	ip := RemoteIP(r)
 	context.Args.Add("_ip", ip)
-	log.Debug("req =>", context.Uid, api, r.PostForm.Encode())
+	log.Debug(ip, "|req =>", context.Uid, api, r.PostForm.Encode())
 	var ret string
 	if code := context.checkSigByToken(); code < 0 {
 		if code == -1 {
@@ -188,7 +188,7 @@ func handleHttp_V1(w http.ResponseWriter, r *http.Request) {
 	context.Api = api
 	ip := RemoteIP(r)
 	context.Args.Add("_ip", ip)
-	log.Debug("req =>", context.Uid, api, r.PostForm.Encode())
+	log.Debug(ip, "|req =>", context.Uid, api, r.PostForm.Encode())
 	var ret interface{}
 	if code := context.checkSigByToken(); code < 0 {
 		if code == -1 {
