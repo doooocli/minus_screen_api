@@ -20,3 +20,4 @@
 # IDE configs
 .idea
 .vscode
+/build_update.sh
