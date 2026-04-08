@@ -19,7 +19,7 @@ var (
 	HotCityListCachePrefix  = "hotCityListCache" // 热门城市缓存
 	AirQualityCachePrefix   = "airQualityCache"  // 空气质量缓存
 	HFApi                   = map[string]string{
-		"apiUrl":    "https://mb487qrcgc.re.qweatherapi.com",
+		"apiUrl":    "https://ju6e4d4g6d.re.qweatherapi.com",
 		"projectId": "4D2EBCBFRC",
 		"keyId":     "K65EAB3CCM",
 		"privateKey": `-----BEGIN PRIVATE KEY-----
